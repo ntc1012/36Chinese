@@ -58,7 +58,8 @@ try {
       };
       try {
         await page.goto(base, { waitUntil: "networkidle" });
-        await click(touch ? "Viết" : "Luyện viết");
+        await click("Luyện tập");
+        await click("Luyện viết");
         await button("Gợi ý nét 1").waitFor();
         await page.locator(".brushPad svg").first().waitFor();
         await page.evaluate(() => document.fonts.ready);
@@ -87,7 +88,8 @@ try {
         await page.getByLabel("Tìm chữ để viết").fill("好");
         await page.getByText("Nét 1 / 6").waitFor();
         await page.reload({ waitUntil: "networkidle" });
-        await click(touch ? "Viết" : "Luyện viết");
+        await click("Luyện tập");
+        await click("Luyện viết");
         await page.getByText("Thành tích tốt nhất · 2 lần sai").waitFor();
         await click("Tổng quan");
         await click("你好");

@@ -1,5 +1,5 @@
 .pinyin {
-  --jade: #205c50;
+  --jade: var(--green, #205c50);
 }
 .pyHead,
 .pyTools,
@@ -44,7 +44,7 @@
 }
 .pyHead > button,
 .pyTools select {
-  background: white;
+  background: var(--panel);
   border: 1px solid var(--border);
   font: inherit;
   font-size: 14px;
@@ -65,7 +65,7 @@
 .quiz,
 .quizModes button {
   border: 1px solid var(--border);
-  background: white;
+  background: var(--panel);
   border-radius: 18px;
 }
 .pySample {
@@ -166,7 +166,7 @@ button.tone:hover:not(:disabled) {
 }
 .recorder button {
   color: var(--jade);
-  background: #edf4ee;
+  background: var(--mint, #edf4ee);
   font-size: 14px;
 }
 .recorder small {
@@ -206,14 +206,14 @@ button.tone:hover:not(:disabled) {
   gap: 6px;
 }
 .pyLine button {
-  background: #f6f6f1;
+  background: var(--soft, #f6f6f1);
   font-size: 14px;
   padding: 10px 2px;
   border-radius: 8px;
 }
 .pyLine button:hover,
 .pyLine button[aria-pressed="true"] {
-  background: var(--jade);
+  background: #245f53;
   color: white;
 }
 .pyInfo {
@@ -254,7 +254,7 @@ button.tone:hover:not(:disabled) {
   text-align: left;
   justify-content: start;
   min-width: 200px;
-  background: #fcf4ef;
+  background: var(--warm, #fcf4ef);
   padding: 12px;
 }
 .rule button small {
@@ -271,7 +271,7 @@ button.tone:hover:not(:disabled) {
   gap: 18px;
 }
 .quizModes button > svg:first-child {
-  background: #edf4ee;
+  background: var(--mint, #edf4ee);
   color: var(--jade);
   padding: 11px;
   width: 48px;
@@ -447,7 +447,7 @@ button.tone:hover:not(:disabled) {
 .pySample .tip {
   grid-column: 1/-1;
   margin: 0;
-  color: #486057;
+  color: var(--green, #486057);
 }
 .pyTabs button {
   transition: none;

@@ -14,16 +14,17 @@ import {
   Search,
   RotateCcw,
   Flame,
-  GraduationCap,
   Clock3,
   NotebookText,
 } from "lucide-react";
 import dynamic from "next/dynamic";
-import { PenLine } from "lucide-react";
+import { ChartColumn, PenLine } from "lucide-react";
 const Writing = dynamic(() => import("./writing-panel"), {
   ssr: false,
   loading: () => <p>Đang mở vở luyện viết…</p>,
 });
+import { Theme, Missions, Report, Rank, useStudyMinutes } from "./dashboard";
+import { stats, dateKey } from "./stats.mjs";
 import Landscape from "./Landscape";
 import Pinyin from "./pinyin-panel";
 import { lessons, words } from "./data";
@@ -40,6 +41,7 @@ const nav = [
   "Sổ từ",
   "Ôn tập",
   "Luyện viết",
+  "Thống kê",
 ];
 const icons = [
   House,
@@ -49,22 +51,10 @@ const icons = [
   Bookmark,
   Layers,
   PenLine,
+  ChartColumn,
 ];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
-function dateKey(d: Date) {
-  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join("-");
-}
-function streak(days: Progress["days"], now: number) {
-  const d = new Date(now);
-  if (!days[dateKey(d)]) d.setDate(d.getDate() - 1);
-  let count = 0;
-  while (days[dateKey(d)]) {
-    count++;
-    d.setDate(d.getDate() - 1);
-  }
-  return count;
-}
 export default function Home() {
   const { user, failed } = useIdentity();
   if (user === undefined)
@@ -83,6 +73,10 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const sync = useProgress(user, notify);
   const p = sync.progress;
+  useStudyMinutes(sync.change);
+  const s = stats(p, now);
+  const groups = [[0], [1, 3, 4], [2, 6], [5], [7]];
+  const group = groups.findIndex((g) => g.includes(page));
   const [catalog, setCatalog] = useState(starter);
   const [issue, setIssue] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -165,7 +159,6 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
     .filter(Boolean);
   const count = (rows: string[][]) => rows.filter((w) => p.cards[w[0]]).length;
   const next = lessons.find((l) => count(l.rows) < l.rows.length);
-  const today = p.days[dateKey(new Date(now))]?.length || 0;
   const active = next || lessons[0];
   const list =
     page === 0
@@ -237,53 +230,61 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
           <b lang="zh">中</b>36Chinese
         </button>
         <nav>
-          {nav.map((n, i) => {
-            const Icon = icons[i];
-            return (
-              <button
-                key={n}
-                aria-current={page === i ? "page" : undefined}
-                onClick={() => go(i)}
-              >
-                <Icon size={21} />
-                {i === 6 ? (
-                  <>
-                    <span className="writeLong">Luyện viết</span>
-                    <span className="writeShort">Viết</span>
-                  </>
-                ) : (
-                  n
-                )}
-                {i === 3 && (
-                  <small className="navHsk" aria-hidden>
-                    HSK
-                  </small>
-                )}
-                {i === 5 && due.length > 0 && <small>{due.length}</small>}
-              </button>
-            );
-          })}
+          {["Tổng quan", "Kho học", "Luyện tập", "Ôn tập", "Thống kê"].map(
+            (n, i) => {
+              const Icon = [House, BookOpen, PenLine, Layers, ChartColumn][i];
+              return (
+                <button
+                  key={n}
+                  aria-current={group === i ? "page" : undefined}
+                  onClick={() => go(groups[i][0])}
+                >
+                  <Icon size={21} />
+                  {n}
+                  {i === 3 && due.length > 0 && <small>{due.length}</small>}
+                </button>
+              );
+            },
+          )}
         </nav>
-        <div className="goal">
-          <div>
-            <GraduationCap size={21} />
-            Mục tiêu hôm nay
-          </div>
-          <strong>{today}</strong> / 6 từ
-          <progress value={Math.min(today, 6)} max={6} />
+        <div className="sideRank">
+          <Rank s={s} />
         </div>
+        <Theme />
       </aside>
       <main>
         <header>
           <h1>{page ? nav[page] : "Hôm nay"}</h1>
           <span className="streak">
             <Flame size={20} fill="#ffab54" color="#ea742b" />
-            {streak(p.days, now)} ngày
+            {s.streak} ngày
           </span>
           <Account user={user} sync={sync} notify={notify} />
         </header>
+        {groups[group].length > 1 && (
+          <div className="subnav">
+            {groups[group].map((n) => {
+              const Icon = icons[n];
+              return (
+                <button key={n} aria-pressed={page === n} onClick={() => go(n)}>
+                  <Icon size={17} />
+                  {nav[n]}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        {page === 7 && <Report p={p} s={s} go={go} />}
         {!page && (
           <>
+            <div className="todayStrip">
+              <b>
+                Cấp {s.level} · {s.xp} XP
+              </b>
+              <span>
+                +{s.today.points} XP hôm nay · {s.today.duration} phút
+              </span>
+            </div>
             <section className="hero">
               <Landscape />
               <div className="copy">
@@ -324,9 +325,10 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
                 </button>
               </div>
             </section>
+            <Missions s={s} go={go} />
             <h2>Luyện tập nhanh</h2>
             <div className="tiles">
-              {[2, 4, 5].map((n, i) => {
+              {[2, 6, 5].map((n, i) => {
                 const Icon = icons[n];
                 return (
                   <button key={n} onClick={() => go(n)}>
@@ -339,7 +341,8 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
                         {
                           [
                             "Luyện thanh điệu",
-                            p.saved.length + " từ đã lưu",
+                            Object.keys(p.writing || {}).length +
+                              " chữ đã viết",
                             due.length + " từ đến hạn",
                           ][i]
                         }
@@ -370,9 +373,15 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
         )}
         {page === 2 && (
           <Pinyin
+            listen={seed === "listen"}
             best={p.toneBest ?? {}}
             onComplete={(mode, score) =>
-              sync.change({ type: "tone", mode, score })
+              sync.change({
+                type: "tone",
+                date: dateKey(new Date()),
+                mode,
+                score,
+              })
             }
           />
         )}
@@ -403,12 +412,17 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             best={p.writing ?? {}}
             seed={seed}
             finish={(char, errors) =>
-              sync.change({ type: "writing", char, errors })
+              sync.change({
+                type: "writing",
+                date: dateKey(new Date()),
+                char,
+                errors,
+              })
             }
             speak={speak}
           />
         )}
-        {![1, 2, 3, 6].includes(page) &&
+        {[0, 4, 5].includes(page) &&
           (page === 0 || catalog !== starter || issue) && (
             <>
               {!page ? (

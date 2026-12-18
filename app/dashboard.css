@@ -1,0 +1,275 @@
+html {
+  color-scheme: light;
+  --panel: white;
+  --mint: #edf5ef;
+  --green: #246152;
+  --track: #e5ece6;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f1f4ee;
+  --border: #364440;
+  --muted: #b1c0ba;
+  --red: #ff9986;
+  --panel: #1b2625;
+  --mint: #243e36;
+  --green: #91dac0;
+  --track: #384945;
+  --soft: #273331;
+  --warm: #442e29;
+  --gold: #ffcf82;
+  --amber: #3d3527;
+  --accent: #b33d30;
+  --line: #465550;
+  --base: #111a19;
+}
+[data-theme="dark"] dialog {
+  background: var(--panel);
+}
+[data-theme="dark"] .land {
+  filter: brightness(0.54) saturate(0.7);
+}
+[data-theme="dark"] .hero {
+  background: #302d27;
+}
+[data-theme="dark"] .hero .copy {
+  text-shadow: 0 1px 6px #101817;
+}
+[data-theme="dark"] .library .summary {
+  background: var(--mint);
+}
+[data-theme="dark"] .hero h2 {
+  color: var(--ink);
+}
+[data-theme="dark"] .hero .meta {
+  color: #efece2;
+}
+.sideRank {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.rank {
+  display: block;
+  background: var(--mint);
+  color: var(--green);
+  width: 100%;
+  padding: 16px;
+  text-align: left;
+  border-radius: 16px;
+}
+.rank small {
+  font-size: 11px;
+  margin-top: 9px;
+}
+.rank span {
+  font-size: 13px;
+}
+.themeSwitch {
+  margin-top: 14px;
+  align-self: flex-start;
+  color: var(--muted);
+}
+.themeSwitch:after {
+  content: attr(aria-label);
+  font-size: 14px;
+}
+.subnav,
+.units {
+  display: flex;
+  background: var(--track);
+  padding: 4px;
+  gap: 3px;
+  border-radius: 13px;
+  width: fit-content;
+}
+main .subnav {
+  margin-bottom: 20px;
+}
+.subnav button,
+.units button {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 9px 16px;
+}
+.subnav button[aria-pressed="true"],
+.units button[aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--green);
+  box-shadow: 0 1px 5px #13292010;
+}
+.todayStrip,
+.dashLine,
+.bonus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.todayStrip {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+.todayStrip b {
+  color: var(--green);
+}
+main .hero {
+  margin-bottom: 18px;
+}
+.dashPair,
+.totals {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 22px;
+}
+.dashBox {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+}
+.dashBox h2 {
+  font-size: 18px;
+}
+.dashBox .rank {
+  margin-top: 18px;
+}
+.dashBox p {
+  margin-top: 13px;
+  font-size: 14px;
+}
+.dashLine b,
+.dashBox button,
+.bonus {
+  color: var(--green);
+}
+.dashLine b {
+  font-size: 14px;
+}
+.quest {
+  width: 100%;
+  text-align: left;
+  padding: 7px 0;
+  gap: 12px;
+}
+.quest:first-of-type {
+  margin-top: 10px;
+}
+.quest span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--mint);
+  border-radius: 11px;
+}
+.quest div {
+  flex: 1;
+  font-size: 13px;
+  color: var(--ink);
+}
+.quest progress,
+.rank progress {
+  height: 6px;
+  background: var(--track);
+  margin-top: 6px;
+}
+.quest progress::-webkit-progress-value,
+.rank progress::-webkit-progress-value {
+  background: var(--green);
+}
+.bonus {
+  justify-content: start;
+  font-size: 12px;
+  margin-top: 10px;
+}
+.units button {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.bars {
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  height: 147px;
+  margin: 6px 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.bars div {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  gap: 6px;
+}
+.bars small {
+  font-size: 11px;
+}
+.bars i {
+  background: var(--green);
+  width: clamp(15px, 2.4vw, 32px);
+  border-radius: 6px 6px 2px 2px;
+}
+.bars div:last-child i {
+  background: var(--red);
+}
+.totals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  font-size: 13px;
+  color: var(--muted);
+}
+.totals strong {
+  display: block;
+  color: var(--green);
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+details.dashBox {
+  margin-top: 16px;
+}
+.dashBox summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (max-width: 920px) {
+  .sideRank,
+  .themeSwitch:after {
+    display: none;
+  }
+  .themeSwitch {
+    position: absolute;
+    right: 4%;
+    top: 12px;
+    margin: 0;
+    background: var(--track);
+  }
+  nav button {
+    font-size: clamp(10px, 2.85vw, 12px);
+  }
+}
+@media (max-width: 720px) {
+  .dashPair {
+    grid-template-columns: 1fr;
+  }
+  .dashBox {
+    padding: 16px;
+  }
+  .totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .subnav button {
+    font-size: 12px;
+    padding: 8px 7px;
+    gap: 4px;
+  }
+  .todayStrip {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .bars {
+    height: 140px;
+  }
+}

@@ -1,6 +1,26 @@
 export const empty = { saved: [], cards: {}, days: {} };
 
 export function apply(progress, change) {
+  const activity = { ...progress.activity };
+  function merge(date, part) {
+    const old = activity[date];
+    const ink = { ...old?.ink },
+      tones = { ...old?.tones };
+    for (const [c, e] of Object.entries(part.ink || {}))
+      ink[c] = Math.min(e, ink[c] ?? Infinity);
+    for (const [m, s] of Object.entries(part.tones || {}))
+      tones[m] = Math.max(s, tones[m] ?? 0);
+    activity[date] = {
+      ink,
+      tones,
+      minutes: [...new Set([...(old?.minutes || []), ...(part.minutes || [])])],
+    };
+  }
+  if (change.type === "minute") merge(change.date, { minutes: [change.slot] });
+  if (change.date && change.type === "writing")
+    merge(change.date, { ink: { [change.char]: change.errors } });
+  if (change.date && change.type === "tone")
+    merge(change.date, { tones: { [change.mode]: change.score } });
   const saved = new Set(progress.saved);
   const cards = { ...progress.cards };
   const days = { ...progress.days };
@@ -23,6 +43,8 @@ export function apply(progress, change) {
     ];
   } else if (change.type === "import") {
     const guest = change.progress;
+    for (const [date, part] of Object.entries(guest.activity || {}))
+      merge(date, part);
     for (const [char, errors] of Object.entries(guest.writing || {}))
       record(char, errors);
     for (const [mode, score] of Object.entries(guest.toneBest || {}))
@@ -34,6 +56,7 @@ export function apply(progress, change) {
       days[date] = [...new Set([...(days[date] || []), ...words])];
   }
   return {
+    ...(Object.keys(activity).length ? { activity } : {}),
     saved: [...saved],
     cards,
     days,

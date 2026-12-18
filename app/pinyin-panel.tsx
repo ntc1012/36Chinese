@@ -568,8 +568,8 @@ function Quiz({
     </section>
   );
 }
-export default function Pinyin(props: Scores) {
-  const [tab, select] = useState(0),
+export default function Pinyin(props: Scores & { listen: boolean }) {
+  const [tab, select] = useState(props.listen ? 2 : 0),
     [error, warn] = useState(false),
     [slow, speed] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);

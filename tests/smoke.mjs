@@ -31,13 +31,14 @@ try {
     await click("Đã nhớ");
     await click("Đóng");
     await page.reload({ waitUntil: "networkidle" });
+    await click("Kho học");
     await click("Sổ từ");
     assert.equal(await page.locator(".word:not(.head)").count(), 1);
     await click("Tổng quan");
     await click("Tiếp tục học");
     assert.equal(await page.locator(".card > [lang]").textContent(), "我");
     await click("Đóng");
-    await click("Pinyin");
+    await click("Luyện tập");
     await click("Thanh điệu");
     assert.equal(await page.locator("article").count(), 5);
     assert.deepEqual(errors, []);

@@ -32,7 +32,7 @@ try {
         );
       };
       await page.goto(process.env.BASE_URL || "http://localhost:3697/");
-      await click("Pinyin");
+      await click("Luyện tập");
       await check("chart");
       await page.getByLabel("Tìm âm tiết").fill("nv3");
       await page.getByText("nǚ", { exact: true }).waitFor();
@@ -59,7 +59,7 @@ try {
       await click("Luyện lại câu sai");
       await page.getByText(/Câu 1 \/ 7/).waitFor();
       await page.reload();
-      await click("Pinyin");
+      await click("Luyện tập");
       await click("Luyện nghe");
       await page.getByText("Cao nhất 3/10").waitFor();
       await page.locator(".quizModes button").last().click();

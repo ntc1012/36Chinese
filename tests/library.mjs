@@ -10,6 +10,7 @@ try {
     await page.goto(process.env.BASE_URL || "http://localhost:3695");
     const click = (name) =>
       page.getByRole("button", { name, exact: true }).first().click();
+    await click("Kho học");
     await click("Từ vựng");
     await click("HSK 1");
     await page.locator(".summary").getByText("0 / 500 đã học").waitFor();

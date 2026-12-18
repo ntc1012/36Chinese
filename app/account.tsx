@@ -12,6 +12,14 @@ import {
 } from "lucide-react";
 import { apply, empty, synchronize } from "./sync.mjs";
 export type Progress = {
+  activity?: Record<
+    string,
+    {
+      ink: Record<string, number>;
+      tones: Record<string, number>;
+      minutes: number[];
+    }
+  >;
   writing?: Record<string, number>;
   toneBest?: Record<string, number>;
   saved: string[];
@@ -19,8 +27,9 @@ export type Progress = {
   days: Record<string, string[]>;
 };
 type Change =
-  | { type: "writing"; char: string; errors: number }
-  | { type: "tone"; mode: string; score: number }
+  | { type: "minute"; date: string; slot: number }
+  | { type: "writing"; date: string; char: string; errors: number }
+  | { type: "tone"; date: string; mode: string; score: number }
   | { type: "bookmark"; word: string; save: boolean }
   | {
       type: "review";

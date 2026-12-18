@@ -57,3 +57,9 @@ Mở Luyện viết hoặc chọn một từ trên thẻ học để tập từn
 [Hanzi Writer](https://hanziwriter.org/) kiểm tra gần đúng hình dạng, hướng và thứ tự nét. Khi chạy npm run dev hoặc npm run build, scripts/writing-data.mjs chia [dữ liệu nét](https://github.com/chanind/hanzi-writer-data) thành các tệp tĩnh tải theo nhu cầu. Giấy phép được phân phối tại /strokes/ARPHICPL.TXT và /strokes/hanzi-writer-license.txt.
 
 Đặt BASE_URL tới ứng dụng rồi chạy node tests/writing-browser.mjs để kiểm tra với chuột và cảm ứng mô phỏng trên Chrome.
+
+## Dashboard và thống kê
+
+Tổng quan hiển thị nhiệm vụ theo ngày địa phương và biểu đồ 7 ngày. Mở Kho học để xem bài học, kho HSK và sổ từ. Luyện tập chứa Pinyin, bài nghe và luyện viết. Thống kê hiển thị cách tính XP, cấp độ và các kỷ lục. Nút mặt trăng đổi giao diện riêng cho trình duyệt.
+
+XP được suy ra từ lịch ôn và hoạt động từng ngày. Khi đồng bộ, cùng một từ, chữ, dạng nghe hoặc phút hoạt động chỉ được ghi nhận một lần trong ngày. Thời gian là ước tính theo phút trọn vẹn trong phiên có tương tác.
