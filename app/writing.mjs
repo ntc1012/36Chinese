@@ -3,7 +3,9 @@ export const starters = Array.from(
   "人大天口日月水火木山中小一二三十上下左右你我好学汉字永",
 );
 export function hanzi(text) {
-  return Array.from(new Set(text.match(/\p{Script=Han}/gu) || []));
+  return Array.from(
+    new Set(text.match(/[\p{Script=Han}\u2E80-\u2EFF]/gu) || []),
+  );
 }
 export function writingIndex(rows) {
   const byChar = new Map();

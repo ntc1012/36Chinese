@@ -7,11 +7,13 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { WritingAnalysis } from "./hanzi";
 import Practice from "./brush";
 import { bucket, hanzi, starters, writingIndex } from "./writing.mjs";
 import { bands, searchWords, indexWords } from "./vocab.mjs";
 import "./writing.css";
 type Props = {
+  go: (n: number, c?: string) => void;
   catalog: ReturnType<typeof indexWords>;
   saved: string[];
   best: Record<string, number>;
@@ -20,6 +22,7 @@ type Props = {
   speak: (text: string) => void;
 };
 export default function Writing({
+  go,
   catalog,
   saved,
   best,
@@ -195,6 +198,7 @@ export default function Writing({
                 </button>
               </div>
             </div>
+            <WritingAnalysis char={active} go={go} />
             <Board
               key={active}
               char={active}

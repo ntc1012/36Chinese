@@ -69,3 +69,7 @@ XP được suy ra từ lịch ôn và hoạt động từng ngày. Khi đồng 
 Vào Kho học → Bộ từ để học 16 chủ đề, sao chép một chủ đề hoặc tự tạo bộ. Thẻ từ có sẵn dùng chung lịch ôn với kho HSK. Đánh dấu khó, ghi chú và lưu trữ áp dụng trong từng bộ. Lưu trữ thẻ HSK trong một bộ vẫn giữ lịch ôn chung. Từ tự nhập có lịch riêng, xóa từ tự nhập sẽ bỏ cả lịch ôn của từ đó.
 
 Nhập CSV UTF-8, dán từ bảng tính hoặc dùng trang đầu của tệp XLSX. Các cột theo thứ tự gồm chữ Hán, Pinyin, nghĩa Việt, ghi chú, từ khó và lưu trữ. Hai cột cuối dùng 1 hoặc 0. Có thể chỉ điền chữ Hán nếu đã có trong kho. Khi có nhiều nghĩa nên chọn trực tiếp từ Kho HSK. Xuất Excel để lấy mẫu. Tệp được đọc trong trình duyệt. Các mục đã nhập được lưu cùng tiến độ cá nhân.
+
+## Bộ thủ và cấu tạo chữ
+
+Mở Kho học → Bộ thủ hoặc chọn từng chữ trên thẻ từ. Màn luyện viết có mục mở rộng để tra cứu mà vẫn giữ bài đang viết. Số nét lọc theo 214 bộ Khang Hy, số nét luyện theo mẫu Hanzi Writer. Xem [nguồn và giấy phép](public/hanzi-sources.txt). Sau npm ci, chạy node scripts/writing-data.mjs rồi python scripts/characters.py để tạo lại dữ liệu. Các tệp được phục vụ tĩnh, không cần truy vấn API khi học.

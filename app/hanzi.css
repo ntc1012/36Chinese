@@ -1,0 +1,256 @@
+.han {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.han h2 {
+  font-size: 19px;
+}
+.hanIntro,
+.hanMain,
+.hanFilters,
+.hanForms,
+.hanNav,
+.hanBranch > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hanIntro,
+.hanNav {
+  justify-content: space-between;
+}
+.hanIntro {
+  padding: 20px 25px;
+  background: var(--mint);
+  border-radius: 18px;
+  color: var(--green);
+}
+.hanIntro > span {
+  font-size: 50px;
+  white-space: nowrap;
+}
+.hanFilters select {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--panel);
+  padding: 12px;
+  font: inherit;
+}
+.hanRadicals,
+.hanGrid,
+.hanExamples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 184px), 1fr));
+  gap: 10px;
+}
+.hanRadicals button,
+.hanGrid button,
+.hanCard,
+.hanExamples button {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 14px;
+}
+.hanRadicals button,
+.hanExamples button {
+  justify-content: start;
+  text-align: left;
+}
+.hanRadicals strong {
+  text-transform: capitalize;
+}
+.hanRadicals small {
+  margin: 0;
+  font-size: 12px;
+}
+.hanRadicals span,
+.hanMain > span,
+.hanGrid span,
+.hanBranch span {
+  font:
+    36px "Microsoft YaHei",
+    "PingFang SC",
+    sans-serif;
+  color: var(--green);
+}
+.hanRadicals span,
+.hanMain > span {
+  display: grid;
+  place-items: center;
+  background: var(--mint);
+  width: 52px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.hanRadicals button:hover,
+.hanGrid button:hover,
+.hanExamples button:hover {
+  border-color: var(--green);
+}
+.hanGrid {
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+}
+.hanGrid button {
+  flex-direction: column;
+  font-size: 13px;
+  position: relative;
+  gap: 5px;
+}
+.hanGrid button svg {
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  color: var(--green);
+}
+.hanCard {
+  padding: 22px;
+}
+.hanMain {
+  flex-wrap: wrap;
+}
+.hanMain > span {
+  font-size: 58px;
+  width: 88px;
+}
+.hanMain h2 {
+  display: inline;
+  font-size: 24px;
+}
+.hanMain .primary {
+  margin-left: auto;
+}
+.hanInline {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 14px;
+  text-align: left;
+}
+.hanInline summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.hanSummary {
+  line-height: 1.8;
+  margin: 14px 0;
+}
+.hanSummary strong {
+  margin-right: 8px;
+}
+.hanBranch {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+  min-width: 0;
+  background: var(--mint);
+  border-radius: 14px;
+  padding: 10px;
+  margin-top: 12px;
+}
+.hanBranch > div {
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.hanBranch .hanBranch {
+  margin: 0;
+  border: 1px solid var(--border);
+  padding: 6px;
+}
+.hanBranch small {
+  margin: 0;
+  color: var(--green);
+}
+.hanBranch button {
+  flex-direction: column;
+  background: var(--panel);
+  gap: 3px;
+  min-width: 72px;
+  font-size: 13px;
+}
+.hanBranch button:hover {
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.hanBranch b {
+  font-size: 12px;
+  color: var(--red);
+}
+.hanForms {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.hanForms button {
+  font-size: 23px;
+  background: var(--mint);
+}
+.hanForms button:disabled,
+.hanBranch button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.hanExamples button {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.hanExamples b {
+  font-size: 21px;
+  color: var(--green);
+  margin-right: 6px;
+}
+.hanSource a {
+  color: var(--green);
+}
+@media (max-width: 620px) {
+  .hanRadicals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .hanRadicals button {
+    padding: 9px 7px;
+    gap: 6px;
+    font-size: 13px;
+    position: relative;
+  }
+  .hanRadicals button svg {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+  }
+  .hanRadicals span {
+    width: 37px;
+    font-size: 26px;
+  }
+  .hanRadicals small {
+    font-size: 11px;
+  }
+  .hanIntro {
+    padding: 15px;
+  }
+  .hanIntro > span {
+    font-size: 30px;
+  }
+  .hanCard {
+    padding: 13px;
+  }
+  .hanMain > span {
+    width: 57px;
+    font-size: 39px;
+  }
+  .hanMain .primary {
+    padding: 10px;
+  }
+  .hanFilters select {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+  .hanBranch > div {
+    gap: 5px;
+  }
+  .hanBranch button {
+    min-width: 56px;
+  }
+}

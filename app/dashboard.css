@@ -273,3 +273,35 @@ details.dashBox {
     height: 140px;
   }
 }
+
+@media (max-width: 740px) {
+  main .subnav {
+    width: 100%;
+    justify-content: space-around;
+  }
+  main .subnav button {
+    flex: 1;
+    padding: 9px 2px;
+    white-space: nowrap;
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  main .subnav button svg {
+    display: none;
+  }
+}
+.hanQuick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.hanQuick button {
+  background: var(--mint);
+  color: var(--green);
+  font-size: 19px;
+  padding: 5px 9px;
+}

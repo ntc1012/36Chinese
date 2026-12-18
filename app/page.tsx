@@ -19,7 +19,11 @@ import {
   NotebookText,
 } from "lucide-react";
 import dynamic from "next/dynamic";
-import { ChartColumn, PenLine } from "lucide-react";
+import { ChartColumn, PenLine, Blocks } from "lucide-react";
+const Hanzi = dynamic(() => import("./hanzi"), {
+  ssr: false,
+  loading: () => <p>Đang mở bảng bộ thủ…</p>,
+});
 const Decks = dynamic(() => import("./deck-panel"), {
   ssr: false,
   loading: () => <p>Đang mở bộ từ…</p>,
@@ -48,6 +52,7 @@ const nav = [
   "Luyện viết",
   "Thống kê",
   "Bộ từ",
+  "Bộ thủ",
 ];
 const icons = [
   House,
@@ -59,6 +64,7 @@ const icons = [
   PenLine,
   ChartColumn,
   Layers,
+  Blocks,
 ];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
@@ -82,7 +88,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   const p = sync.progress;
   useStudyMinutes(sync.change);
   const s = stats(p, now);
-  const groups = [[0], [1, 3, 8, 4], [2, 6], [5], [7]];
+  const groups = [[0], [1, 3, 8, 9, 4], [2, 6], [5], [7]];
   const group = groups.findIndex((g) => g.includes(page));
   const [base, setCatalog] = useState(starter);
   const catalog = useMemo(() => withPersonal(base, p.decks), [base, p.decks]);
@@ -431,8 +437,20 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             renderRows={renderRows}
           />
         )}
+        {page === 9 && (
+          <Hanzi
+            key={seed}
+            seed={seed}
+            go={go}
+            best={p.writing ?? {}}
+            words={catalog.all}
+            speak={speak}
+            start={start}
+          />
+        )}
         {page === 6 && (
           <Writing
+            go={go}
             catalog={catalog}
             saved={p.saved}
             best={p.writing ?? {}}
@@ -529,6 +547,26 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
                 <PenLine size={17} />
                 Luyện viết
               </button>
+            </div>
+            <div className="hanQuick">
+              Phân tích chữ{" "}
+              {Array.from(
+                new Set(
+                  Array.from(current[0]).filter((c) =>
+                    /\p{Script=Han}/u.test(c),
+                  ),
+                ),
+              ).map((c) => (
+                <button
+                  key={c}
+                  onClick={() => {
+                    dialog.current?.close();
+                    go(9, c);
+                  }}
+                >
+                  {c}
+                </button>
+              ))}
             </div>
             {!keyOf(current).startsWith("own:") && (
               <select

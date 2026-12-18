@@ -1,0 +1,25 @@
+36Chinese · Bộ thủ và cấu tạo chữ Hán
+
+Bảng bộ thủ Khang Hy và thông tin tra cứu
+Unicode 17.0.0, CJKRadicals.txt và Unihan (kRSUnicode, kTraditionalVariant, kMandarin, kVietnamese, kTotalStrokes).
+https://www.unicode.org/Public/17.0.0/ucd/
+https://www.unicode.org/reports/tr38/
+Giấy phép Unicode V3 tại /unicode-license.txt
+Tên bộ và nghĩa tiếng Việt được biên soạn riêng. Số nét bộ gốc dùng để tra cứu theo Khang Hy. Số nét trên mẫu viết theo Hanzi Writer Data, xem /strokes/ARPHICPL.TXT.
+
+Âm Hán Việt
+hanviet-pinyin-words 2.1.7 (MIT), https://github.com/ph0ngp/hanviet-pinyin-words
+Giấy phép tại /hanviet-license.txt
+Các cách đọc được gộp từ chữ tương ứng và dạng phồn thể, có hiệu đính. Âm Việt tham khảo từ Unihan khi thiếu âm Hán Việt có thể là âm Nôm.
+Đối chiếu bổ sung
+https://hvdic.thivien.net/whv/羡
+https://hvdic.thivien.net/hv/t/đôn
+https://en.wiktionary.org/wiki/痹
+
+Sơ đồ cấu tạo trong components.json
+Derived from Make Me a Hanzi dictionary.txt (Unihan and CJKlib), LGPL-3.0-or-later.
+https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92
+Modified 2026-12-18 by 36Chinese to retain IDS and explicit phonetic/semantic roles only. The modified data remains under LGPL-3.0-or-later.
+Licenses at /mmah-lgpl.txt and /mmah-gpl.txt
+Source and generation script https://github.com/ntc1012/36Chinese/blob/main/scripts/characters.py
+Thành phần gợi âm không nhất thiết có cùng cách đọc hiện đại. Cấu tạo hình thể không phải kết luận về nguồn gốc lịch sử của chữ.
