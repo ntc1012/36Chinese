@@ -19,20 +19,14 @@ import {
   NotebookText,
 } from "lucide-react";
 import Landscape from "./Landscape";
-import { lessons, words, tones } from "./data";
+import Pinyin from "./pinyin-panel";
+import { lessons, words } from "./data";
 import { schedule, dueWords } from "./review.mjs";
 
 import { Library } from "./library";
 import { indexWords, keyOf, searchWords } from "./vocab.mjs";
 const starter = indexWords([], words);
-const nav = [
-  "Tổng quan",
-  "Bài học",
-  "Thanh điệu",
-  "Từ vựng",
-  "Sổ từ",
-  "Ôn tập",
-];
+const nav = ["Tổng quan", "Bài học", "Pinyin", "Từ vựng", "Sổ từ", "Ôn tập"];
 const icons = [House, BookOpen, AudioLines, NotebookText, Bookmark, Layers];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
@@ -313,7 +307,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
                       <small>
                         {
                           [
-                            "5 thanh điệu",
+                            "Luyện thanh điệu",
                             p.saved.length + " từ đã lưu",
                             due.length + " từ đến hạn",
                           ][i]
@@ -344,42 +338,12 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
           </div>
         )}
         {page === 2 && (
-          <>
-            <p>Nghe từng âm, quan sát đường cao độ rồi đọc theo.</p>
-            <div className="grid">
-              {tones.map(([h, pin, vi, desc, path], i) => (
-                <article key={h}>
-                  <div className="row">
-                    <strong>
-                      {i === 4 ? "Thanh nhẹ" : "Thanh " + (i + 1)}
-                    </strong>
-                    {sound(h)}
-                  </div>
-                  <div className="row">
-                    <span lang="zh">{h}</span>
-                    <svg width="130" viewBox="0 0 160 105" aria-hidden>
-                      <path
-                        d="M0 15H160M0 50H160M0 85H160"
-                        stroke="#ddd"
-                        strokeDasharray="4 4"
-                      />
-                      <path
-                        d={path}
-                        stroke="#cb4a33"
-                        strokeWidth="6"
-                        strokeLinecap="round"
-                        fill="none"
-                      />
-                    </svg>
-                  </div>
-                  <strong>
-                    {pin} · {vi}
-                  </strong>
-                  <p>{desc}</p>
-                </article>
-              ))}
-            </div>
-          </>
+          <Pinyin
+            best={p.toneBest ?? {}}
+            onComplete={(mode, score) =>
+              sync.change({ type: "tone", mode, score })
+            }
+          />
         )}
         {[3, 4, 5].includes(page) && catalog === starter && (
           <div className="empty">

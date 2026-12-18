@@ -1,0 +1,454 @@
+.pinyin {
+  --jade: #205c50;
+}
+.pyHead,
+.pyTools,
+.pyIntro,
+.pyTabs,
+.recorder,
+.rule,
+.pyCount,
+.choices,
+.tone span,
+.quizModes button,
+.pyLine,
+.pyLine > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pyHead,
+.pyCount,
+.tone span,
+.rule {
+  justify-content: space-between;
+}
+.pyHead {
+  margin-bottom: 21px;
+  gap: 6px;
+}
+.pyTabs {
+  border-bottom: 1px solid var(--border);
+  gap: 18px;
+}
+.pyTabs button {
+  padding: 12px 2px;
+  border-radius: 0;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+}
+.pyTabs [aria-pressed="true"] {
+  color: var(--red);
+  border-color: var(--red);
+  font-weight: 600;
+}
+.pyHead > button,
+.pyTools select {
+  background: white;
+  border: 1px solid var(--border);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.pyTools {
+  margin-bottom: 20px;
+}
+.pyTools select {
+  padding: 13px;
+}
+.pySample,
+.pyGrid,
+.pyInfo,
+.toneGuide article,
+.quiz,
+.quizModes button {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 18px;
+}
+.pySample {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 20px;
+  padding: 20px;
+  scroll-margin-top: 12px;
+}
+.pyIntro {
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 8px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.pyIntro strong {
+  font-size: 38px;
+  line-height: 1.2;
+}
+.pyIntro > div:first-child small {
+  letter-spacing: 2px;
+  color: var(--red);
+  font-weight: 600;
+  font-size: 11px;
+}
+.pyIntro small {
+  max-width: 210px;
+}
+.pyNotes,
+.toneGuide {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.toneGuide {
+  grid-template-columns: repeat(5, 1fr);
+  margin-bottom: 18px;
+}
+.tone.t1 {
+  --c: #b34231;
+  --bg: #fff0e9;
+}
+.tone.t2 {
+  --c: #186858;
+  --bg: #e8f5ec;
+}
+.tone.t3 {
+  --c: #295c95;
+  --bg: #eaf2ff;
+}
+.tone.t4 {
+  --c: #825195;
+  --bg: #f6edfa;
+}
+.tone.t5 {
+  --c: #66685c;
+  --bg: #f1f1e9;
+}
+.tone button,
+button.tone {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--c);
+  border: 2px solid transparent;
+  font-size: 13px;
+  border-radius: 13px;
+}
+.tone button:hover,
+button.tone[aria-pressed="true"],
+button.tone:hover:not(:disabled) {
+  border-color: var(--c);
+}
+.tone span {
+  width: 100%;
+  gap: 3px;
+  white-space: nowrap;
+}
+.contour {
+  width: 100%;
+  max-width: 110px;
+  height: 55px;
+}
+.tone b {
+  font-size: 24px;
+  font-weight: 600;
+}
+.recorder {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  flex-wrap: wrap;
+}
+.recorder button {
+  color: var(--jade);
+  background: #edf4ee;
+  font-size: 14px;
+}
+.recorder small {
+  margin: 0;
+}
+.recorder audio {
+  height: 38px;
+  max-width: 100%;
+}
+.pyCount {
+  margin: 18px auto 10px;
+}
+.pyCount button,
+.rule button {
+  color: var(--red);
+  font-size: 14px;
+}
+.pyLine,
+.rule {
+  padding: 14px 18px;
+  gap: 16px;
+}
+.pyLine + .pyLine,
+.rule + .rule {
+  border-top: 1px solid var(--border);
+}
+.pyLine > strong {
+  color: var(--jade);
+  font-size: 19px;
+  min-width: 34px;
+  text-align: center;
+}
+.pyLine > div {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 6px;
+}
+.pyLine button {
+  background: #f6f6f1;
+  font-size: 14px;
+  padding: 10px 2px;
+  border-radius: 8px;
+}
+.pyLine button:hover,
+.pyLine button[aria-pressed="true"] {
+  background: var(--jade);
+  color: white;
+}
+.pyInfo {
+  margin-top: 18px;
+  padding: 18px;
+}
+.pyInfo summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.pyInfo p,
+.pinyin > p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 12px auto;
+}
+.toneGuide article {
+  padding: 9px;
+  text-align: center;
+  border-radius: 15px;
+  min-width: 0;
+}
+.toneGuide article > strong {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.toneGuide article small {
+  padding-bottom: 8px;
+}
+.pinyin h2 {
+  margin: 24px 0 16px;
+}
+.rule p {
+  font-size: 14px;
+}
+.rule button {
+  text-align: left;
+  justify-content: start;
+  min-width: 200px;
+  background: #fcf4ef;
+  padding: 12px;
+}
+.rule button small {
+  margin: 3px 0 0;
+}
+.quizModes {
+  display: grid;
+  gap: 14px;
+}
+.quizModes button {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 24px;
+  gap: 18px;
+}
+.quizModes button > svg:first-child {
+  background: #edf4ee;
+  color: var(--jade);
+  padding: 11px;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+}
+.quizModes button > svg:last-child {
+  margin-left: auto;
+}
+.quizModes button strong {
+  font-size: 18px;
+}
+.quizModes small:last-child {
+  color: var(--red);
+  font-weight: 600;
+}
+.quiz {
+  padding: 25px;
+  text-align: center;
+}
+.quiz progress {
+  margin: 12px auto;
+}
+.quiz h2 {
+  margin: 24px 0;
+}
+.choices {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 22px auto;
+}
+.choices button {
+  width: clamp(98px, 14vw, 136px);
+}
+.choices button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.choices button.right {
+  border-color: var(--jade);
+  opacity: 1;
+}
+.choices button.wrong {
+  border-color: var(--red);
+  opacity: 1;
+}
+.feedback {
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+.quiz .primary {
+  margin: 12px auto;
+}
+.pinyin [role="alert"] {
+  color: var(--red);
+}
+@media (max-width: 1100px) {
+  .pySample {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .pyIntro {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+    padding-left: 0;
+  }
+  .toneGuide {
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .pyHead {
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .pyTabs {
+    gap: 10px;
+  }
+  .pyTabs button,
+  .pyHead > button {
+    font-size: 12px;
+    padding: 10px 2px;
+  }
+  .pyHead > button {
+    gap: 3px;
+    padding: 7px;
+  }
+  .pyTools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .pyTools label {
+    grid-column: 1/-1;
+  }
+  .pyTools select {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .pySample,
+  .quiz {
+    padding: 12px;
+  }
+  .pyIntro {
+    gap: 18px;
+  }
+  .pyNotes {
+    gap: 4px;
+  }
+  .pyNotes button {
+    font-size: 11px;
+    padding: 8px 3px;
+    gap: 0;
+  }
+  .pyNotes span {
+    justify-content: center;
+  }
+  .pyNotes span svg {
+    display: none;
+  }
+  .pyNotes b {
+    font-size: clamp(12px, 3.8vw, 20px);
+  }
+  .pyNotes .contour {
+    height: 39px;
+  }
+  .pyLine {
+    padding: 10px 8px;
+    gap: 5px;
+  }
+  .pyLine > strong {
+    min-width: 24px;
+    font-size: 16px;
+  }
+  .pyLine > div {
+    grid-template-columns: repeat(auto-fill, minmax(53px, 1fr));
+    gap: 4px;
+  }
+  .pyLine button {
+    font-size: 12px;
+  }
+  .rule {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .toneGuide {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .quizModes button {
+    padding: 16px;
+    gap: 10px;
+  }
+  .choices {
+    gap: 6px;
+  }
+  .choices button {
+    width: 43%;
+  }
+  .choices .contour {
+    height: 40px;
+  }
+  .recorder small {
+    font-size: 11px;
+    flex: 1;
+    min-width: 140px;
+  }
+}
+
+.pySample .tip {
+  grid-column: 1/-1;
+  margin: 0;
+  color: #486057;
+}
+.pyTabs button {
+  transition: none;
+}

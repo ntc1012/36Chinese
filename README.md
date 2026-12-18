@@ -39,3 +39,13 @@ Bộ tham khảo GF 0025-2021 có 11.092 mục, với 500, 772, 973, 1.000, 1.07
 - Chạy `python scripts/hsk.py` với Python 3 để tạo lại JSON từ hai bản nguồn đã ghim và các nghĩa trong `scripts/glosses.txt`. Thứ tự trường là chữ, Pinyin, nghĩa Việt, cấp, mã ôn tập, chữ phồn thể hỗ trợ tra cứu.
 - Không thay đổi mã ôn tập khi cập nhật dữ liệu. Chữ đầu tiên giữ khóa dạng chữ Hán tương thích bản nhập môn, các mục trùng dùng mã riêng.
 - Chạy `node tests/library.mjs` với biến môi trường BASE_URL trỏ tới ứng dụng đang chạy để kiểm tra kho từ trên máy tính và điện thoại.
+
+## Pinyin và thanh điệu
+
+Bảng chính có 411 âm tiết, lọc theo 21 thanh mẫu và 36 vận mẫu. y và w là nhóm tra cứu theo cách viết. Dùng `nv3`, `nü3` hoặc `nǚ` để thử tìm âm. Bốn dạng luyện cho mỗi âm tiết minh họa thanh điệu, kể cả tổ hợp ít dùng. Nghe thanh nhẹ trong từ hai âm tiết. Thán từ và âm hiếm nằm trong ghi chú riêng.
+
+Bài nghe gồm thanh đơn, phân biệt thanh 2 và 3, nhận diện thanh cuối. Điểm cao nhất của mỗi dạng được lưu trong tiến độ cá nhân. Micro chỉ bật khi nhấn Đọc theo, thu tối đa bốn giây. Bản thu tạm nằm trong bộ nhớ trình duyệt để người học tự so sánh và không gửi lên máy chủ.
+
+Âm thanh [Audio-CMN](https://github.com/hugolpz/audio-cmn) (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. Xem [ghi nguồn các bản thu](public/pinyin/NOTICE.txt). Tham khảo [bảng ghép âm](https://en.wikipedia.org/wiki/Pinyin_table) và [Mastering Mandarin Sounds](https://pressbooks.uiowa.edu/zheng/).
+
+Chạy `node tests/pinyin-browser.mjs` với BASE_URL trỏ tới ứng dụng để thử nghe, ghi âm bằng micro giả lập, làm bài và xem điểm trên hai kích thước màn hình.

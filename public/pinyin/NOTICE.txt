@@ -1,0 +1,8 @@
+Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez.
+https://github.com/hugolpz/audio-cmn/tree/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Syllables by Chen Wang. Word recordings by Yue Tan.
+Selected MP3 files copied without audio changes from 64k/syllabs and 64k/hsk.
+Filenames omit cmn-. The jv4 clip is named ju4. The letter v represents ü.
+This license covers the audio samples in this directory.

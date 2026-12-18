@@ -4,7 +4,10 @@ export function apply(progress, change) {
   const saved = new Set(progress.saved);
   const cards = { ...progress.cards };
   const days = { ...progress.days };
-  if (change.type === "bookmark") {
+  const best = { ...progress.toneBest };
+  if (change.type === "tone") {
+    best[change.mode] = Math.max(best[change.mode] ?? 0, change.score);
+  } else if (change.type === "bookmark") {
     if (change.save) saved.add(change.word);
     else saved.delete(change.word);
   } else if (change.type === "review") {
@@ -14,13 +17,20 @@ export function apply(progress, change) {
     ];
   } else if (change.type === "import") {
     const guest = change.progress;
+    for (const [mode, score] of Object.entries(guest.toneBest || {}))
+      best[mode] = Math.max(best[mode] ?? 0, score);
     for (const word of guest.saved) saved.add(word);
     for (const [word, card] of Object.entries(guest.cards))
       if (!cards[word]) cards[word] = card;
     for (const [date, words] of Object.entries(guest.days))
       days[date] = [...new Set([...(days[date] || []), ...words])];
   }
-  return { saved: [...saved], cards, days };
+  return {
+    saved: [...saved],
+    cards,
+    days,
+    ...(Object.keys(best).length ? { toneBest: best } : {}),
+  };
 }
 
 // Re-read on a conflicting revision, replaying only this device's changes.

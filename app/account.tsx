@@ -12,11 +12,13 @@ import {
 } from "lucide-react";
 import { apply, empty, synchronize } from "./sync.mjs";
 export type Progress = {
+  toneBest?: Record<string, number>;
   saved: string[];
   cards: Record<string, { days: number; due: number }>;
   days: Record<string, string[]>;
 };
 type Change =
+  | { type: "tone"; mode: string; score: number }
   | { type: "bookmark"; word: string; save: boolean }
   | {
       type: "review";
@@ -171,7 +173,13 @@ export function useProgress(
           }));
         current = pending.map((e) => e.change).reduce(apply, empty);
         const local = guest();
-        offer(!!(local.saved.length || Object.keys(local.cards).length));
+        offer(
+          !!(
+            local.toneBest ||
+            local.saved.length ||
+            Object.keys(local.cards).length
+          ),
+        );
       }
     } catch {
       notify("Không thể đọc dữ liệu cũ trên thiết bị này.");

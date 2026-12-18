@@ -37,6 +37,7 @@ try {
     await click("Tiếp tục học");
     assert.equal(await page.locator(".card > [lang]").textContent(), "我");
     await click("Đóng");
+    await click("Pinyin");
     await click("Thanh điệu");
     assert.equal(await page.locator("article").count(), 5);
     assert.deepEqual(errors, []);
