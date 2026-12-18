@@ -1,0 +1,18 @@
+import "@fontsource/be-vietnam-pro/400.css";
+import "@fontsource/be-vietnam-pro/500.css";
+import "@fontsource/be-vietnam-pro/600.css";
+import "@fontsource/be-vietnam-pro/700.css";
+import "@fontsource/ma-shan-zheng/chinese-simplified.css";
+import "./style.css";
+
+export const metadata = {
+  title: "36Chinese · Học tiếng Trung",
+  description: "Học chữ Hán, thanh điệu và từ vựng tiếng Trung cho người Việt.",
+};
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="vi">
+      <body>{children}</body>
+    </html>
+  );
+}

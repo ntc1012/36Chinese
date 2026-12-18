@@ -1,0 +1,478 @@
+"use client";
+import { useState, useEffect, useRef } from "react";
+import {
+  House,
+  BookOpen,
+  AudioLines,
+  Bookmark,
+  Layers,
+  ArrowRight,
+  Volume2,
+  ChevronRight,
+  Check,
+  X,
+  Search,
+  RotateCcw,
+  Flame,
+  GraduationCap,
+  Clock3,
+  NotebookText,
+} from "lucide-react";
+import Landscape from "./Landscape";
+import { lessons, words, tones } from "./data";
+import { schedule, dueWords } from "./review.mjs";
+
+const nav = [
+  "Tổng quan",
+  "Bài học",
+  "Thanh điệu",
+  "Từ vựng",
+  "Sổ từ",
+  "Ôn tập",
+];
+const icons = [House, BookOpen, AudioLines, NotebookText, Bookmark, Layers];
+type Progress = {
+  saved: string[];
+  cards: Record<string, { days: number; due: number }>;
+  days: Record<string, string[]>;
+};
+const initial: Progress = { saved: [], cards: {}, days: {} };
+function dateKey(d: Date) {
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join("-");
+}
+function streak(days: Progress["days"], now: number) {
+  const d = new Date(now);
+  if (!days[dateKey(d)]) d.setDate(d.getDate() - 1);
+  let count = 0;
+  while (days[dateKey(d)]) {
+    count++;
+    d.setDate(d.getDate() - 1);
+  }
+  return count;
+}
+export default function Home() {
+  const [p, set] = useState(initial),
+    [now, time] = useState(0),
+    [page, tab] = useState(0);
+  const [query, search] = useState(""),
+    [message, notify] = useState("");
+  const [queue, play] = useState<string[][]>([]),
+    [index, step] = useState(0),
+    [show, flip] = useState(false);
+  const [label, title] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("36zh.v1");
+      if (raw) set(JSON.parse(raw));
+    } catch {
+      notify("Không thể đọc tiến độ trên trình duyệt này.");
+    }
+    time(Date.now());
+    const timer = setInterval(() => time(Date.now()), 15000);
+    return () => clearInterval(timer);
+  }, []);
+  useEffect(() => {
+    if (message) {
+      const t = setTimeout(() => notify(""), 4500);
+      return () => clearTimeout(t);
+    }
+  }, [message]);
+  function store(next: Progress) {
+    set(next);
+    time(Date.now());
+    try {
+      localStorage.setItem("36zh.v1", JSON.stringify(next));
+    } catch {
+      notify("Trình duyệt không cho lưu. Tiến độ chỉ còn trong phiên này.");
+    }
+  }
+  function go(n: number) {
+    tab(n);
+    search("");
+    window.scrollTo(0, 0);
+  }
+  function save(h: string) {
+    store({
+      ...p,
+      saved: p.saved.includes(h)
+        ? p.saved.filter((x) => x !== h)
+        : [...p.saved, h],
+    });
+  }
+  function speak(text: string) {
+    const warn = () =>
+      notify(
+        "Thiết bị chưa phát được tiếng Trung. Hãy kiểm tra giọng đọc zh-CN.",
+      );
+    if (!window.speechSynthesis) return warn();
+    window.speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(text);
+    voice.lang = "zh-CN";
+    voice.rate = 0.84;
+    voice.onerror = (e) => {
+      if (!["canceled", "interrupted"].includes(e.error)) warn();
+    };
+    window.speechSynthesis.speak(voice);
+  }
+  function start(name: string, rows: string[][]) {
+    title(name);
+    play(rows);
+    step(0);
+    flip(false);
+    dialog.current?.showModal();
+  }
+  const current = queue[index];
+  function grade(known: boolean) {
+    const h = current[0],
+      today = dateKey(new Date());
+    const list = Array.from(new Set([...(p.days[today] || []), h]));
+    store({
+      ...p,
+      cards: { ...p.cards, [h]: schedule(p.cards[h], known, Date.now()) },
+      days: { ...p.days, [today]: list },
+    });
+    step(index + 1);
+    flip(false);
+  }
+  const due = dueWords(p.cards, now)
+    .map((h) => words.find((w) => w[0] === h)!)
+    .filter(Boolean);
+  const count = (rows: string[][]) => rows.filter((w) => p.cards[w[0]]).length;
+  const next = lessons.find((l) => count(l.rows) < l.rows.length);
+  const today = p.days[dateKey(new Date(now))]?.length || 0;
+  const active = next || lessons[0];
+  const list =
+    page === 0
+      ? active.rows
+      : page === 5
+        ? due
+        : words.filter((w) => page !== 4 || p.saved.includes(w[0]));
+  const filtered = list.filter((w) =>
+    w
+      .slice(0, 3)
+      .some((t) => t.toLowerCase().includes(query.toLowerCase().trim())),
+  );
+  function sound(h: string) {
+    return (
+      <button
+        className="sound"
+        aria-label={"Nghe " + h}
+        onClick={() => speak(h)}
+      >
+        <Volume2 size={19} />
+      </button>
+    );
+  }
+  function mark(h: string) {
+    return (
+      <button
+        className={p.saved.includes(h) ? "saved" : ""}
+        aria-label={(p.saved.includes(h) ? "Bỏ lưu " : "Lưu ") + h}
+        onClick={() => save(h)}
+      >
+        <Bookmark
+          size={20}
+          fill={p.saved.includes(h) ? "currentColor" : "none"}
+        />
+      </button>
+    );
+  }
+  const toast = message && <div role="status">{message}</div>;
+  return (
+    <>
+      <aside>
+        <button className="logo" onClick={() => go(0)}>
+          <b lang="zh">中</b>36Chinese
+        </button>
+        <nav>
+          {nav.map((n, i) => {
+            const Icon = icons[i];
+            return (
+              <button
+                key={n}
+                aria-current={page === i ? "page" : undefined}
+                onClick={() => go(i)}
+              >
+                <Icon size={21} />
+                {n}
+                {i === 5 && due.length > 0 && <small>{due.length}</small>}
+              </button>
+            );
+          })}
+        </nav>
+        <div className="goal">
+          <div>
+            <GraduationCap size={21} />
+            Mục tiêu hôm nay
+          </div>
+          <strong>{today}</strong> / 6 từ
+          <progress value={Math.min(today, 6)} max={6} />
+        </div>
+      </aside>
+      <main>
+        <header>
+          <h1>{page ? nav[page] : "Hôm nay"}</h1>
+          <span className="streak">
+            <Flame size={20} fill="#ffab54" color="#ea742b" />
+            {streak(p.days, now)} ngày
+          </span>
+          <b className="avatar" lang="zh">
+            学
+          </b>
+        </header>
+        {!page && (
+          <>
+            <section className="hero">
+              <Landscape />
+              <div className="copy">
+                <div className="eyebrow">
+                  {next
+                    ? "BÀI 0" + (lessons.indexOf(active) + 1) + "  ·  NHẬP MÔN"
+                    : "ÔN TẬP  ·  NHẬP MÔN"}
+                </div>
+                <h2>{next ? active.title : "Củng cố từ vựng"}</h2>
+                <div className="meta">
+                  <BookOpen size={16} />
+                  {next
+                    ? active.rows.length - count(active.rows)
+                    : due.length || words.length}{" "}
+                  từ {next ? "mới" : ""}
+                  <i /> <Clock3 size={16} />
+                  {!next && !due.length ? 15 : 5} phút
+                </div>
+                <button
+                  className="primary"
+                  onClick={() =>
+                    start(
+                      next ? active.title : "Ôn tập",
+                      next
+                        ? active.rows.filter((w) => !p.cards[w[0]])
+                        : due.length
+                          ? due
+                          : words,
+                    )
+                  }
+                >
+                  {!next
+                    ? "Ôn lại"
+                    : count(active.rows)
+                      ? "Tiếp tục học"
+                      : "Bắt đầu học"}
+                  <ArrowRight size={19} />
+                </button>
+              </div>
+            </section>
+            <h2>Luyện tập nhanh</h2>
+            <div className="tiles">
+              {[2, 4, 5].map((n, i) => {
+                const Icon = icons[n];
+                return (
+                  <button key={n} onClick={() => go(n)}>
+                    <span>
+                      <Icon size={25} />
+                    </span>
+                    <div>
+                      <strong>{nav[n]}</strong>
+                      <small>
+                        {
+                          [
+                            "5 thanh điệu",
+                            p.saved.length + " từ đã lưu",
+                            due.length + " từ đến hạn",
+                          ][i]
+                        }
+                      </small>
+                    </div>
+                    <ChevronRight size={18} />
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
+        {page === 1 && (
+          <div className="grid">
+            {lessons.map((l, i) => (
+              <button key={l.title} onClick={() => start(l.title, l.rows)}>
+                <span lang="zh">{l.sub}</span>
+                <strong>
+                  0{i + 1} · {l.title}
+                </strong>
+                <small>
+                  Đã học {count(l.rows)}/{l.rows.length} từ
+                </small>
+                <progress value={count(l.rows)} max={l.rows.length} />
+              </button>
+            ))}
+          </div>
+        )}
+        {page === 2 && (
+          <>
+            <p>Nghe từng âm, quan sát đường cao độ rồi đọc theo.</p>
+            <div className="grid">
+              {tones.map(([h, pin, vi, desc, path], i) => (
+                <article key={h}>
+                  <div className="row">
+                    <strong>
+                      {i === 4 ? "Thanh nhẹ" : "Thanh " + (i + 1)}
+                    </strong>
+                    {sound(h)}
+                  </div>
+                  <div className="row">
+                    <span lang="zh">{h}</span>
+                    <svg width="130" viewBox="0 0 160 105" aria-hidden>
+                      <path
+                        d="M0 15H160M0 50H160M0 85H160"
+                        stroke="#ddd"
+                        strokeDasharray="4 4"
+                      />
+                      <path
+                        d={path}
+                        stroke="#cb4a33"
+                        strokeWidth="6"
+                        strokeLinecap="round"
+                        fill="none"
+                      />
+                    </svg>
+                  </div>
+                  <strong>
+                    {pin} · {vi}
+                  </strong>
+                  <p>{desc}</p>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+        {![1, 2].includes(page) && (
+          <>
+            {!page ? (
+              <div className="row heading">
+                <h2>Từ vựng trong bài</h2>
+                <button onClick={() => go(3)}>
+                  Xem tất cả <ArrowRight size={16} />
+                </button>
+              </div>
+            ) : (
+              <div className="tools">
+                {page !== 5 && (
+                  <label>
+                    <Search size={19} />
+                    <input
+                      value={query}
+                      onChange={(e) => search(e.target.value)}
+                      placeholder="Tìm chữ Hán, Pinyin, nghĩa Việt"
+                    />
+                  </label>
+                )}
+                {filtered.length > 0 && (
+                  <button
+                    className="primary"
+                    onClick={() => start(nav[page], filtered)}
+                  >
+                    <Layers size={18} />
+                    Học {filtered.length} từ
+                  </button>
+                )}
+              </div>
+            )}
+            <section className="table">
+              {filtered.length === 0 ? (
+                <div className="empty">
+                  {page === 5
+                    ? "Chưa có từ đến hạn. Từ chưa nhớ sẽ trở lại sau 10 phút."
+                    : page === 4 && !query
+                      ? "Bấm biểu tượng đánh dấu cạnh một từ để lưu vào đây."
+                      : "Không tìm thấy từ phù hợp."}
+                  <button onClick={() => go(1)}>
+                    Mở bài học <ArrowRight size={17} />
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="word head">
+                    <span>Chữ Hán</span>
+                    <span>Pinyin</span>
+                    <span>Nghĩa tiếng Việt</span>
+                  </div>
+                  {filtered.map((w) => (
+                    <div className="word" key={w[0]}>
+                      <button
+                        lang="zh"
+                        onClick={() => start("Chi tiết từ", [w])}
+                      >
+                        {w[0]}
+                      </button>
+                      <span>{w[1]}</span>
+                      <span>{w[2]}</span>
+                      {sound(w[0])}
+                      {mark(w[0])}
+                    </div>
+                  ))}
+                </>
+              )}
+            </section>
+          </>
+        )}
+      </main>
+      <dialog ref={dialog} aria-label={label}>
+        <div className="row">
+          <strong>{label}</strong>
+          <button aria-label="Đóng" onClick={() => dialog.current?.close()}>
+            <X />
+          </button>
+        </div>
+        <progress value={index} max={queue.length || 1} />
+        {current ? (
+          <div className="card">
+            <small>
+              Thẻ {index + 1} / {queue.length}
+            </small>
+            <div lang="zh">{current[0]}</div>
+            <div className="controls">
+              {sound(current[0])}
+              {mark(current[0])}
+            </div>
+            {show ? (
+              <>
+                <h2>
+                  {current[1]} · {current[2]}
+                </h2>
+                <div className="example">
+                  <span lang="zh">{current[3]}</span>
+                  {sound(current[3])}
+                </div>
+                <p>{current[4]}</p>
+                <div className="actions">
+                  <button onClick={() => grade(false)}>
+                    <RotateCcw size={17} />
+                    Chưa nhớ
+                  </button>
+                  <button className="primary" onClick={() => grade(true)}>
+                    <Check size={17} />
+                    Đã nhớ
+                  </button>
+                </div>
+              </>
+            ) : (
+              <button className="primary" onClick={() => flip(true)}>
+                Xem nghĩa <ArrowRight size={17} />
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="card">
+            <h2>Đã học {queue.length} từ!</h2>
+            <p>Lịch ôn đã được cập nhật trên thiết bị này.</p>
+            <button className="primary" onClick={() => dialog.current?.close()}>
+              Hoàn tất
+            </button>
+          </div>
+        )}
+        {toast}
+      </dialog>
+      {toast}
+    </>
+  );
+}
