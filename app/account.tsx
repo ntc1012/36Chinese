@@ -12,12 +12,14 @@ import {
 } from "lucide-react";
 import { apply, empty, synchronize } from "./sync.mjs";
 export type Progress = {
+  writing?: Record<string, number>;
   toneBest?: Record<string, number>;
   saved: string[];
   cards: Record<string, { days: number; due: number }>;
   days: Record<string, string[]>;
 };
 type Change =
+  | { type: "writing"; char: string; errors: number }
   | { type: "tone"; mode: string; score: number }
   | { type: "bookmark"; word: string; save: boolean }
   | {
@@ -175,6 +177,7 @@ export function useProgress(
         const local = guest();
         offer(
           !!(
+            local.writing ||
             local.toneBest ||
             local.saved.length ||
             Object.keys(local.cards).length
@@ -333,8 +336,8 @@ export function Account({
           <section>
             <strong>Tiến độ khách trên máy này</strong>
             <p>
-              Gộp sổ từ và lịch học vào tài khoản. Giữ lịch ôn trên tài khoản
-              nếu trùng từ. Bản khách vẫn còn trên máy.
+              Gộp sổ từ, lịch học và kết quả luyện viết, nghe vào tài khoản. Giữ
+              lịch ôn trên tài khoản nếu trùng từ. Bản khách vẫn còn trên máy.
             </p>
             <button
               className="primary"

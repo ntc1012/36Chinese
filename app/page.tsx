@@ -18,6 +18,12 @@ import {
   Clock3,
   NotebookText,
 } from "lucide-react";
+import dynamic from "next/dynamic";
+import { PenLine } from "lucide-react";
+const Writing = dynamic(() => import("./writing-panel"), {
+  ssr: false,
+  loading: () => <p>Đang mở vở luyện viết…</p>,
+});
 import Landscape from "./Landscape";
 import Pinyin from "./pinyin-panel";
 import { lessons, words } from "./data";
@@ -26,8 +32,24 @@ import { schedule, dueWords } from "./review.mjs";
 import { Library } from "./library";
 import { indexWords, keyOf, searchWords } from "./vocab.mjs";
 const starter = indexWords([], words);
-const nav = ["Tổng quan", "Bài học", "Pinyin", "Từ vựng", "Sổ từ", "Ôn tập"];
-const icons = [House, BookOpen, AudioLines, NotebookText, Bookmark, Layers];
+const nav = [
+  "Tổng quan",
+  "Bài học",
+  "Pinyin",
+  "Từ vựng",
+  "Sổ từ",
+  "Ôn tập",
+  "Luyện viết",
+];
+const icons = [
+  House,
+  BookOpen,
+  AudioLines,
+  NotebookText,
+  Bookmark,
+  Layers,
+  PenLine,
+];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
 function dateKey(d: Date) {
@@ -92,7 +114,9 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
       return () => clearTimeout(t);
     }
   }, [message]);
-  function go(n: number) {
+  const [seed, openWord] = useState("");
+  function go(n: number, word = "") {
+    openWord(word);
     tab(n);
     search("");
     window.scrollTo(0, 0);
@@ -222,7 +246,14 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
                 onClick={() => go(i)}
               >
                 <Icon size={21} />
-                {n}
+                {i === 6 ? (
+                  <>
+                    <span className="writeLong">Luyện viết</span>
+                    <span className="writeShort">Viết</span>
+                  </>
+                ) : (
+                  n
+                )}
                 {i === 3 && (
                   <small className="navHsk" aria-hidden>
                     HSK
@@ -365,7 +396,19 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             renderRows={renderRows}
           />
         )}
-        {![1, 2, 3].includes(page) &&
+        {page === 6 && (
+          <Writing
+            catalog={catalog}
+            saved={p.saved}
+            best={p.writing ?? {}}
+            seed={seed}
+            finish={(char, errors) =>
+              sync.change({ type: "writing", char, errors })
+            }
+            speak={speak}
+          />
+        )}
+        {![1, 2, 3, 6].includes(page) &&
           (page === 0 || catalog !== starter || issue) && (
             <>
               {!page ? (
@@ -437,6 +480,15 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             <div className="controls">
               {sound(current[0])}
               {mark(keyOf(current), current[0])}
+              <button
+                onClick={() => {
+                  dialog.current?.close();
+                  go(6, current[0]);
+                }}
+              >
+                <PenLine size={17} />
+                Luyện viết
+              </button>
             </div>
             {show ? (
               <>

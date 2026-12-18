@@ -1,0 +1,339 @@
+.writing {
+  --jade: #245f53;
+}
+.writeSearch,
+.characterHead,
+.neighbors,
+.writeTools button,
+.writeFeedback .correct,
+.strokeStrip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.writeSearch {
+  margin-bottom: 18px;
+}
+.writeSearch select {
+  max-width: 40%;
+  background: white;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 13px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.writeCard {
+  padding: 22px 30px 18px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 20px;
+}
+.characterHead {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+}
+.characterHead > strong {
+  font-size: 42px;
+  background: #f8eee3;
+  border-radius: 13px;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  color: #a63727;
+  flex-shrink: 0;
+}
+.characterHead h2 {
+  font-size: 21px;
+}
+.characterHead h2,
+.characterHead small {
+  overflow-wrap: anywhere;
+}
+.characterHead > button {
+  color: var(--jade);
+  background: #edf5ef;
+  border-radius: 50%;
+}
+.neighbors {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  gap: 7px;
+}
+.neighbors button {
+  background: #f6f6f2;
+  color: var(--ink);
+  padding: 9px;
+}
+.writing button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.writeLayout {
+  display: grid;
+  grid-template-columns: minmax(250px, 390px) minmax(230px, 1fr);
+  gap: clamp(22px, 3vw, 60px);
+  align-items: center;
+}
+.paper,
+.examplePad {
+  background-color: #fffaf0;
+  background-image:
+    linear-gradient(45deg, transparent 49.85%, #ebdac9 50%, transparent 50.15%),
+    linear-gradient(
+      -45deg,
+      transparent 49.85%,
+      #ebdac9 50%,
+      transparent 50.15%
+    ),
+    repeating-linear-gradient(to bottom, #dcc4ad 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(to right, #dcc4ad 0 6px, transparent 6px 12px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    1px 100%,
+    100% 1px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.paper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  outline: 1px solid #d6b797;
+  outline-offset: 3px;
+  border-radius: 8px;
+  overflow: hidden;
+  justify-self: center;
+  border: 1px solid #dcbea0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.brushPad,
+.startDot,
+.brushPad > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.brushPad {
+  touch-action: none;
+  cursor: crosshair;
+}
+.startDot {
+  pointer-events: none;
+}
+.examplePad {
+  cursor: default;
+}
+.writeTools {
+  display: grid;
+  gap: 10px;
+}
+.writeTools > button,
+.writeTools .row button {
+  background: #f3f5f0;
+  font-size: 14px;
+  padding: 13px;
+  flex: 1;
+}
+.writeTools button.primary {
+  background: var(--red);
+  color: white;
+}
+.writeTools button:hover:not(:disabled) {
+  background: #e4eee7;
+  color: var(--jade);
+}
+.writeTools button.primary:hover:not(:disabled) {
+  background: #a63428;
+  color: white;
+}
+.writeFeedback {
+  margin-bottom: 8px;
+}
+.writeFeedback strong {
+  font-size: 21px;
+}
+.writeFeedback span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.writeFeedback p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.writeFeedback .miss {
+  color: var(--red);
+}
+.writeFeedback .correct {
+  color: var(--jade);
+  font-weight: 600;
+}
+.writeFeedback progress {
+  accent-color: var(--jade);
+}
+.writeFeedback progress::-webkit-progress-value {
+  background: var(--jade);
+}
+.strokeStrip {
+  gap: 9px;
+  margin-top: 24px;
+  padding: 15px 1px 6px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.strokeStrip button {
+  border: 1px solid var(--border);
+  padding: 8px;
+  flex-shrink: 0;
+  gap: 4px;
+}
+.strokeStrip button[aria-pressed="true"] {
+  border-color: #ce8071;
+  background: #fff6f2;
+  color: var(--red);
+}
+.strokeStrip button span {
+  font-size: 12px;
+  align-self: flex-start;
+  min-width: 13px;
+}
+.strokeStrip button svg:not(.lucide) {
+  width: 44px;
+  height: 44px;
+}
+.charCounter {
+  margin: 23px auto 12px;
+}
+.characters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+  gap: 9px;
+}
+.characters button {
+  font-size: 30px;
+  background: white;
+  border: 1px solid var(--border);
+  position: relative;
+  min-height: 55px;
+}
+.characters button svg {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: var(--jade);
+}
+.characters button:hover,
+.characters button[aria-pressed="true"] {
+  background: #e5f1ea;
+  color: var(--jade);
+  border-color: var(--jade);
+}
+.waitingInk {
+  padding-block: 130px;
+  text-align: center;
+}
+@media (max-width: 730px) {
+  .writeSearch {
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .writeSearch select,
+  .writeSearch label {
+    padding: 11px 8px;
+    gap: 4px;
+  }
+  .writeCard {
+    padding: 13px;
+  }
+  .writeLayout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .paper {
+    width: min(100%, 320px);
+  }
+  .characterHead {
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .characterHead > strong {
+    width: 40px;
+    height: 40px;
+    font-size: 30px;
+  }
+  .characterHead > div:not(.neighbors) {
+    min-width: 75px;
+    flex: 1;
+  }
+  .characterHead h2 {
+    font-size: 17px;
+  }
+  .characterHead small {
+    font-size: 11px;
+    margin: 0;
+  }
+  .neighbors {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .neighbors button {
+    padding: 7px;
+  }
+  .writeFeedback {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .writeFeedback strong {
+    font-size: 17px;
+  }
+  .writeFeedback p {
+    font-size: 13px;
+    margin: 6px 0;
+  }
+  .writeFeedback progress {
+    margin-top: 7px;
+  }
+  .writeTools {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .writeTools > button,
+  .writeTools .row button {
+    padding: 11px 3px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .writeTools > button:only-of-type,
+  .writeTools > .row,
+  .writeTools > small {
+    grid-column: 1/-1;
+  }
+  .writeTools > .row {
+    gap: 6px;
+  }
+  .writeTools > small {
+    font-size: 11px;
+  }
+  .strokeStrip {
+    margin-top: 12px;
+  }
+  .characters {
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    gap: 6px;
+  }
+}

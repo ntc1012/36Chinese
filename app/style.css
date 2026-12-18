@@ -863,3 +863,20 @@ nav .navHsk {
 .levels button {
   transition: none;
 }
+
+.writeShort {
+  display: none;
+}
+@media (max-width: 920px) {
+  .writeLong {
+    display: none;
+  }
+  .writeShort {
+    display: inline;
+  }
+  nav button {
+    font-size: clamp(9px, 2.45vw, 11px);
+    gap: 4px;
+    white-space: nowrap;
+  }
+}

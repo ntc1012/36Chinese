@@ -5,7 +5,13 @@ export function apply(progress, change) {
   const cards = { ...progress.cards };
   const days = { ...progress.days };
   const best = { ...progress.toneBest };
-  if (change.type === "tone") {
+  const writing = { ...progress.writing };
+  const record = (char, errors) => {
+    writing[char] = Math.min(writing[char] ?? Infinity, errors);
+  };
+  if (change.type === "writing") {
+    record(change.char, change.errors);
+  } else if (change.type === "tone") {
     best[change.mode] = Math.max(best[change.mode] ?? 0, change.score);
   } else if (change.type === "bookmark") {
     if (change.save) saved.add(change.word);
@@ -17,6 +23,8 @@ export function apply(progress, change) {
     ];
   } else if (change.type === "import") {
     const guest = change.progress;
+    for (const [char, errors] of Object.entries(guest.writing || {}))
+      record(char, errors);
     for (const [mode, score] of Object.entries(guest.toneBest || {}))
       best[mode] = Math.max(best[mode] ?? 0, score);
     for (const word of guest.saved) saved.add(word);
@@ -29,6 +37,7 @@ export function apply(progress, change) {
     saved: [...saved],
     cards,
     days,
+    ...(Object.keys(writing).length ? { writing } : {}),
     ...(Object.keys(best).length ? { toneBest: best } : {}),
   };
 }

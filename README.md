@@ -49,3 +49,11 @@ Bài nghe gồm thanh đơn, phân biệt thanh 2 và 3, nhận diện thanh cu�
 Âm thanh [Audio-CMN](https://github.com/hugolpz/audio-cmn) (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. Xem [ghi nguồn các bản thu](public/pinyin/NOTICE.txt). Tham khảo [bảng ghép âm](https://en.wikipedia.org/wiki/Pinyin_table) và [Mastering Mandarin Sounds](https://pressbooks.uiowa.edu/zheng/).
 
 Chạy `node tests/pinyin-browser.mjs` với BASE_URL trỏ tới ứng dụng để thử nghe, ghi âm bằng micro giả lập, làm bài và xem điểm trên hai kích thước màn hình.
+
+## Luyện viết chữ Hán
+
+Mở Luyện viết hoặc chọn một từ trên thẻ học để tập từng chữ. Xem thứ tự nét, tô theo mẫu hoặc ẩn mẫu để tự viết. Nét sai hai lần sẽ được gợi ý. Ứng dụng lưu số lần sai ít nhất cho mỗi chữ đã hoàn thành và đồng bộ khi đăng nhập. Đường bút được xử lý ngay trong trình duyệt.
+
+[Hanzi Writer](https://hanziwriter.org/) kiểm tra gần đúng hình dạng, hướng và thứ tự nét. Khi chạy npm run dev hoặc npm run build, scripts/writing-data.mjs chia [dữ liệu nét](https://github.com/chanind/hanzi-writer-data) thành các tệp tĩnh tải theo nhu cầu. Giấy phép được phân phối tại /strokes/ARPHICPL.TXT và /strokes/hanzi-writer-license.txt.
+
+Đặt BASE_URL tới ứng dụng rồi chạy node tests/writing-browser.mjs để kiểm tra với chuột và cảm ứng mô phỏng trên Chrome.
