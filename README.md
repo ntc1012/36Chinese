@@ -28,3 +28,14 @@ Nếu thiếu cấu hình, ứng dụng chạy ở chế độ khách. Để dù
 Chỉ đặt Google Client Secret trong Supabase. Không dùng service role trong trình duyệt. Bảng learner_progress dùng RLS theo auth.uid() và kiểm tra revision để tránh ghi đè phiên bản mới trên thiết bị khác.
 
 Để kiểm thử mô phỏng đăng nhập và hai thiết bị, chạy `npm start -- -p 3691` sau khi build có cấu hình Supabase, rồi chạy `node tests/account.mjs`. Kiểm thử này giả lập phản hồi của Google và Supabase.
+
+## Kho từ HSK
+
+Mở **Từ vựng** để chọn cấp, lọc theo trạng thái học, tìm chữ Hán, Pinyin hay nghĩa Việt. Nút **Học 10 từ mới** lấy tối đa 10 mục chưa học trong kết quả lọc. Từng mục có lịch ôn riêng, kể cả khi một chữ xuất hiện nhiều lần. Một số thẻ có câu ví dụ song ngữ.
+
+Bộ tham khảo GF 0025-2021 có 11.092 mục, với 500, 772, 973, 1.000, 1.071, 1.140 mục ở các cấp 1 đến 6 và 5.636 mục ở nhóm 7–9. Đây là chuẩn phân cấp 2021, khác danh mục thi tháng 11/2025. Các mục cấp 2 trở lên chủ yếu ghép tự động, cần tiếp tục rà soát nghĩa theo ngữ cảnh.
+
+- [Nguồn, giấy phép và thay đổi](public/hsk-sources.txt). Dữ liệu [hsk.json](public/hsk.json) phát hành theo CC BY-SA 4.0.
+- Chạy `python scripts/hsk.py` với Python 3 để tạo lại JSON từ hai bản nguồn đã ghim và các nghĩa trong `scripts/glosses.txt`. Thứ tự trường là chữ, Pinyin, nghĩa Việt, cấp, mã ôn tập, chữ phồn thể hỗ trợ tra cứu.
+- Không thay đổi mã ôn tập khi cập nhật dữ liệu. Chữ đầu tiên giữ khóa dạng chữ Hán tương thích bản nhập môn, các mục trùng dùng mã riêng.
+- Chạy `node tests/library.mjs` với biến môi trường BASE_URL trỏ tới ứng dụng đang chạy để kiểm tra kho từ trên máy tính và điện thoại.

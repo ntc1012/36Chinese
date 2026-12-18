@@ -1,0 +1,666 @@
+爱 Yêu, thích
+爱好 Sở thích
+八 Tám
+爸爸 Bố, ba
+吧 Trợ từ gợi ý hoặc phỏng đoán
+白 Trắng
+白天 Ban ngày
+百 Trăm
+班 Lớp, ca làm
+半 Một nửa
+半年 Nửa năm
+半天 Nửa ngày
+帮 Giúp
+帮忙 Giúp đỡ
+包 Túi, gói
+包子 Bánh bao
+杯 Cốc, ly
+杯子 Cái cốc
+北 Bắc
+北边 Phía bắc
+北京 Bắc Kinh
+本 Lượng từ cho sách, vở
+本子 Quyển vở
+比 So với
+别 Đừng
+别的 Khác
+别人 Người khác
+病 Bệnh
+病人 Người bệnh
+不大 Không lớn, không mấy
+不对 Không đúng
+不客气 Không có gì
+不用 Không cần
+不 Không
+菜 Rau, món ăn
+茶 Trà
+差 Kém, thiếu
+常 Thường
+常常 Thường xuyên
+唱 Hát
+唱歌 Ca hát
+车 Xe
+车票 Vé xe
+车上 Trên xe
+车站 Nhà ga, bến xe
+吃 Ăn
+吃饭 Ăn cơm
+出 Ra
+出来 Đi ra phía người nói
+出去 Đi ra xa người nói
+穿 Mặc, mang
+床 Giường
+次 Lần
+从 Từ
+错 Sai
+打 Đánh, chơi
+打车 Bắt taxi
+打电话 Gọi điện thoại
+打开 Mở ra, bật
+打球 Chơi bóng
+大 Lớn
+大学 Đại học
+大学生 Sinh viên đại học
+到 Đến
+得到 Có được
+地 Trợ từ nối trạng ngữ với động từ
+的 Của, trợ từ bổ nghĩa
+等 Đợi
+hsk30-b1-0069 Đất, mặt đất
+地点 Địa điểm
+地方 Nơi, chỗ
+地上 Trên mặt đất
+地图 Bản đồ
+弟弟 Em trai
+第 Tiền tố chỉ thứ tự
+点 Giờ, điểm
+电 Điện
+电话 Điện thoại
+电脑 Máy tính
+电视 Truyền hình
+电视机 Máy thu hình
+电影 Phim
+电影院 Rạp chiếu phim
+东 Đông
+东边 Phía đông
+东西 Đồ vật
+动 Chuyển động
+动作 Động tác
+都 Đều
+读 Đọc
+读书 Đọc sách, đi học
+对 Đúng
+对不起 Xin lỗi
+多 Nhiều
+多少 Bao nhiêu
+饿 Đói
+儿子 Con trai
+二 Hai
+饭 Cơm, bữa ăn
+饭店 Nhà hàng, khách sạn
+房间 Phòng
+房子 Căn nhà
+放 Đặt, để
+放假 Nghỉ lễ, nghỉ học
+放学 Tan học
+飞 Bay
+飞机 Máy bay
+非常 Rất, vô cùng
+分 Phút, điểm
+风 Gió
+干 Khô
+干净 Sạch sẽ
+hsk30-b1-0113 Làm
+干什么 Làm gì
+高 Cao
+高兴 Vui, vui mừng
+告诉 Nói cho biết
+哥哥 Anh trai
+歌 Bài hát
+个 Lượng từ thông dụng
+给 Cho
+跟 Cùng, với
+工人 Công nhân
+工作 Công việc, làm việc
+关 Đóng, tắt
+关上 Đóng lại, tắt đi
+贵 Đắt
+国 Nước, quốc gia
+国家 Đất nước
+国外 Nước ngoài
+过 Qua, trải qua
+还 Vẫn, còn
+还是 Hay là, vẫn
+还有 Còn có
+孩子 Trẻ con, con cái
+汉语 Tiếng Trung
+汉字 Chữ Hán
+好 Tốt, khỏe
+好吃 Ngon
+好看 Đẹp, hay
+好听 Hay, dễ nghe
+好玩儿 Thú vị, vui
+号 Số, ngày trong tháng
+喝 Uống
+和 Và, với
+很 Rất
+后 Sau
+后边 Phía sau
+后天 Ngày kia
+花 Hoa
+话 Lời nói
+坏 Hỏng, xấu
+hsk30-b1-0153 Trả lại
+回 Về, quay lại
+回答 Trả lời
+回到 Quay về đến
+回家 Về nhà
+回来 Trở về đây
+回去 Quay về đó
+会 Biết làm, có thể
+火车 Tàu hỏa
+机场 Sân bay
+机票 Vé máy bay
+鸡蛋 Trứng gà
+几 Mấy, vài
+记 Ghi, nhớ
+记得 Nhớ
+记住 Ghi nhớ
+家 Nhà, gia đình
+家里 Trong nhà
+家人 Người nhà
+间 Gian, lượng từ cho phòng
+见 Gặp, thấy
+见面 Gặp mặt
+教 Dạy
+叫 Gọi, tên là
+教学楼 Tòa nhà giảng đường
+姐姐 Chị gái
+介绍 Giới thiệu
+今年 Năm nay
+今天 Hôm nay
+进 Vào
+进来 Vào đây
+进去 Vào trong đó
+九 Chín
+就 Liền, ngay, chỉ
+觉得 Cảm thấy, cho rằng
+开 Mở, bật
+开车 Lái xe
+开会 Họp
+开玩笑 Nói đùa
+看 Nhìn, xem, đọc
+看病 Khám bệnh
+看到 Nhìn thấy
+看见 Trông thấy
+考 Thi, kiểm tra
+考试 Kỳ thi, thi
+渴 Khát
+课 Bài học, tiết học
+课本 Sách giáo khoa
+课文 Bài khóa
+口 Miệng, lượng từ chỉ người trong nhà
+块 Miếng, đồng tiền
+快 Nhanh, sắp
+来 Đến đây
+来到 Đến nơi
+老 Già, lâu năm
+老人 Người cao tuổi
+老师 Giáo viên
+了 Trợ từ chỉ hoàn thành hoặc thay đổi
+累 Mệt
+冷 Lạnh
+里 Trong
+里边 Bên trong
+两 Hai, thường đứng trước lượng từ
+零 Số không
+六 Sáu
+楼 Tòa nhà, tầng
+楼上 Tầng trên
+楼下 Tầng dưới
+路 Đường
+路口 Giao lộ
+路上 Trên đường
+妈妈 Mẹ
+马路 Đường phố
+马上 Ngay lập tức
+吗 Trợ từ nghi vấn
+买 Mua
+慢 Chậm
+忙 Bận
+毛 Hào, một phần mười nhân dân tệ
+没 Chưa, không
+没关系 Không sao
+没什么 Không có gì
+没事儿 Không sao, không có việc gì
+没有 Không có, chưa
+妹妹 Em gái
+门 Cửa
+门口 Cửa ra vào
+门票 Vé vào cửa
+们 Hậu tố số nhiều chỉ người
+米饭 Cơm
+面包 Bánh mì
+面条儿 Mì sợi
+名字 Tên
+明白 Hiểu, rõ
+明年 Năm sau
+明天 Ngày mai
+拿 Cầm, lấy
+哪 Nào
+哪里 Ở đâu
+哪儿 Ở đâu
+哪些 Những thứ nào
+那 Đó, kia
+那边 Bên kia
+那里 Chỗ đó
+那儿 Đằng kia
+那些 Những thứ kia
+奶 Sữa
+奶奶 Bà nội
+男 Nam
+男孩儿 Bé trai
+男朋友 Bạn trai
+男人 Đàn ông
+男生 Nam sinh
+南 Nam, hướng nam
+南边 Phía nam
+难 Khó
+呢 Trợ từ hỏi tiếp hoặc nhấn mạnh
+能 Có thể
+你 Bạn
+你们 Các bạn
+年 Năm
+您 Ông, bà, anh, chị (kính ngữ)
+牛奶 Sữa bò
+女 Nữ
+女儿 Con gái
+女孩儿 Bé gái
+女朋友 Bạn gái
+女人 Phụ nữ
+女生 Nữ sinh
+旁边 Bên cạnh
+跑 Chạy
+朋友 Bạn bè
+票 Vé
+七 Bảy
+起 Dậy, bắt đầu
+起床 Thức dậy
+起来 Đứng dậy, bắt đầu
+汽车 Ô tô
+前 Trước
+前边 Phía trước
+前天 Hôm kia
+钱 Tiền
+钱包 Ví tiền
+请 Mời, xin
+请假 Xin nghỉ
+请进 Mời vào
+请问 Xin hỏi
+请坐 Mời ngồi
+球 Bóng, quả bóng
+去 Đi
+去年 Năm ngoái
+热 Nóng
+人 Người
+认识 Quen biết, nhận ra
+认真 Nghiêm túc
+日 Ngày
+日期 Ngày tháng
+肉 Thịt
+三 Ba
+山 Núi
+商场 Trung tâm thương mại
+商店 Cửa hàng
+上 Trên, lên
+上班 Đi làm
+上边 Phía trên
+上车 Lên xe
+上次 Lần trước
+上课 Vào học, lên lớp
+上网 Lên mạng
+上午 Buổi sáng
+上学 Đi học
+少 Ít
+谁 Ai
+身上 Trên người
+身体 Cơ thể, sức khỏe
+什么 Cái gì
+生病 Bị bệnh
+生气 Tức giận
+生日 Sinh nhật
+十 Mười
+时候 Lúc, khi
+时间 Thời gian
+事 Việc, chuyện
+试 Thử
+是 Là, đúng
+是不是 Có phải không
+手 Tay
+手机 Điện thoại di động
+书 Sách
+书包 Cặp sách
+书店 Hiệu sách
+树 Cây
+水 Nước
+水果 Trái cây
+睡 Ngủ
+睡觉 Đi ngủ
+说 Nói
+说话 Nói chuyện
+四 Bốn
+送 Tặng, gửi, tiễn
+岁 Tuổi
+他 Anh ấy
+他们 Họ
+她 Cô ấy
+她们 Họ (nữ)
+太 Quá, rất
+天 Ngày, trời
+天气 Thời tiết
+听 Nghe
+听到 Nghe được
+听见 Nghe thấy
+听写 Nghe viết
+同学 Bạn học
+图书馆 Thư viện
+外 Ngoài
+外边 Bên ngoài
+外国 Nước ngoài
+外语 Ngoại ngữ
+玩儿 Chơi
+晚 Muộn, tối
+晚饭 Bữa tối
+晚上 Buổi tối
+网上 Trên mạng
+网友 Bạn trên mạng
+忘 Quên
+忘记 Quên mất
+问 Hỏi
+我 Tôi
+我们 Chúng tôi, chúng ta
+五 Năm (số 5)
+午饭 Bữa trưa
+西 Tây
+西边 Phía tây
+洗 Rửa, giặt
+洗手间 Nhà vệ sinh
+喜欢 Thích
+下 Dưới, xuống
+下班 Tan làm
+下边 Phía dưới
+下车 Xuống xe
+下次 Lần sau
+下课 Tan lớp
+下午 Buổi chiều
+下雨 Trời mưa
+先 Trước, trước tiên
+先生 Ông, ngài
+现在 Bây giờ
+想 Muốn, nghĩ, nhớ
+小 Nhỏ
+小孩儿 Trẻ em
+小姐 Cô, tiểu thư
+小朋友 Bạn nhỏ
+小时 Giờ, tiếng đồng hồ
+小学 Trường tiểu học
+小学生 Học sinh tiểu học
+笑 Cười
+写 Viết
+谢谢 Cảm ơn
+新 Mới
+新年 Năm mới
+星期 Tuần, thứ
+星期日 Chủ nhật
+星期天 Chủ nhật
+行 Được, ổn
+休息 Nghỉ ngơi
+学 Học
+学生 Học sinh, sinh viên
+学习 Học tập
+学校 Trường học
+学院 Học viện
+要 Muốn, cần, sẽ
+爷爷 Ông nội
+也 Cũng
+页 Trang
+一 Một
+衣服 Quần áo
+医生 Bác sĩ
+医院 Bệnh viện
+一半 Một nửa
+一会儿 Một lát
+一块儿 Cùng nhau
+一下儿 Một chút, một lần
+一样 Giống nhau
+一边 Một bên, vừa… vừa…
+一点儿 Một ít
+一起 Cùng nhau
+一些 Một số
+用 Dùng
+有 Có
+有的 Một số
+有名 Nổi tiếng
+有时候 Đôi khi
+有些 Một vài
+有用 Hữu ích
+右 Phải, bên phải
+右边 Phía bên phải
+雨 Mưa
+元 Đồng nhân dân tệ
+远 Xa
+月 Tháng, mặt trăng
+再 Lại, thêm lần nữa
+再见 Tạm biệt
+在 Ở, đang
+在家 Ở nhà
+早 Sớm
+早饭 Bữa sáng
+早上 Buổi sáng
+怎么 Thế nào, làm sao
+站 Đứng, trạm
+找 Tìm
+找到 Tìm thấy
+这 Này
+这边 Bên này
+这里 Ở đây
+这儿 Chỗ này
+这些 Những thứ này
+着 Trợ từ chỉ trạng thái tiếp diễn
+真 Thật, thật sự
+真的 Thật vậy
+正 Đúng lúc, đang
+正在 Đang
+知道 Biết
+知识 Kiến thức
+中 Giữa, trong
+中国 Trung Quốc
+中间 Ở giữa
+中文 Tiếng Trung, chữ Trung Quốc
+中午 Buổi trưa
+中学 Trường trung học
+中学生 Học sinh trung học
+重 Nặng
+重要 Quan trọng
+住 Ở, cư trú
+准备 Chuẩn bị
+桌子 Cái bàn
+字 Chữ
+子 Hậu tố danh từ, như trong 桌子
+走 Đi, rời đi
+走路 Đi bộ
+最 Nhất
+最好 Tốt nhất, nên
+最后 Cuối cùng
+昨天 Hôm qua
+左 Trái, bên trái
+左边 Phía bên trái
+坐 Ngồi
+坐下 Ngồi xuống
+做 Làm
+不太 Không… lắm
+不一会儿 Chẳng bao lâu sau
+称1 Gọi là, xưng
+见过 Đã gặp, từng thấy
+面1 Mặt, phía, bề mặt
+面2 Bột mì, mì sợi
+熟 Chín, quen thuộc
+送到 Đưa đến, giao đến
+姓名 Họ tên
+这时候 Lúc này
+放到 Đặt vào, để đến
+…极了 Cực kỳ, vô cùng
+纪录 Kỷ lục, ghi chép
+能不能 Có thể hay không
+血 Máu
+…分之… Cách đọc phân số, mẫu số đứng trước tử số
+体检 Khám sức khỏe
+眼里 Trong mắt, theo cách nhìn
+有劲儿 Có sức, thú vị
+称2 Cân, đo trọng lượng
+城里 Trong thành phố
+很难说 Rất khó nói
+一番 Một phen, một lượt
+指着 Chỉ vào
+不利于 Không có lợi cho
+不肯 Không chịu, không đồng ý
+不难 Không khó
+不如说 Chi bằng nói, đúng hơn là
+不予 Không cho, không chấp thuận
+趁着 Nhân lúc, tranh thủ
+出血 Chảy máu
+纯朴 Chất phác, mộc mạc
+得意扬扬 Dương dương tự đắc
+定为 Ấn định là, chọn làm
+飞往 Bay tới
+公益性 Tính công ích
+怀着 Mang trong lòng
+火暴 Nóng nảy, sôi động
+难以想象 Khó tưởng tượng
+说起来 Nói đến, nhắc đến
+献血 Hiến máu
+泄露 Tiết lộ, làm lộ
+致力于 Dốc sức vào
+着眼于 Chú trọng vào, hướng tới
+做证 Làm chứng
+辞典 Từ điển
+闲 Rảnh rỗi
+整 Toàn bộ, tròn, chỉnh sửa
+环节 Khâu, mắt xích
+厉害 Lợi hại, dữ dội
+不约而同 Không hẹn mà cùng làm
+懂事 Hiểu chuyện
+挂钩 Móc vào, gắn kết
+刻舟求剑 Khắc thuyền tìm kiếm, chỉ cách làm máy móc
+冷门 Ít được chú ý, kết quả bất ngờ
+亮相 Ra mắt, xuất hiện trước công chúng
+捧场 Đến ủng hộ, cổ vũ
+偏偏 Cứ nhất định, trớ trêu thay
+入手 Bắt tay vào, bắt đầu từ
+外企 Doanh nghiệp có vốn nước ngoài
+一卡通 Thẻ đa năng
+滞留 Bị kẹt lại, lưu lại quá lâu
+hsk30-b2-0120 Vân vân, và các thứ khác
+hsk30-b2-0145 Đối với, hướng về
+hsk30-b2-0148 Bao nhiêu, đến mức nào
+hsk30-b2-0164 Chia, phân biệt
+hsk30-b2-0214 Dễ, tiện làm gì
+hsk30-b2-0232 Tiêu tiền, dành thời gian
+hsk30-b2-0243 Lần, lượt
+hsk30-b2-0245 Cuộc họp, hội
+hsk30-b2-0257 Lượng từ cho cửa hàng, doanh nghiệp
+hsk30-b2-0339 Luôn luôn, cứ mãi
+hsk30-b2-0340 Tiền tố thân mật đặt trước họ
+hsk30-b2-0356 Lạng, đơn vị khối lượng
+hsk30-b2-0387 Vậy thì, thế thì
+hsk30-b2-0482 Tiết kiệm, bớt đi
+hsk30-b2-0589 Lần, cái (đếm động tác)
+hsk30-b2-0602 Tiền tố thân mật trước họ của người trẻ
+hsk30-b2-0649 Lúc thì… lúc thì…
+hsk30-b2-0713 Bến, trạm
+hsk30-b3-0007 Giới từ đưa tân ngữ lên trước động từ
+hsk30-b3-0009 Uổng công, miễn phí
+hsk30-b3-0030 Mặt sau, phía sau
+hsk30-b3-0103 Đầu tháng, đầu kỳ
+hsk30-b3-0279 Đi qua, sang bên kia
+hsk30-b3-0355 Bảo, khiến, để cho
+hsk30-b3-0475 Lông, tóc
+hsk30-b3-0487 Mét, đơn vị độ dài
+hsk30-b3-0521 E rằng
+hsk30-b3-0523 Xếp, sắp xếp
+hsk30-b3-0599 Đảm nhiệm, giữ chức
+hsk30-b3-0628 Sống, chưa chín
+hsk30-b3-0724 Lượng từ cho gia súc lớn
+hsk30-b3-0800 Tin, tin tưởng
+hsk30-b3-0896 Ngay ngắn, chính
+hsk30-b4-0046 Chia tay, từ biệt
+hsk30-b4-0051 Hoàn toàn (để nhấn mạnh phủ định)
+hsk30-b4-0059 Tài năng
+hsk30-b4-0107 Xuất khẩu
+hsk30-b4-0124 Kém, hạng thứ
+hsk30-b4-0288 Cửa ải, ải khó
+hsk30-b4-0327 Có hoa văn, sặc sỡ
+hsk30-b4-0340 Nóng giận, nổi tiếng
+hsk30-b4-0556 Lô, đợt
+hsk30-b4-0718 Khá, rất
+hsk30-b4-0760 Cho ăn, nuôi
+hsk30-b4-0860 Nếu, nếu như
+hsk30-b4-0952 Lượng từ cho bút, cành và đồ vật dài
+hsk30-b5-0153 Từ, kể từ
+hsk30-b5-0246 Niêm phong, đóng kín
+hsk30-b5-0295 Trách, đổ lỗi
+hsk30-b5-0441 Khắc, chạm
+hsk30-b5-0530 Giỏi, rất cừ (khẩu ngữ)
+hsk30-b5-0559 Nếm, thưởng thức
+hsk30-b5-0893 Đột nhiên, trong chốc lát
+hsk30-b6-0030 Vốn, ban đầu
+hsk30-b6-0123 Phần mười, tỷ lệ
+hsk30-b6-0291 Bộ, đôi
+hsk30-b6-0443 Đốt, khúc, tiết
+hsk30-b6-0453 Giới, lĩnh vực
+hsk30-b6-0479 Cục, cơ quan, ván đấu
+hsk30-b6-0536 Hết sức, ra sức
+hsk30-b6-0547 Dự liệu, đoán trước
+hsk30-b6-0752 Lượng từ cho bài thơ, bài hát
+hsk30-b6-0778 Lượng từ cho trường học, bệnh viện
+hsk30-b6-0824 Quê mùa, địa phương
+hsk30-b6-1043 Trưởng, người đứng đầu
+hsk30-b6-1128 Nhóm người có đặc điểm chung
+hsk30-b79-0109 Báo đáp
+hsk30-b79-0449 Quanh năm
+hsk30-b79-0948 Mức độ, giới hạn
+hsk30-b79-1095 Nhất quyết, nhất định phải
+hsk30-b79-1233 Nói đến người hoặc vật vừa nêu
+hsk30-b79-2762 Tê, mất cảm giác
+hsk30-b79-2774 Mã, cỡ
+hsk30-b79-2904 Ra lệnh
+hsk30-b79-3056 Kiểm kê, xem xét
+hsk30-b79-3251 Thẻ, quẻ, nhãn
+hsk30-b79-3303 Tạm thời, cứ
+hsk30-b79-4145 Hết sức, triệt để
+hsk30-b79-4547 Hình ảnh, chân dung
+hsk30-b79-5217 Quy tắc, nguyên tắc
+hsk30-b79-5340 Đến, đi tới (văn cổ)
+省 Tỉnh, đơn vị hành chính
+米 Gạo
+hsk30-b2-0715 Lớn lên, mọc, phát triển
+hsk30-b2-0118 Trợ từ nối động từ hoặc tính từ với bổ ngữ
+以为 Tưởng rằng, cho rằng
+字典 Từ điển chữ Hán
+只有 Chỉ có, chỉ khi
+专题 Chuyên đề
+之间 Ở giữa, giữa
+成语 Thành ngữ
+一向 Từ trước đến nay, luôn luôn
+高考 Kỳ thi tuyển sinh đại học ở Trung Quốc
+民工 Lao động phổ thông từ nông thôn
+嫦娥 Hằng Nga
+此起彼伏 Liên tiếp nổi lên, hết đợt này đến đợt khác
+鼓动 Cổ động, khích động
+滑稽 Khôi hài, buồn cười
+见义勇为 Thấy việc nghĩa thì dũng cảm ra tay
+口径 Đường kính miệng, cỡ nòng, cách diễn giải
+思前想后 Suy đi tính lại
+线条 Đường nét
+则 Thì, còn, trái lại
+致辞 Phát biểu, đọc diễn văn

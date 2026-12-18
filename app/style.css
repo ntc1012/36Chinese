@@ -696,3 +696,170 @@ button:disabled {
     display: none;
   }
 }
+.library .summary {
+  background: linear-gradient(116deg, #e5f1ea, #f3f3e7);
+  border: 1px solid #dce6d9;
+  border-radius: 18px;
+  padding: 24px;
+  color: #245447;
+}
+.summary strong,
+.pager,
+.levels {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.summary strong {
+  font-size: 18px;
+}
+.summary progress {
+  margin: 18px 0 15px;
+  background: #d1dfd6;
+  accent-color: #347867;
+}
+.summary progress::-webkit-progress-bar {
+  background: #d1dfd6;
+}
+.summary progress::-webkit-progress-value {
+  background: #347867;
+}
+.summary small {
+  margin: 0;
+  color: #47695f;
+}
+.summary .primary {
+  padding: 11px 15px;
+  font-size: 14px;
+}
+.levels {
+  margin: 22px 0;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.levels button,
+.library select {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.levels button[aria-pressed="true"] {
+  background: #243e39;
+  color: white;
+  border-color: #243e39;
+}
+.library .tools {
+  margin: 0;
+  scroll-margin-top: 18px;
+}
+.library .tools select {
+  height: 47px;
+}
+.resultBar {
+  margin: 12px auto;
+  font-size: 14px;
+}
+.resultBar small {
+  margin: 0;
+}
+.resultBar button {
+  color: var(--red);
+}
+.pager {
+  justify-content: center;
+  margin: 18px auto;
+}
+.pager button:disabled,
+.summary button:disabled {
+  cursor: default;
+}
+.credit {
+  margin-top: 24px;
+}
+.credit a {
+  color: #245447;
+}
+.wordList .word {
+  overflow-wrap: anywhere;
+  column-gap: 6px;
+}
+.wordList button[lang] {
+  max-width: 100%;
+  text-align: left;
+}
+.word .band {
+  color: #687470;
+  font-size: 11px;
+}
+.card .wide[lang] {
+  font-size: 44px;
+  overflow-wrap: anywhere;
+}
+nav .navHsk {
+  background: #eaf2ea;
+  color: #356a59;
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 2px 6px;
+}
+@media (max-width: 650px) {
+  .library .summary {
+    padding: 15px;
+  }
+  .summary .row {
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .summary strong {
+    font-size: 14px;
+  }
+  .summary .primary {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .levels {
+    margin: 15px 0;
+    gap: 5px;
+  }
+  .levels button,
+  .library select {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .library .tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+  }
+  .library .tools select {
+    height: 42px;
+    max-width: 119px;
+  }
+  .library .tools label {
+    padding: 10px 6px;
+    gap: 4px;
+  }
+  .library input {
+    font-size: 12px;
+  }
+  .wordList .word {
+    grid-template-columns: 20% 23% minmax(0, 1fr) 30px 30px;
+    column-gap: 4px;
+  }
+  .wordList .head {
+    grid-template-columns: 20% 23% 1fr;
+  }
+  .word .band {
+    font-size: 10px;
+  }
+}
+
+.levels button {
+  transition: none;
+}

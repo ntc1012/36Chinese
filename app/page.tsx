@@ -22,6 +22,9 @@ import Landscape from "./Landscape";
 import { lessons, words, tones } from "./data";
 import { schedule, dueWords } from "./review.mjs";
 
+import { Library } from "./library";
+import { indexWords, keyOf, searchWords } from "./vocab.mjs";
+const starter = indexWords([], words);
 const nav = [
   "Tổng quan",
   "Bài học",
@@ -64,6 +67,23 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const sync = useProgress(user, notify);
   const p = sync.progress;
+  const [catalog, setCatalog] = useState(starter);
+  const [issue, setIssue] = useState(false);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setIssue(false);
+    fetch("/hsk.json", { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw Error("HSK");
+        return res.json();
+      })
+      .then((rows) => setCatalog(indexWords(rows, words)))
+      .catch(() => {
+        if (!controller.signal.aborted) setIssue(true);
+      });
+    return () => controller.abort();
+  }, [retry]);
   useEffect(() => {
     if (failed) notify("Đăng nhập Google chưa hoàn tất. Bạn có thể thử lại.");
   }, [failed]);
@@ -110,7 +130,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   }
   const current = queue[index];
   function grade(known: boolean) {
-    const h = current[0],
+    const h = keyOf(current),
       today = dateKey(new Date());
     time(Date.now());
     sync.change({
@@ -123,7 +143,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
     flip(false);
   }
   const due = dueWords(p.cards, now)
-    .map((h) => words.find((w) => w[0] === h)!)
+    .map((h) => catalog.byId.get(h)!)
     .filter(Boolean);
   const count = (rows: string[][]) => rows.filter((w) => p.cards[w[0]]).length;
   const next = lessons.find((l) => count(l.rows) < l.rows.length);
@@ -134,12 +154,8 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
       ? active.rows
       : page === 5
         ? due
-        : words.filter((w) => page !== 4 || p.saved.includes(w[0]));
-  const filtered = list.filter((w) =>
-    w
-      .slice(0, 3)
-      .some((t) => t.toLowerCase().includes(query.toLowerCase().trim())),
-  );
+        : p.saved.map((id) => catalog.byId.get(id)).filter(Boolean);
+  const filtered = page === 3 ? [] : searchWords(catalog, list, query);
   function sound(h: string) {
     return (
       <button
@@ -151,11 +167,11 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
       </button>
     );
   }
-  function mark(h: string) {
+  function mark(h: string, display = h) {
     return (
       <button
         className={p.saved.includes(h) ? "saved" : ""}
-        aria-label={(p.saved.includes(h) ? "Bỏ lưu " : "Lưu ") + h}
+        aria-label={(p.saved.includes(h) ? "Bỏ lưu " : "Lưu ") + display}
         onClick={() => save(h)}
       >
         <Bookmark
@@ -163,6 +179,36 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
           fill={p.saved.includes(h) ? "currentColor" : "none"}
         />
       </button>
+    );
+  }
+  function renderRows(filtered: string[][]) {
+    return (
+      <section className="table wordList">
+        <div className="word head">
+          <span>Chữ Hán</span>
+          <span>Pinyin</span>
+          <span>Nghĩa tiếng Việt</span>
+        </div>
+        {filtered.map((w) => (
+          <div className="word" key={keyOf(w)}>
+            <button lang="zh" onClick={() => start("Chi tiết từ", [w])}>
+              {w[0]}
+            </button>
+            <span>
+              {w[1]}
+              {w[5] && (
+                <small className="band">
+                  HSK {w[5]}
+                  {p.cards[keyOf(w)] ? " · Đã học" : ""}
+                </small>
+              )}
+            </span>
+            <span>{w[2]}</span>
+            {sound(w[0])}
+            {mark(keyOf(w), w[0])}
+          </div>
+        ))}
+      </section>
     );
   }
   const toast = message && <div role="status">{message}</div>;
@@ -183,6 +229,11 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
               >
                 <Icon size={21} />
                 {n}
+                {i === 3 && (
+                  <small className="navHsk" aria-hidden>
+                    HSK
+                  </small>
+                )}
                 {i === 5 && due.length > 0 && <small>{due.length}</small>}
               </button>
             );
@@ -330,76 +381,77 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             </div>
           </>
         )}
-        {![1, 2].includes(page) && (
-          <>
-            {!page ? (
-              <div className="row heading">
-                <h2>Từ vựng trong bài</h2>
-                <button onClick={() => go(3)}>
-                  Xem tất cả <ArrowRight size={16} />
-                </button>
-              </div>
+        {[3, 4, 5].includes(page) && catalog === starter && (
+          <div className="empty">
+            {issue ? (
+              <>
+                Không tải được kho HSK.{" "}
+                <button onClick={() => setRetry(retry + 1)}>Thử lại</button>
+              </>
             ) : (
-              <div className="tools">
-                {page !== 5 && (
-                  <label>
-                    <Search size={19} />
-                    <input
-                      value={query}
-                      onChange={(e) => search(e.target.value)}
-                      placeholder="Tìm chữ Hán, Pinyin, nghĩa Việt"
-                    />
-                  </label>
-                )}
-                {filtered.length > 0 && (
-                  <button
-                    className="primary"
-                    onClick={() => start(nav[page], filtered)}
-                  >
-                    <Layers size={18} />
-                    Học {filtered.length} từ
-                  </button>
-                )}
-              </div>
+              "Đang tải kho từ…"
             )}
-            <section className="table">
-              {filtered.length === 0 ? (
-                <div className="empty">
-                  {page === 5
-                    ? "Chưa có từ đến hạn. Từ chưa nhớ sẽ trở lại sau 10 phút."
-                    : page === 4 && !query
-                      ? "Bấm biểu tượng đánh dấu cạnh một từ để lưu vào đây."
-                      : "Không tìm thấy từ phù hợp."}
-                  <button onClick={() => go(1)}>
-                    Mở bài học <ArrowRight size={17} />
+          </div>
+        )}
+        {page === 3 && catalog !== starter && (
+          <Library
+            index={catalog}
+            p={p}
+            start={start}
+            renderRows={renderRows}
+          />
+        )}
+        {![1, 2, 3].includes(page) &&
+          (page === 0 || catalog !== starter || issue) && (
+            <>
+              {!page ? (
+                <div className="row heading">
+                  <h2>Từ vựng trong bài</h2>
+                  <button onClick={() => go(3)}>
+                    Xem tất cả <ArrowRight size={16} />
                   </button>
                 </div>
               ) : (
-                <>
-                  <div className="word head">
-                    <span>Chữ Hán</span>
-                    <span>Pinyin</span>
-                    <span>Nghĩa tiếng Việt</span>
-                  </div>
-                  {filtered.map((w) => (
-                    <div className="word" key={w[0]}>
-                      <button
-                        lang="zh"
-                        onClick={() => start("Chi tiết từ", [w])}
-                      >
-                        {w[0]}
-                      </button>
-                      <span>{w[1]}</span>
-                      <span>{w[2]}</span>
-                      {sound(w[0])}
-                      {mark(w[0])}
-                    </div>
-                  ))}
-                </>
+                <div className="tools">
+                  {page !== 5 && (
+                    <label>
+                      <Search size={19} />
+                      <input
+                        value={query}
+                        onChange={(e) => search(e.target.value)}
+                        placeholder="Tìm chữ Hán, Pinyin, nghĩa Việt"
+                      />
+                    </label>
+                  )}
+                  {filtered.length > 0 && (
+                    <button
+                      className="primary"
+                      onClick={() => start(nav[page], filtered)}
+                    >
+                      <Layers size={18} />
+                      Học {filtered.length} từ
+                    </button>
+                  )}
+                </div>
               )}
-            </section>
-          </>
-        )}
+              <section>
+                {filtered.length === 0 ? (
+                  <div className="empty">
+                    {page === 5
+                      ? "Chưa có từ đến hạn. Từ chưa nhớ sẽ trở lại sau 10 phút."
+                      : page === 4 && !query
+                        ? "Bấm biểu tượng đánh dấu cạnh một từ để lưu vào đây."
+                        : "Không tìm thấy từ phù hợp."}
+                    <button onClick={() => go(1)}>
+                      Mở bài học <ArrowRight size={17} />
+                    </button>
+                  </div>
+                ) : (
+                  <>{renderRows(filtered)}</>
+                )}
+              </section>
+            </>
+          )}
       </main>
       <dialog ref={dialog} aria-label={label}>
         <div className="row">
@@ -412,23 +464,30 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
         {current ? (
           <div className="card">
             <small>
-              Thẻ {index + 1} / {queue.length}
+              {current[5] && "HSK " + current[5] + " · "}Thẻ {index + 1} /{" "}
+              {queue.length}
             </small>
-            <div lang="zh">{current[0]}</div>
+            <div lang="zh" className={current[0].length > 3 ? "wide" : ""}>
+              {current[0]}
+            </div>
             <div className="controls">
               {sound(current[0])}
-              {mark(current[0])}
+              {mark(keyOf(current), current[0])}
             </div>
             {show ? (
               <>
                 <h2>
                   {current[1]} · {current[2]}
                 </h2>
-                <div className="example">
-                  <span lang="zh">{current[3]}</span>
-                  {sound(current[3])}
-                </div>
-                <p>{current[4]}</p>
+                {current[3] && (
+                  <>
+                    <div className="example">
+                      <span lang="zh">{current[3]}</span>
+                      {sound(current[3])}
+                    </div>
+                    <p>{current[4]}</p>
+                  </>
+                )}
                 <div className="actions">
                   <button onClick={() => grade(false)}>
                     <RotateCcw size={17} />
