@@ -1,0 +1,103 @@
+// Exercise the real Supabase client against a simulated OAuth and REST backend.
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+const base = process.env.BASE_URL || "http://localhost:3691";
+const browser = await chromium.launch({ channel: "chrome", headless: true });
+let row = null,
+  offline = false;
+async function device(width) {
+  const page = await browser.newPage({ viewport: { width, height: 820 } });
+  page.setDefaultTimeout(5500);
+  const user = {
+    id: "00000000-0000-4000-8000-000000000012",
+    aud: "authenticated",
+    email: "learner@example.org",
+    user_metadata: {},
+    app_metadata: { provider: "google" },
+  };
+  const session = {
+    user,
+    access_token: "test-token",
+    token_type: "bearer",
+    refresh_token: "test-refresh",
+    expires_in: 3600,
+  };
+  await page.route("https://*.supabase.co/**", async (route) => {
+    const req = route.request(),
+      u = new URL(req.url());
+    const send = (v, status = 200) =>
+      route.fulfill({
+        status,
+        json: v,
+        headers: {
+          "access-control-allow-origin": "*",
+          "access-control-expose-headers": "Content-Range",
+        },
+      });
+    if (u.pathname.endsWith("/authorize")) {
+      assert.equal(u.searchParams.get("provider"), "google");
+      assert(u.searchParams.has("code_challenge"));
+      assert.equal(u.searchParams.get("redirect_to"), base + "/");
+      return route.fulfill({
+        status: 302,
+        headers: { location: base + "/?code=test" },
+      });
+    }
+    if (u.pathname.endsWith("/token")) return send(session);
+    if (u.pathname.endsWith("/logout"))
+      return route.fulfill({
+        status: 204,
+        headers: { "access-control-allow-origin": "*" },
+      });
+    if (u.pathname.endsWith("/user")) return send(user);
+    assert(u.pathname.endsWith("/learner_progress"));
+    if (offline) return send({ message: "offline" }, 403);
+    if (req.method() === "GET") return send(row ? [row] : []);
+    row = { revision: 1, ...row, ...req.postDataJSON() };
+    return send([{ revision: row.revision }]);
+  });
+  await page.goto(base);
+  const click = (name) =>
+    page.getByRole("button", { name, exact: true }).first().click();
+  const ready = () =>
+    page.getByRole("button", { name: "Tài khoản · Đã đồng bộ" }).waitFor();
+  return { page, click, ready };
+}
+try {
+  const a = await device(1360);
+  await a.click("Lưu 你好");
+  await a.click("Đăng nhập bằng Google");
+  await a.ready();
+  await a.click("Tài khoản · Đã đồng bộ");
+  await a.click("Nhập tiến độ khách");
+  await a.ready();
+  await a.click("Đóng tài khoản");
+  await a.click("Bắt đầu học");
+  await a.click("Xem nghĩa");
+  await a.click("Đã nhớ");
+  await a.click("Đóng");
+  await a.ready();
+  assert.equal(row.progress.cards["你好"].days, 1);
+  const b = await device(375);
+  await b.click("Đăng nhập bằng Google");
+  await b.ready();
+  await b.page.getByLabel("Bỏ lưu 你好").waitFor();
+  await b.page.getByText("Tiếp tục học").waitFor();
+  offline = true;
+  await b.click("Lưu 我");
+  await b.page.getByLabel("Tài khoản · Chưa đồng bộ").waitFor();
+  offline = false;
+  await b.page.reload();
+  await b.ready();
+  assert.deepEqual(row.progress.saved, ["你好", "我"]);
+  await b.click("Tài khoản · Đã đồng bộ");
+  await b.click("Đăng xuất");
+  await b.page.getByLabel("Đăng nhập bằng Google").waitFor();
+  await b.page.getByText("Bắt đầu học").waitFor();
+  await b.page.getByLabel("Lưu 你好", { exact: true }).waitFor();
+  console.log(
+    "OAuth, guest import, review, device sync, offline retry and sign-out OK",
+  );
+} finally {
+  await browser.close();
+}

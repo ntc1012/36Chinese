@@ -31,12 +31,8 @@ const nav = [
   "Ôn tập",
 ];
 const icons = [House, BookOpen, AudioLines, NotebookText, Bookmark, Layers];
-type Progress = {
-  saved: string[];
-  cards: Record<string, { days: number; due: number }>;
-  days: Record<string, string[]>;
-};
-const initial: Progress = { saved: [], cards: {}, days: {} };
+import { Account, useIdentity, useProgress, type Progress } from "./account";
+import type { User } from "@supabase/supabase-js";
 function dateKey(d: Date) {
   return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join("-");
 }
@@ -51,8 +47,13 @@ function streak(days: Progress["days"], now: number) {
   return count;
 }
 export default function Home() {
-  const [p, set] = useState(initial),
-    [now, time] = useState(0),
+  const { user, failed } = useIdentity();
+  if (user === undefined)
+    return <div className="loading">Đang mở 36Chinese…</div>;
+  return <Study user={user} failed={failed} key={user?.id ?? "guest"} />;
+}
+function Study({ user, failed }: { user: User | null; failed: boolean }) {
+  const [now, time] = useState(0),
     [page, tab] = useState(0);
   const [query, search] = useState(""),
     [message, notify] = useState("");
@@ -61,13 +62,12 @@ export default function Home() {
     [show, flip] = useState(false);
   const [label, title] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
+  const sync = useProgress(user, notify);
+  const p = sync.progress;
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("36zh.v1");
-      if (raw) set(JSON.parse(raw));
-    } catch {
-      notify("Không thể đọc tiến độ trên trình duyệt này.");
-    }
+    if (failed) notify("Đăng nhập Google chưa hoàn tất. Bạn có thể thử lại.");
+  }, [failed]);
+  useEffect(() => {
     time(Date.now());
     const timer = setInterval(() => time(Date.now()), 15000);
     return () => clearInterval(timer);
@@ -78,27 +78,13 @@ export default function Home() {
       return () => clearTimeout(t);
     }
   }, [message]);
-  function store(next: Progress) {
-    set(next);
-    time(Date.now());
-    try {
-      localStorage.setItem("36zh.v1", JSON.stringify(next));
-    } catch {
-      notify("Trình duyệt không cho lưu. Tiến độ chỉ còn trong phiên này.");
-    }
-  }
   function go(n: number) {
     tab(n);
     search("");
     window.scrollTo(0, 0);
   }
   function save(h: string) {
-    store({
-      ...p,
-      saved: p.saved.includes(h)
-        ? p.saved.filter((x) => x !== h)
-        : [...p.saved, h],
-    });
+    sync.change({ type: "bookmark", word: h, save: !p.saved.includes(h) });
   }
   function speak(text: string) {
     const warn = () =>
@@ -126,11 +112,12 @@ export default function Home() {
   function grade(known: boolean) {
     const h = current[0],
       today = dateKey(new Date());
-    const list = Array.from(new Set([...(p.days[today] || []), h]));
-    store({
-      ...p,
-      cards: { ...p.cards, [h]: schedule(p.cards[h], known, Date.now()) },
-      days: { ...p.days, [today]: list },
+    time(Date.now());
+    sync.change({
+      type: "review",
+      word: h,
+      date: today,
+      card: schedule(p.cards[h], known, Date.now()),
     });
     step(index + 1);
     flip(false);
@@ -217,9 +204,7 @@ export default function Home() {
             <Flame size={20} fill="#ffab54" color="#ea742b" />
             {streak(p.days, now)} ngày
           </span>
-          <b className="avatar" lang="zh">
-            学
-          </b>
+          <Account user={user} sync={sync} notify={notify} />
         </header>
         {!page && (
           <>
@@ -464,7 +449,11 @@ export default function Home() {
         ) : (
           <div className="card">
             <h2>Đã học {queue.length} từ!</h2>
-            <p>Lịch ôn đã được cập nhật trên thiết bị này.</p>
+            <p>
+              {user
+                ? "Xem trạng thái đồng bộ trong Tài khoản."
+                : "Lịch ôn đã được cập nhật trên thiết bị này."}
+            </p>
             <button className="primary" onClick={() => dialog.current?.close()}>
               Hoàn tất
             </button>
