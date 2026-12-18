@@ -63,3 +63,9 @@ Mở Luyện viết hoặc chọn một từ trên thẻ học để tập từn
 Tổng quan hiển thị nhiệm vụ theo ngày địa phương và biểu đồ 7 ngày. Mở Kho học để xem bài học, kho HSK và sổ từ. Luyện tập chứa Pinyin, bài nghe và luyện viết. Thống kê hiển thị cách tính XP, cấp độ và các kỷ lục. Nút mặt trăng đổi giao diện riêng cho trình duyệt.
 
 XP được suy ra từ lịch ôn và hoạt động từng ngày. Khi đồng bộ, cùng một từ, chữ, dạng nghe hoặc phút hoạt động chỉ được ghi nhận một lần trong ngày. Thời gian là ước tính theo phút trọn vẹn trong phiên có tương tác.
+
+## Bộ từ cá nhân và chủ đề
+
+Vào Kho học → Bộ từ để học 16 chủ đề, sao chép một chủ đề hoặc tự tạo bộ. Thẻ từ có sẵn dùng chung lịch ôn với kho HSK. Đánh dấu khó, ghi chú và lưu trữ áp dụng trong từng bộ. Lưu trữ thẻ HSK trong một bộ vẫn giữ lịch ôn chung. Từ tự nhập có lịch riêng, xóa từ tự nhập sẽ bỏ cả lịch ôn của từ đó.
+
+Nhập CSV UTF-8, dán từ bảng tính hoặc dùng trang đầu của tệp XLSX. Các cột theo thứ tự gồm chữ Hán, Pinyin, nghĩa Việt, ghi chú, từ khó và lưu trữ. Hai cột cuối dùng 1 hoặc 0. Có thể chỉ điền chữ Hán nếu đã có trong kho. Khi có nhiều nghĩa nên chọn trực tiếp từ Kho HSK. Xuất Excel để lấy mẫu. Tệp được đọc trong trình duyệt. Các mục đã nhập được lưu cùng tiến độ cá nhân.

@@ -11,7 +11,24 @@ import {
   UserRound,
 } from "lucide-react";
 import { apply, empty, synchronize } from "./sync.mjs";
+export type EntryInfo = {
+  custom?: string[];
+  note?: string;
+  hard?: boolean;
+  archived?: boolean;
+};
+export type Deck = { name: string; items: Record<string, EntryInfo> };
+export type DeckChange = {
+  type: "deck";
+  id: string;
+  create?: boolean;
+  name?: string;
+  items?: Record<string, EntryInfo | null>;
+  add?: boolean;
+  remove?: boolean;
+};
 export type Progress = {
+  decks?: Record<string, Deck>;
   activity?: Record<
     string,
     {
@@ -27,6 +44,7 @@ export type Progress = {
   days: Record<string, string[]>;
 };
 type Change =
+  | DeckChange
   | { type: "minute"; date: string; slot: number }
   | { type: "writing"; date: string; char: string; errors: number }
   | { type: "tone"; date: string; mode: string; score: number }
@@ -186,6 +204,7 @@ export function useProgress(
         const local = guest();
         offer(
           !!(
+            local.decks ||
             local.writing ||
             local.toneBest ||
             local.saved.length ||
@@ -345,8 +364,9 @@ export function Account({
           <section>
             <strong>Tiến độ khách trên máy này</strong>
             <p>
-              Gộp sổ từ, lịch học và kết quả luyện viết, nghe vào tài khoản. Giữ
-              lịch ôn trên tài khoản nếu trùng từ. Bản khách vẫn còn trên máy.
+              Gộp bộ từ cá nhân, sổ từ, lịch học và kết quả luyện viết, nghe vào
+              tài khoản. Giữ lịch ôn trên tài khoản nếu trùng từ. Bản khách vẫn
+              còn trên máy.
             </p>
             <button
               className="primary"

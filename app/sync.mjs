@@ -1,3 +1,4 @@
+import { decksAfter } from "./decks.mjs";
 export const empty = { saved: [], cards: {}, days: {} };
 
 export function apply(progress, change) {
@@ -55,7 +56,17 @@ export function apply(progress, change) {
     for (const [date, words] of Object.entries(guest.days))
       days[date] = [...new Set([...(days[date] || []), ...words])];
   }
+  const decks = decksAfter(progress.decks, change);
+  if (change.type === "deck" && progress.decks?.[change.id]) {
+    for (const id of Object.keys(progress.decks[change.id].items)) {
+      if (id.startsWith("own:") && !decks[change.id]?.items[id]) {
+        saved.delete(id);
+        delete cards[id];
+      }
+    }
+  }
   return {
+    ...(decks && Object.keys(decks).length ? { decks } : {}),
     ...(Object.keys(activity).length ? { activity } : {}),
     saved: [...saved],
     cards,

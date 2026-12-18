@@ -1,4 +1,26 @@
 import { examples as extraExamples } from "./examples.mjs";
+const glosses = new Map(
+  Object.entries({
+    药: "Thuốc",
+    酒店: "Khách sạn",
+    游客: "Du khách",
+    地铁: "Tàu điện ngầm",
+    张: "Lượng từ cho vật phẳng như giấy, bàn",
+    件: "Lượng từ cho quần áo, sự việc",
+    条: "Lượng từ cho vật dài, cá",
+    位: "Vị, lượng từ lịch sự chỉ người",
+    双: "Đôi, cặp",
+    "hsk30-b3-0905": "Lượng từ cho con vật, một chiếc trong đôi",
+    交通: "Giao thông",
+    卖: "Bán",
+    便宜: "Rẻ",
+    质量: "Chất lượng",
+    密码: "Mật khẩu",
+    运动: "Vận động, thể thao",
+    季节: "Mùa",
+    杯: "Cốc, ly, lượng từ cho đồ uống",
+  }),
+);
 export const bands = ["1", "2", "3", "4", "5", "6", "7-9"];
 export function keyOf(word) {
   return word[6] || word[0];
@@ -21,7 +43,7 @@ export function indexWords(source, starter) {
     const word = [
       hanzi,
       pinyin,
-      vi,
+      glosses.get(id) ?? vi,
       example?.[0] || "",
       example?.[1] || "",
       band,

@@ -1,0 +1,183 @@
+.decks {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.decks > button {
+  justify-self: start;
+}
+.deckIntro,
+.deckActions,
+.deckFilters,
+.decks form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.deckIntro {
+  justify-content: space-between;
+  background: var(--mint);
+  border-radius: 18px;
+  padding: 22px;
+}
+.deckIntro h2 {
+  color: var(--green);
+}
+.decks form {
+  flex: 1 1 300px;
+  max-width: 520px;
+}
+.decks input,
+.decks select,
+.decks textarea,
+.addDeck {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: 11px;
+  border-radius: 11px;
+  max-width: 100%;
+  font: inherit;
+}
+.decks input {
+  flex: 1 1 130px;
+}
+.decks label input {
+  padding: 0;
+  border: 0;
+}
+.decks .primary {
+  padding: 12px 16px;
+}
+.deckTiles {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
+}
+.deckTiles:empty:after,
+.deckMatches:empty:after {
+  content: "Không tìm thấy từ phù hợp";
+  color: var(--muted);
+  font-size: 14px;
+}
+.deckTiles button,
+.deckForm,
+.deckWord {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 17px;
+  text-align: left;
+}
+.deckTiles button:hover {
+  border-color: var(--green);
+}
+.deckTiles span {
+  border-radius: 14px;
+  font-size: 30px;
+  color: var(--green);
+  background: var(--mint);
+  width: 48px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+}
+.deckTiles button:nth-child(3n + 2) span {
+  background: var(--warm, #fbeee9);
+  color: var(--red);
+}
+.deckTiles button:nth-child(3n) span {
+  background: var(--amber, #fff4d9);
+  color: var(--gold, #906120);
+}
+.deckTiles button div {
+  flex: 1;
+  min-width: 0;
+}
+.deckTiles progress {
+  height: 4px;
+  margin-top: 6px;
+}
+.deckActions {
+  gap: 4px;
+  font-size: 13px;
+}
+.deckActions [aria-pressed="true"] {
+  color: var(--red);
+  background: var(--warm, #fbeee9);
+}
+.deckForm,
+.deckMatches {
+  display: grid;
+  gap: 10px;
+}
+.deckForm form {
+  max-width: none;
+}
+.deckMatches {
+  max-height: 270px;
+  overflow: auto;
+  gap: 2px;
+}
+.deckMatches button {
+  justify-content: space-between;
+  text-align: left;
+}
+.deckWord {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(80px, 20%) minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-top: -9px;
+  padding: 10px 12px;
+}
+.deckWord [lang="zh"] {
+  font-size: 25px;
+  justify-content: start;
+  color: var(--green);
+}
+.decks button:disabled {
+  cursor: default;
+}
+.addDeck {
+  margin: 0 auto 18px;
+  font-size: 14px;
+}
+@media (max-width: 650px) {
+  main .subnav {
+    width: 100%;
+    justify-content: space-around;
+  }
+  main .subnav button {
+    flex: 1;
+    padding: 9px 2px;
+    white-space: nowrap;
+  }
+  main .subnav button svg {
+    display: none;
+  }
+  .deckIntro {
+    padding: 15px;
+  }
+  .deckWord {
+    grid-template-columns: 1fr 2fr;
+    gap: 4px;
+  }
+  .deckWord .deckActions {
+    grid-column: 1/-1;
+    justify-content: space-around;
+  }
+  .deckFilters .primary {
+    flex-grow: 1;
+  }
+  .deckFilters input {
+    flex-basis: 40%;
+  }
+  .decks input,
+  .decks select,
+  .decks textarea {
+    font-size: 14px;
+  }
+}

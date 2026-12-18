@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { withPersonal } from "./decks.mjs";
+import { useMemo, useState, useEffect, useRef } from "react";
 import {
   House,
   BookOpen,
@@ -19,6 +20,10 @@ import {
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { ChartColumn, PenLine } from "lucide-react";
+const Decks = dynamic(() => import("./deck-panel"), {
+  ssr: false,
+  loading: () => <p>Đang mở bộ từ…</p>,
+});
 const Writing = dynamic(() => import("./writing-panel"), {
   ssr: false,
   loading: () => <p>Đang mở vở luyện viết…</p>,
@@ -42,6 +47,7 @@ const nav = [
   "Ôn tập",
   "Luyện viết",
   "Thống kê",
+  "Bộ từ",
 ];
 const icons = [
   House,
@@ -52,6 +58,7 @@ const icons = [
   Layers,
   PenLine,
   ChartColumn,
+  Layers,
 ];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
@@ -75,9 +82,10 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   const p = sync.progress;
   useStudyMinutes(sync.change);
   const s = stats(p, now);
-  const groups = [[0], [1, 3, 4], [2, 6], [5], [7]];
+  const groups = [[0], [1, 3, 8, 4], [2, 6], [5], [7]];
   const group = groups.findIndex((g) => g.includes(page));
-  const [catalog, setCatalog] = useState(starter);
+  const [base, setCatalog] = useState(starter);
+  const catalog = useMemo(() => withPersonal(base, p.decks), [base, p.decks]);
   const [issue, setIssue] = useState(false);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
@@ -154,7 +162,15 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
     step(index + 1);
     flip(false);
   }
+  const hidden = new Set(
+    Object.values(p.decks ?? {}).flatMap((d) =>
+      Object.keys(d.items).filter(
+        (id) => id.startsWith("own:") && d.items[id].archived,
+      ),
+    ),
+  );
   const due = dueWords(p.cards, now)
+    .filter((id) => !hidden.has(id))
     .map((h) => catalog.byId.get(h)!)
     .filter(Boolean);
   const count = (rows: string[][]) => rows.filter((w) => p.cards[w[0]]).length;
@@ -385,7 +401,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             }
           />
         )}
-        {[3, 4, 5].includes(page) && catalog === starter && (
+        {[3, 4, 5, 8].includes(page) && base === starter && (
           <div className="empty">
             {issue ? (
               <>
@@ -397,7 +413,17 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             )}
           </div>
         )}
-        {page === 3 && catalog !== starter && (
+        {page === 8 && base !== starter && (
+          <Decks
+            index={catalog}
+            p={p}
+            change={sync.change}
+            start={start}
+            speak={speak}
+            notify={notify}
+          />
+        )}
+        {page === 3 && base !== starter && (
           <Library
             index={catalog}
             p={p}
@@ -423,7 +449,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
           />
         )}
         {[0, 4, 5].includes(page) &&
-          (page === 0 || catalog !== starter || issue) && (
+          (page === 0 || base !== starter || issue) && (
             <>
               {!page ? (
                 <div className="row heading">
@@ -504,11 +530,49 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
                 Luyện viết
               </button>
             </div>
+            {!keyOf(current).startsWith("own:") && (
+              <select
+                className="addDeck"
+                aria-label="Thêm vào bộ từ"
+                value=""
+                onChange={(e) => {
+                  const create = e.target.value === "new";
+                  const name = create
+                    ? prompt("Tên bộ từ mới")?.trim().slice(0, 70)
+                    : undefined;
+                  if (create && !name) return;
+                  sync.change({
+                    type: "deck",
+                    id: create ? crypto.randomUUID() : e.target.value,
+                    create,
+                    name,
+                    add: true,
+                    items: { [keyOf(current)]: {} },
+                  });
+                }}
+              >
+                <option value="" disabled>
+                  ＋ Thêm vào bộ từ
+                </option>
+                {Object.entries(p.decks ?? {}).map(([id, d]) => (
+                  <option
+                    key={id}
+                    value={id}
+                    disabled={!!d.items[keyOf(current)]}
+                  >
+                    {d.items[keyOf(current)] ? "✓ " : ""}
+                    {d.name}
+                  </option>
+                ))}
+                <option value="new">Tạo bộ mới…</option>
+              </select>
+            )}
             {show ? (
               <>
                 <h2>
                   {current[1]} · {current[2]}
                 </h2>
+                {current[8] && <p>{current[8]}</p>}
                 {current[3] && (
                   <>
                     <div className="example">
