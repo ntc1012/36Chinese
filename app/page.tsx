@@ -22,6 +22,10 @@ import {
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { ChartColumn, PenLine, Blocks } from "lucide-react";
+const Grammar = dynamic(() => import("./grammar-panel"), {
+  ssr: false,
+  loading: () => <p>Đang mở kho ngữ pháp…</p>,
+});
 const Hanzi = dynamic(() => import("./hanzi"), {
   ssr: false,
   loading: () => <p>Đang mở bảng bộ thủ…</p>,
@@ -55,6 +59,7 @@ const nav = [
   "Thống kê",
   "Bộ từ",
   "Bộ thủ",
+  "Ngữ pháp",
 ];
 const icons = [
   House,
@@ -67,6 +72,7 @@ const icons = [
   ChartColumn,
   Layers,
   Blocks,
+  BookOpen,
 ];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
@@ -90,7 +96,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   const p = sync.progress;
   useStudyMinutes(sync.change);
   const s = stats(p, now);
-  const groups = [[0], [1, 3, 8, 9, 4], [2, 6], [5], [7]];
+  const groups = [[0], [1, 3, 8, 9, 10, 4], [2, 6], [5], [7]];
   const group = groups.findIndex((g) => g.includes(page));
   const [base, setCatalog] = useState(starter);
   const catalog = useMemo(() => withPersonal(base, p.decks), [base, p.decks]);
@@ -280,7 +286,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
           <Account user={user} sync={sync} notify={notify} />
         </header>
         {groups[group].length > 1 && (
-          <div className="subnav">
+          <div className={group === 1 ? "subnav studyNav" : "subnav"}>
             {groups[group].map((n) => {
               const Icon = icons[n];
               return (
@@ -291,6 +297,22 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
               );
             })}
           </div>
+        )}
+        {page === 10 && (
+          <Grammar
+            scores={p.grammar ?? {}}
+            speak={speak}
+            stop={player.stop}
+            finish={(id, score) => {
+              time(Date.now());
+              sync.change({
+                type: "grammar",
+                id,
+                score,
+                date: dateKey(new Date()),
+              });
+            }}
+          />
         )}
         {page === 7 && <Report p={p} s={s} go={go} />}
         {!page && (

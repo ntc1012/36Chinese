@@ -2,6 +2,21 @@ import { decksAfter } from "./decks.mjs";
 export const empty = { saved: [], cards: {}, days: {} };
 
 export function apply(progress, change) {
+  const grammar = { ...progress.grammar };
+  function recordGrammar(id, { score, date }) {
+    const old = grammar[id];
+    const stamp = (d) => d.split("-").reduce((n, v) => n * 100 + Number(v), 0);
+    if (
+      !old ||
+      score > old.score ||
+      (score === old.score && stamp(date) < stamp(old.date))
+    )
+      grammar[id] = { score, date };
+  }
+  if (change.type === "grammar") recordGrammar(change.id, change);
+  if (change.type === "import")
+    for (const [id, row] of Object.entries(change.progress.grammar || {}))
+      recordGrammar(id, row);
   const activity = { ...progress.activity };
   function merge(date, part) {
     const old = activity[date];
@@ -66,6 +81,7 @@ export function apply(progress, change) {
     }
   }
   return {
+    ...(Object.keys(grammar).length ? { grammar } : {}),
     ...(decks && Object.keys(decks).length ? { decks } : {}),
     ...(Object.keys(activity).length ? { activity } : {}),
     saved: [...saved],

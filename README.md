@@ -81,3 +81,7 @@ Trong Kho học → Từ vựng, chọn cấp độ và bộ lọc rồi nhấn 
 Âm tiết có thanh điệu dùng MP3 Pinyin cùng website. Bản thu từ vựng chưa có trên website được yêu cầu trực tiếp từ raw.githubusercontent.com khi phát, với tên tệp chứa từ tương ứng. Cần mạng. Nếu thiếu bản thu, có nhiều phiên âm HSK cho một từ ghép hoặc tải lỗi, ứng dụng thử giọng zh-CN của trình duyệt. Phát âm có thể khác ngữ cảnh. Xem [ghi nguồn Audio-CMN](public/pinyin/NOTICE.txt).
 
 Tạo lại danh sách bằng node scripts/audio-index.mjs <đường-dẫn-repo-audio-cmn> với bản Git chứa commit đã ghim. Chạy lại khi thay đổi danh sách HSK hoặc tệp Pinyin.
+
+## Ngữ pháp
+
+Kho học → Ngữ pháp gồm 106 bài tự biên soạn. Cấp độ tham khảo [danh mục ngữ pháp 2021](https://github.com/krmanik/HSK-3.0/tree/main/New%20HSK%20(2021)/HSK%20Grammar), không bao phủ toàn bộ đề cương. Ví dụ có thể dùng từ ngoài cấp. Chọn nghe để phát câu bằng giọng tiếng Trung của trình duyệt. Mỗi bài có một câu điền khuyết và một bài xếp cụm theo đúng câu mẫu. Điểm cao nhất được lưu theo mã bài, lần đầu đạt 2/2 nhận 25 XP.

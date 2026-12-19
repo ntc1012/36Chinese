@@ -38,12 +38,14 @@ export type Progress = {
     }
   >;
   writing?: Record<string, number>;
+  grammar?: Record<string, { score: number; date: string }>;
   toneBest?: Record<string, number>;
   saved: string[];
   cards: Record<string, { days: number; due: number }>;
   days: Record<string, string[]>;
 };
 type Change =
+  | { type: "grammar"; id: string; score: number; date: string }
   | DeckChange
   | { type: "minute"; date: string; slot: number }
   | { type: "writing"; date: string; char: string; errors: number }
@@ -206,6 +208,7 @@ export function useProgress(
           !!(
             local.decks ||
             local.writing ||
+            local.grammar ||
             local.toneBest ||
             local.saved.length ||
             Object.keys(local.cards).length
@@ -364,9 +367,9 @@ export function Account({
           <section>
             <strong>Tiến độ khách trên máy này</strong>
             <p>
-              Gộp bộ từ cá nhân, sổ từ, lịch học và kết quả luyện viết, nghe vào
-              tài khoản. Giữ lịch ôn trên tài khoản nếu trùng từ. Bản khách vẫn
-              còn trên máy.
+              Gộp bộ từ cá nhân, sổ từ, lịch học và kết quả ngữ pháp, luyện
+              viết, nghe vào tài khoản. Giữ lịch ôn trên tài khoản nếu trùng từ.
+              Bản khách vẫn còn trên máy.
             </p>
             <button
               className="primary"

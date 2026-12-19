@@ -8,9 +8,13 @@ export function stats(p, now) {
     const [y, m, day] = d.split("-").map(Number);
     return Date.UTC(y, m - 1, day);
   };
+  const bonus = {};
+  for (const { date, score } of Object.values(p.grammar || {}))
+    if (score === 2) bonus[date] = (bonus[date] || 0) + 25;
   const dates = [
     ...new Set([
       ...Object.keys(p.days),
+      ...Object.keys(bonus),
       ...Object.keys(p.activity || {}),
       today,
     ]),
@@ -33,7 +37,7 @@ export function stats(p, now) {
       seen.add(id);
     }
     for (const errors of ink) points += errors === 0 ? 10 : 5;
-    points += tones.length * 20;
+    points += tones.length * 20 + (bonus[date] || 0);
     const duration = a?.minutes?.length || 0;
     minutes += duration;
     xp += points;

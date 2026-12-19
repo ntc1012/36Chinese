@@ -1,0 +1,211 @@
+.grammar,
+.gramLesson {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.gramHero,
+.gramHead,
+.gramTools,
+.gramTitle,
+.gramLevels,
+.gramChips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gramHero,
+.gramHead {
+  justify-content: space-between;
+}
+.gramHero,
+.gramTitle {
+  background: var(--mint);
+  padding: 22px;
+  border-radius: 18px;
+  color: var(--green);
+}
+.gramHero > div {
+  flex: 1 1 240px;
+  max-width: 540px;
+}
+.gramHero small {
+  letter-spacing: 1px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.gramHero progress {
+  height: 6px;
+}
+.gramTools label {
+  flex: 1 1 180px;
+}
+.gramTools select,
+.gramLevels button,
+.gramGrid button,
+.gramChips button,
+.gramLesson section {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font: inherit;
+}
+.gramLevels {
+  gap: 6px;
+}
+.gramLevels button,
+.gramTools select {
+  font-size: 13px;
+}
+.grammar button[aria-pressed="true"] {
+  background: #245f53;
+  color: white;
+  border-color: #245f53;
+}
+.gramGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(238px, 100%), 1fr));
+  gap: 12px;
+}
+.gramGrid button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  text-align: left;
+  padding: 16px;
+  align-content: start;
+}
+.gramGrid svg {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--green);
+}
+.gramGrid strong,
+.gramGrid span {
+  grid-column: 1/-1;
+}
+.gramGrid strong,
+.gramTitle strong,
+.gramExample,
+.gramWrong {
+  font:
+    600 23px/1.55 "Microsoft Yahei",
+    "PingFang SC",
+    sans-serif;
+  color: var(--green);
+}
+.gramGrid span {
+  font-size: 14px;
+}
+.gramTitle strong {
+  font-size: 30px;
+}
+.gramTitle {
+  gap: 18px;
+}
+.gramTitle h2 {
+  font-size: 18px;
+}
+.grammar a {
+  color: var(--green);
+}
+.gramLesson section {
+  padding: clamp(16px, 3vw, 28px);
+}
+.gramLesson h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.gramLesson p {
+  line-height: 1.75;
+  margin: 10px 0;
+  color: var(--ink);
+}
+.gramLesson p + h3 {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 18px;
+}
+.formula,
+.gramTray {
+  background: var(--mint);
+  color: var(--green);
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.gramExample button {
+  vertical-align: middle;
+}
+.gramWrong {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 20px;
+}
+.gramWrong small {
+  font:
+    12px "Be Vietnam Pro",
+    sans-serif;
+}
+.gramWrong del {
+  color: var(--red);
+}
+.gramExample b {
+  border-bottom: 2px solid currentColor;
+}
+.gramChips {
+  margin-top: 14px;
+  gap: 6px;
+}
+.gramChips button {
+  font-size: 19px;
+}
+.grammar button:disabled {
+  cursor: default;
+}
+.gramChips button:not([aria-pressed]):disabled {
+  opacity: 0.32;
+}
+.gramTray button:disabled,
+.gramChips button[aria-pressed="true"]:disabled {
+  opacity: 1;
+}
+.gramTray {
+  min-height: 74px;
+  padding: 10px;
+}
+.gramGrid button:hover,
+.gramChips button:hover:not(:disabled),
+.gramLevels button:hover {
+  border-color: var(--green);
+}
+@media (max-width: 600px) {
+  .gramLevels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .gramLevels button {
+    padding-inline: 1px;
+    font-size: 12px;
+  }
+  .gramTools select {
+    padding-inline: 6px;
+  }
+  .gramHero,
+  .gramTitle {
+    padding: 15px;
+  }
+  .gramHero .primary {
+    width: 100%;
+  }
+  .gramChips button {
+    padding: 9px 12px;
+  }
+  .gramHead .primary {
+    padding: 11px 14px;
+  }
+}
