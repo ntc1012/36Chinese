@@ -1,3 +1,4 @@
+import { ListenList } from "./listen";
 import { useState } from "react";
 import {
   ArrowLeft,
@@ -23,7 +24,7 @@ type Props = {
   p: Progress;
   change: (c: DeckChange) => void;
   start: (name: string, rows: string[][]) => void;
-  speak: (s: string) => void;
+  speak: (s: string, pin?: string) => void;
   notify: (s: string) => void;
 };
 const uid = () => crypto.randomUUID();
@@ -509,6 +510,7 @@ function Contents({
           Học {matches.length} từ
         </button>
       </div>
+      <ListenList rows={matches} title={deck.name} />
       {!matches.length && (
         <p>
           {ids.length
@@ -529,7 +531,7 @@ function Contents({
               {item.note && <small>{item.note}</small>}
             </div>
             <div className="deckActions">
-              <button title="Nghe" onClick={() => speak(w[0])}>
+              <button title="Nghe" onClick={() => speak(w[0], w[1])}>
                 <Volume2 size={17} />
               </button>
               {!topic && (

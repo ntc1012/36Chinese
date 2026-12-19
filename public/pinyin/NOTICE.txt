@@ -6,3 +6,5 @@ Syllables by Chen Wang. Word recordings by Yue Tan.
 Selected MP3 files copied without audio changes from 64k/syllabs and 64k/hsk.
 Filenames omit cmn-. The jv4 clip is named ju4. The letter v represents ü.
 This license covers the audio samples in this directory.
+
+Vocabulary playback also streams unchanged 64k/hsk word recordings by Yue Tan from the Audio-CMN revision linked above (CC BY-SA 4.0). Single syllables use the local Chen Wang clips when the tone is known. The availability index in app/audio-index.json lists original filenames without their cmn- prefix and extension. Browser speech synthesis is a separate fallback.

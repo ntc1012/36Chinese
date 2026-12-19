@@ -1,4 +1,6 @@
 "use client";
+import { createPlayer } from "./listening.mjs";
+import { ListenContext, ListenList, PlayerBar } from "./listen";
 import { withPersonal } from "./decks.mjs";
 import { useMemo, useState, useEffect, useRef } from "react";
 import {
@@ -123,7 +125,14 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
     }
   }, [message]);
   const [seed, openWord] = useState("");
+  const player = useMemo(() => createPlayer(), []);
+  const speak = player.speak;
+  useEffect(() => {
+    player.restore();
+    return player.stop;
+  }, [player]);
   function go(n: number, word = "") {
+    player.stop();
     openWord(word);
     tab(n);
     search("");
@@ -132,22 +141,8 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   function save(h: string) {
     sync.change({ type: "bookmark", word: h, save: !p.saved.includes(h) });
   }
-  function speak(text: string) {
-    const warn = () =>
-      notify(
-        "Thiết bị chưa phát được tiếng Trung. Hãy kiểm tra giọng đọc zh-CN.",
-      );
-    if (!window.speechSynthesis) return warn();
-    window.speechSynthesis.cancel();
-    const voice = new SpeechSynthesisUtterance(text);
-    voice.lang = "zh-CN";
-    voice.rate = 0.84;
-    voice.onerror = (e) => {
-      if (!["canceled", "interrupted"].includes(e.error)) warn();
-    };
-    window.speechSynthesis.speak(voice);
-  }
   function start(name: string, rows: string[][]) {
+    player.stop();
     title(name);
     play(rows);
     step(0);
@@ -156,6 +151,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   }
   const current = queue[index];
   function grade(known: boolean) {
+    player.stop();
     const h = keyOf(current),
       today = dateKey(new Date());
     time(Date.now());
@@ -189,12 +185,12 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
         ? due
         : p.saved.map((id) => catalog.byId.get(id)).filter(Boolean);
   const filtered = page === 3 ? [] : searchWords(catalog, list, query);
-  function sound(h: string) {
+  function sound(h: string, pin = "") {
     return (
       <button
         className="sound"
         aria-label={"Nghe " + h}
-        onClick={() => speak(h)}
+        onClick={() => speak(h, pin)}
       >
         <Volume2 size={19} />
       </button>
@@ -237,7 +233,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
               )}
             </span>
             <span>{w[2]}</span>
-            {sound(w[0])}
+            {sound(w[0], w[1])}
             {mark(keyOf(w), w[0])}
           </div>
         ))}
@@ -246,7 +242,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   }
   const toast = message && <div role="status">{message}</div>;
   return (
-    <>
+    <ListenContext.Provider value={player}>
       <aside>
         <button className="logo" onClick={() => go(0)}>
           <b lang="zh">中</b>36Chinese
@@ -499,6 +495,10 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
                   )}
                 </div>
               )}
+              <ListenList
+                rows={filtered}
+                title={page ? nav[page] : active.title}
+              />
               <section>
                 {filtered.length === 0 ? (
                   <div className="empty">
@@ -518,7 +518,8 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             </>
           )}
       </main>
-      <dialog ref={dialog} aria-label={label}>
+      <PlayerBar />
+      <dialog ref={dialog} aria-label={label} onClose={player.stop}>
         <div className="row">
           <strong>{label}</strong>
           <button aria-label="Đóng" onClick={() => dialog.current?.close()}>
@@ -536,7 +537,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
               {current[0]}
             </div>
             <div className="controls">
-              {sound(current[0])}
+              {sound(current[0], current[1])}
               {mark(keyOf(current), current[0])}
               <button
                 onClick={() => {
@@ -548,6 +549,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
                 Luyện viết
               </button>
             </div>
+            <PlayerBar card={current} />
             <div className="hanQuick">
               Phân tích chữ{" "}
               {Array.from(
@@ -653,6 +655,6 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
         {toast}
       </dialog>
       {toast}
-    </>
+    </ListenContext.Provider>
   );
 }

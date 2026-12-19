@@ -1,3 +1,4 @@
+import { ListenList } from "./listen";
 import { useState, useRef } from "react";
 import {
   ChevronLeft,
@@ -132,6 +133,10 @@ export function Library({ index, p, start, renderRows }: Props) {
           <option value="saved">Đã lưu</option>
         </select>
       </div>
+      <ListenList
+        rows={results}
+        title={band === "all" ? "HSK" : levelName(band)}
+      />
       <div className="row resultBar">
         <small aria-live="polite">{format(results.length)} kết quả</small>
         {visible.length > 0 && (

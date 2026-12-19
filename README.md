@@ -73,3 +73,11 @@ Nhập CSV UTF-8, dán từ bảng tính hoặc dùng trang đầu của tệp X
 ## Bộ thủ và cấu tạo chữ
 
 Mở Kho học → Bộ thủ hoặc chọn từng chữ trên thẻ từ. Màn luyện viết có mục mở rộng để tra cứu mà vẫn giữ bài đang viết. Số nét lọc theo 214 bộ Khang Hy, số nét luyện theo mẫu Hanzi Writer. Xem [nguồn và giấy phép](public/hanzi-sources.txt). Sau npm ci, chạy node scripts/writing-data.mjs rồi python scripts/characters.py để tạo lại dữ liệu. Các tệp được phục vụ tĩnh, không cần truy vấn API khi học.
+
+## Nghe từ vựng
+
+Trong Kho học → Từ vựng, chọn cấp độ và bộ lọc rồi nhấn Nghe để phát toàn bộ kết quả, kể cả các trang sau. Bộ từ, Sổ từ và Ôn tập cũng dùng cùng trình phát. Tốc độ và số lần lặp được lưu trên trình duyệt. Phát tiếp bắt đầu lại từ đang nghe. Nghe thụ động không cộng XP hay đổi lịch ôn.
+
+Âm tiết có thanh điệu dùng MP3 Pinyin cùng website. Bản thu từ vựng chưa có trên website được yêu cầu trực tiếp từ raw.githubusercontent.com khi phát, với tên tệp chứa từ tương ứng. Cần mạng. Nếu thiếu bản thu, có nhiều phiên âm HSK cho một từ ghép hoặc tải lỗi, ứng dụng thử giọng zh-CN của trình duyệt. Phát âm có thể khác ngữ cảnh. Xem [ghi nguồn Audio-CMN](public/pinyin/NOTICE.txt).
+
+Tạo lại danh sách bằng node scripts/audio-index.mjs <đường-dẫn-repo-audio-cmn> với bản Git chứa commit đã ghim. Chạy lại khi thay đổi danh sách HSK hoặc tệp Pinyin.
