@@ -1,3 +1,4 @@
+import { dictationModes } from "./stats.mjs";
 import { useEffect, useState, useRef } from "react";
 import {
   Moon,
@@ -105,7 +106,7 @@ export function Missions({ s, go }: Props) {
                   [
                     "Học hoặc ôn 6 từ",
                     "Viết 2 chữ khác nhau",
-                    "Làm 1 bài nghe thanh điệu",
+                    "Luyện thanh điệu hoặc chép chính tả",
                   ][i]
                 }
                 <progress max={goal} value={Math.min(n, goal)} />
@@ -239,13 +240,30 @@ export function Report({ s, p, go }: Props & { p: Progress }) {
           Luyện thanh điệu <ArrowRight size={16} />
         </button>
       </div>
+      <div className="dashBox dictStats">
+        <h2>Điểm chép chính tả tốt nhất</h2>
+        {Object.entries(dictationModes).map(([key, name]) => (
+          <p className="dashLine" key={key}>
+            {name}
+            <b>
+              {s.dictationBest[key] == null
+                ? "Chưa luyện"
+                : s.dictationBest[key] + "%"}
+            </b>
+          </p>
+        ))}
+        <button onClick={() => go(11)}>
+          Chép chính tả <ArrowRight size={16} />
+        </button>
+      </div>
       <details className="dashBox">
         <summary>Cách tính XP và cấp độ</summary>
         <p>
           Mỗi 500 XP tăng một cấp. Mỗi từ được 5 XP lần đầu và 2 XP mỗi ngày ôn
           sau đó. Mỗi chữ viết xong được 5 XP, hoặc 10 XP nếu viết không lỗi.
           Lần đầu đạt 2/2 ở mỗi bài ngữ pháp được 25 XP. Hoàn thành mỗi dạng
-          nghe được 20 XP. Hoàn tất cả ba nhiệm vụ được thêm 50 XP.
+          nghe thanh điệu hoặc chép chính tả được 20 XP mỗi ngày. Hoàn tất cả ba
+          nhiệm vụ được thêm 50 XP.
         </p>
         <p>
           Mỗi từ, chữ hoặc dạng nghe chỉ tính một lần mỗi ngày. Luyện lại có thể

@@ -26,12 +26,18 @@ export function apply(progress, change) {
       ink[c] = Math.min(e, ink[c] ?? Infinity);
     for (const [m, s] of Object.entries(part.tones || {}))
       tones[m] = Math.max(s, tones[m] ?? 0);
+    const dictation = { ...old?.dictation };
+    for (const [mode, score] of Object.entries(part.dictation || {}))
+      dictation[mode] = Math.max(dictation[mode] ?? 0, score);
     activity[date] = {
+      ...(Object.keys(dictation).length ? { dictation } : {}),
       ink,
       tones,
       minutes: [...new Set([...(old?.minutes || []), ...(part.minutes || [])])],
     };
   }
+  if (change.type === "dictation")
+    merge(change.date, { dictation: { [change.mode]: change.score } });
   if (change.type === "minute") merge(change.date, { minutes: [change.slot] });
   if (change.date && change.type === "writing")
     merge(change.date, { ink: { [change.char]: change.errors } });

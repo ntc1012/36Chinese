@@ -22,6 +22,10 @@ import {
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { ChartColumn, PenLine, Blocks } from "lucide-react";
+const Dictation = dynamic(() => import("./dictation-panel"), {
+  ssr: false,
+  loading: () => <p>Đang chuẩn bị bài nghe…</p>,
+});
 const Grammar = dynamic(() => import("./grammar-panel"), {
   ssr: false,
   loading: () => <p>Đang mở kho ngữ pháp…</p>,
@@ -60,6 +64,7 @@ const nav = [
   "Bộ từ",
   "Bộ thủ",
   "Ngữ pháp",
+  "Chép chính tả",
 ];
 const icons = [
   House,
@@ -73,6 +78,7 @@ const icons = [
   Layers,
   Blocks,
   BookOpen,
+  AudioLines,
 ];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
@@ -96,7 +102,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   const p = sync.progress;
   useStudyMinutes(sync.change);
   const s = stats(p, now);
-  const groups = [[0], [1, 3, 8, 9, 10, 4], [2, 6], [5], [7]];
+  const groups = [[0], [1, 3, 8, 9, 10, 4], [2, 6, 11], [5], [7]];
   const group = groups.findIndex((g) => g.includes(page));
   const [base, setCatalog] = useState(starter);
   const catalog = useMemo(() => withPersonal(base, p.decks), [base, p.decks]);
@@ -298,6 +304,21 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             })}
           </div>
         )}
+        {page === 11 && base !== starter && (
+          <Dictation
+            rows={catalog.all}
+            best={s.dictationBest}
+            finish={(mode, score) => {
+              time(Date.now());
+              sync.change({
+                type: "dictation",
+                mode,
+                score,
+                date: dateKey(new Date()),
+              });
+            }}
+          />
+        )}
         {page === 10 && (
           <Grammar
             scores={p.grammar ?? {}}
@@ -425,7 +446,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             }
           />
         )}
-        {[3, 4, 5, 8].includes(page) && base === starter && (
+        {[3, 4, 5, 8, 11].includes(page) && base === starter && (
           <div className="empty">
             {issue ? (
               <>
@@ -540,7 +561,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             </>
           )}
       </main>
-      <PlayerBar />
+      {page !== 11 && <PlayerBar />}
       <dialog ref={dialog} aria-label={label} onClose={player.stop}>
         <div className="row">
           <strong>{label}</strong>

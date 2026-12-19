@@ -1,0 +1,200 @@
+.dict {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.dictIntro,
+.dictLine,
+.dictAudio,
+.dictSettings,
+.dictError {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.dictIntro {
+  background: var(--mint);
+  color: var(--green);
+  border-radius: 18px;
+  padding: 22px;
+}
+.dictIntro > div {
+  flex: 1;
+  min-width: 190px;
+}
+.dictModes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.dictModes button,
+.dictCard {
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.dictModes button {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  text-align: left;
+}
+.dictModes button span {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+.dictModes small {
+  margin-top: auto;
+  color: var(--green);
+}
+.dictModes button[aria-pressed="true"] {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+  background: var(--mint);
+  color: var(--green);
+}
+.dictModes svg,
+.dict a,
+.dictFeedback b {
+  color: var(--green);
+}
+.dictCard {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.dictLine {
+  justify-content: space-between;
+}
+.dictSettings label {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  white-space: nowrap;
+  font-size: 14px;
+  flex: 1 1 160px;
+}
+.dictSettings label select {
+  padding: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 0;
+  font: inherit;
+}
+.dictCard p,
+.dictCard h3,
+.dictCard progress {
+  margin: 0;
+}
+.dictCard h3 {
+  font-size: 16px;
+}
+.dictCard form {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.dictCard form > button {
+  justify-self: start;
+  color: var(--green);
+}
+.dictCard input {
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 20px;
+  background: var(--base, #fafaf7);
+}
+.dictAudio {
+  justify-content: center;
+  padding: 18px 6px;
+  background: var(--mint);
+  border-radius: 15px;
+}
+.dictPlay {
+  color: var(--green);
+  font-weight: 600;
+}
+.dictHanzi {
+  font:
+    500 25px/1.65 "Microsoft YaHei",
+    "PingFang SC",
+    sans-serif;
+}
+.dictFeedback {
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 7px;
+  margin-block: 8px;
+}
+.dictFeedback .miss,
+.dictFeedback del,
+.dict [role="alert"] {
+  color: var(--red);
+}
+.dictError {
+  background: var(--base, #fafaf7);
+  border-radius: 10px;
+  padding: 10px;
+}
+.dictError strong {
+  font-size: 13px;
+  color: var(--muted);
+}
+.dictError span {
+  font-size: 18px;
+}
+.dict summary {
+  cursor: pointer;
+  line-height: 1.6;
+}
+.dict .dictCard[open] summary {
+  margin-bottom: 12px;
+}
+.dictStats {
+  margin-top: 16px;
+}
+@media (max-width: 990px) {
+  .dictModes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .dictModes {
+    gap: 8px;
+  }
+  .dictModes button {
+    gap: 6px;
+    padding: 13px;
+  }
+  .dictModes button span {
+    font-size: 12px;
+  }
+  .dictCard,
+  .dictIntro {
+    padding: 15px;
+  }
+  .dictSettings label {
+    flex-basis: 120px;
+    padding: 8px;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .dictCard input {
+    font-size: 17px;
+  }
+  .dictAudio {
+    gap: 6px;
+  }
+  .dict .dictLine small {
+    margin: 0;
+  }
+  .dict .dictLine .primary {
+    padding: 12px 14px;
+  }
+}

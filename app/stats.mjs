@@ -19,6 +19,7 @@ export function stats(p, now) {
       today,
     ]),
   ].sort((a, b) => ordinal(a) - ordinal(b));
+  const dictationBest = {};
   const seen = new Set(),
     history = new Map();
   let xp = 0,
@@ -29,7 +30,10 @@ export function stats(p, now) {
       cards = p.days[date] || [],
       ink = Object.values(a?.ink || {}),
       tones = Object.values(a?.tones || {});
-    const counts = [cards.length, ink.length, tones.length];
+    const rounds = Object.entries(a?.dictation || {});
+    for (const [mode, score] of rounds)
+      dictationBest[mode] = Math.max(dictationBest[mode] ?? 0, score);
+    const counts = [cards.length, ink.length, tones.length + rounds.length];
     const completed = targets.filter((goal, i) => counts[i] >= goal).length;
     let points = completed === targets.length ? 50 : 0;
     for (const id of cards) {
@@ -37,7 +41,7 @@ export function stats(p, now) {
       seen.add(id);
     }
     for (const errors of ink) points += errors === 0 ? 10 : 5;
-    points += tones.length * 20 + (bonus[date] || 0);
+    points += (tones.length + rounds.length) * 20 + (bonus[date] || 0);
     const duration = a?.minutes?.length || 0;
     minutes += duration;
     xp += points;
@@ -67,7 +71,15 @@ export function stats(p, now) {
     minutes,
     week,
     active,
+    dictationBest,
     streak,
     level: 1 + Math.floor(xp / 500),
   };
 }
+
+export const dictationModes = {
+  pin: "Nhập Pinyin",
+  han: "Viết chữ Hán",
+  gap: "Điền từ",
+  full: "Chép cả câu",
+};

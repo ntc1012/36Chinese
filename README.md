@@ -85,3 +85,9 @@ Tạo lại danh sách bằng node scripts/audio-index.mjs <đường-dẫn-repo
 ## Ngữ pháp
 
 Kho học → Ngữ pháp gồm 106 bài tự biên soạn. Cấp độ tham khảo [danh mục ngữ pháp 2021](https://github.com/krmanik/HSK-3.0/tree/main/New%20HSK%20(2021)/HSK%20Grammar), không bao phủ toàn bộ đề cương. Ví dụ có thể dùng từ ngoài cấp. Chọn nghe để phát câu bằng giọng tiếng Trung của trình duyệt. Mỗi bài có một câu điền khuyết và một bài xếp cụm theo đúng câu mẫu. Điểm cao nhất được lưu theo mã bài, lần đầu đạt 2/2 nhận 25 XP.
+
+## Chép chính tả
+
+Trong Luyện tập → Chép chính tả, chọn cấp HSK và độ dài bài. Hai dạng luyện từ ưu tiên bản thu Audio-CMN. Hai dạng luyện câu dùng 106 ví dụ trong kho ngữ pháp và cần giọng đọc zh-CN của thiết bị. Nhập Pinyin bằng dấu hoặc số, dùng v hoặc u: cho ü và 5 hoặc 0 cho thanh nhẹ. Chấm thanh gốc theo từ điển. Bài chữ Hán bỏ qua khoảng trắng và dấu câu.
+
+Kết quả phân biệt sai thanh, sai âm, sai chữ, thiếu, thừa và câu bỏ qua. Chỉ điểm phần trăm cao nhất mỗi ngày theo dạng được lưu cùng tiến độ. Luyện lại lỗi trong lượt hiện tại không ghi đè điểm. Mỗi dạng hoàn thành lần đầu trong ngày cộng 20 XP và được tính vào nhiệm vụ nghe.

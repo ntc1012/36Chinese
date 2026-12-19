@@ -33,6 +33,7 @@ export type Progress = {
     string,
     {
       ink: Record<string, number>;
+      dictation?: Record<string, number>;
       tones: Record<string, number>;
       minutes: number[];
     }
@@ -45,6 +46,7 @@ export type Progress = {
   days: Record<string, string[]>;
 };
 type Change =
+  | { type: "dictation"; mode: string; score: number; date: string }
   | { type: "grammar"; id: string; score: number; date: string }
   | DeckChange
   | { type: "minute"; date: string; slot: number }
@@ -209,6 +211,7 @@ export function useProgress(
             local.decks ||
             local.writing ||
             local.grammar ||
+            Object.values(local.activity ?? {}).some((a) => a.dictation) ||
             local.toneBest ||
             local.saved.length ||
             Object.keys(local.cards).length

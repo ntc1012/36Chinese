@@ -12,7 +12,7 @@ import "./listen.css";
 export const ListenContext = createContext<ReturnType<typeof createPlayer>>(
   null!,
 );
-function usePlayer() {
+export function usePlayer() {
   const player = useContext(ListenContext);
   const state = useSyncExternalStore(
     player.subscribe,
@@ -21,7 +21,7 @@ function usePlayer() {
   );
   return { player, state };
 }
-function Options() {
+export function Options() {
   const { player, state } = usePlayer();
   return (
     <div className="listenOpts">
