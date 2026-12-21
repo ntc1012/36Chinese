@@ -1,0 +1,402 @@
+.arcade {
+  line-height: 1.65;
+}
+.arcBanner {
+  border-radius: 20px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff7db;
+  background: #201b36;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  aspect-ratio: 448/168;
+}
+.arcBanner canvas,
+.arcBanner:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right;
+  image-rendering: pixelated;
+  z-index: -2;
+}
+.arcBanner:before {
+  content: "";
+  background: linear-gradient(90deg, #191529fa, #211534dc 28%, transparent 61%);
+  z-index: -1;
+}
+.arcTitle {
+  padding: 24px 5%;
+}
+.arcTitle span,
+.arcPanel small {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #ffe49b;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.arcTitle h2 {
+  font:
+    1000 clamp(38px, 4.8vw, 72px)/0.98 "Arial Black",
+    sans-serif;
+  letter-spacing: -2px;
+  text-shadow:
+    0 4px #893649,
+    3px 7px #170f26;
+  margin: 17px 0;
+}
+.arcTitle em {
+  color: #ffcf62;
+  font-style: normal;
+}
+.arcTitle p {
+  font-size: 15px;
+}
+.arcTitle button,
+.arcMatch button.arcPlay {
+  background: #ffcd63;
+  box-shadow: 0 4px #be5e33;
+  color: #281c32;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 8px;
+}
+.arcTitle button:hover,
+.arcMatch button.arcPlay:hover {
+  background: #ffe5a6;
+  color: #281c32;
+}
+.arcRecord,
+.arcGuide strong {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--green);
+}
+.arcRecord {
+  margin: 18px 0;
+  font-size: 14px;
+}
+.arcGuide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.arcGuide > div {
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.arcade > p,
+.arcGuide p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.arcMatch {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #16172c;
+  color: #fff9e5;
+  display: flex;
+  flex-direction: column;
+  touch-action: none;
+  user-select: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+main > .arcade {
+  width: 100%;
+}
+main > .arcMatch {
+  max-width: none;
+}
+.arcMatch canvas {
+  display: block;
+  width: 100%;
+  height: 0;
+  flex: 1;
+  min-height: 0;
+  cursor: crosshair;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+.arcHud,
+.arcTarget,
+.arcPad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 28px);
+  padding: 6px 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.arcHud strong,
+.arcHud span,
+.arcTarget b {
+  color: #ffcf62;
+}
+.arcHud button,
+.arcPad button,
+.arcPanel button {
+  background: #30314c;
+  color: #fff7db;
+}
+.arcMatch button:hover {
+  background: #494866;
+  color: white;
+}
+.arcHealth {
+  display: flex;
+  gap: 2px;
+  line-height: 1;
+}
+.arcHealth i {
+  font: normal 23px Arial;
+}
+.arcTarget {
+  background: #27263f;
+  border-bottom: 2px solid #514164;
+  color: #d3cde3;
+}
+.arcTarget b {
+  font-size: 19px;
+}
+.arcPad {
+  height: 55px;
+}
+.arcPad button {
+  min-width: 84px;
+}
+.arcPad button:disabled {
+  opacity: 0.5;
+}
+.arcStick {
+  display: none;
+  position: relative;
+  touch-action: none;
+  background: #232843;
+  border-radius: 50%;
+  border: 2px solid #686984;
+}
+.arcStick span {
+  position: absolute;
+  inset: 25%;
+  background: #486d84;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: translate(var(--sx, 0px), var(--sy, 0px));
+  pointer-events: none;
+}
+.arcStick:last-child span {
+  background: #c74946;
+}
+.arcShade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #100e25cc;
+  backdrop-filter: blur(4px);
+  padding: 14px;
+}
+.arcPanel {
+  background: #25243f;
+  border: 1px solid #6c5672;
+  border-radius: 20px;
+  text-align: center;
+  max-height: 85dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 24px;
+  width: min(420px, 100%);
+  font-size: 14px;
+}
+.arcPanel h2 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+.arcPanel small {
+  justify-content: center;
+}
+.arcMiss {
+  padding: 14px;
+  background: #171930;
+  border-radius: 12px;
+  text-align: left;
+  line-height: 1.6;
+}
+.arcPanel button {
+  margin: 16px 5px 5px;
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  .arcGuide {
+    grid-template-columns: 1fr;
+  }
+  .arcBanner {
+    aspect-ratio: auto;
+    min-height: 0;
+    align-items: end;
+    padding-top: 136px;
+  }
+  .arcBanner canvas {
+    object-fit: fill;
+    height: auto;
+    width: 160%;
+    left: auto;
+    right: -8%;
+    max-width: none;
+  }
+  .arcBanner:before {
+    background:
+      linear-gradient(0deg, #191529 38%, transparent 78%),
+      linear-gradient(90deg, #19152988, transparent);
+  }
+  .arcTitle {
+    padding: 18px 22px;
+    width: 100%;
+  }
+  .arcTitle button {
+    width: 100%;
+  }
+  .arcTitle p {
+    margin: 8px 0 14px;
+  }
+  .arcTitle h2 {
+    margin: 8px 0;
+    font-size: 36px;
+  }
+  .arcHud {
+    font-size: 12px;
+    gap: 6px;
+    justify-content: space-around;
+    padding: 4px;
+  }
+  .arcHealth i {
+    font-size: 17px;
+  }
+  .arcPad button {
+    min-width: 0;
+    font-size: 12px;
+    gap: 4px;
+    padding: 10px 6px;
+  }
+  .arcTarget {
+    font-size: 12px;
+  }
+  .arcTarget b {
+    font-size: 16px;
+  }
+}
+@media (any-pointer: coarse), (max-width: 760px) {
+  .arcPad {
+    height: clamp(92px, 16dvh, 135px);
+    justify-content: space-evenly;
+    padding: 4px;
+    gap: 3px;
+  }
+  .arcStick {
+    display: block;
+    width: clamp(68px, 23vw, 110px);
+    max-width: 14dvh;
+    aspect-ratio: 1;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .arcHud {
+    justify-content: flex-start;
+    gap: 10px;
+    height: 42px;
+    padding-inline: 10px;
+  }
+  .arcTarget {
+    position: absolute;
+    top: 0;
+    right: env(safe-area-inset-right);
+    height: 42px;
+    max-width: 40%;
+    font-size: 0;
+    gap: 0;
+    background: none;
+    border: none;
+  }
+  .arcTarget b {
+    font-size: 15px;
+  }
+  .arcPad {
+    height: 0;
+    padding: 0;
+  }
+  .arcPad > * {
+    position: absolute;
+    bottom: 10px;
+    opacity: 0.85;
+  }
+  .arcStick {
+    max-width: 25dvh;
+    left: 12px;
+  }
+  .arcStick:last-child {
+    left: auto;
+    right: 12px;
+  }
+  .arcPad button:nth-of-type(1) {
+    left: 32%;
+  }
+  .arcPad button:nth-of-type(2) {
+    right: 32%;
+  }
+}
+
+.arcTitle p,
+.arcPanel p {
+  color: #ffefd4;
+  margin: 12px 0;
+}
+.arcGuide {
+  margin-top: 18px;
+}
+.arcGuide small {
+  color: var(--green);
+}
+@media (orientation: landscape) and (max-height: 560px) and (any-pointer: coarse) {
+  .arcMatch canvas {
+    width: calc(100% - 54dvh);
+    margin: auto;
+  }
+  .arcPad button:nth-of-type(1) {
+    left: 1%;
+    bottom: 40%;
+  }
+  .arcPad button:nth-of-type(2) {
+    right: 1%;
+    bottom: 40%;
+  }
+  .arcPad button {
+    min-width: 0;
+    font-size: 12px;
+    gap: 4px;
+    padding: 9px;
+  }
+}
+@media (max-width: 760px) {
+  .arcBanner:before {
+    background:
+      linear-gradient(0deg, #191529 32%, transparent 61%),
+      linear-gradient(90deg, #19152999, transparent);
+  }
+}

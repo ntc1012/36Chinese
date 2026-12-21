@@ -4,6 +4,7 @@ import { ListenContext, ListenList, PlayerBar } from "./listen";
 import { withPersonal } from "./decks.mjs";
 import { useMemo, useState, useEffect, useRef } from "react";
 import {
+  Gamepad2,
   House,
   BookOpen,
   AudioLines,
@@ -29,6 +30,10 @@ import {
   Languages,
   BookOpenText,
 } from "lucide-react";
+const GameCenter = dynamic(() => import("./game-center"), {
+  ssr: false,
+  loading: () => <p>Đang mở Game Center…</p>,
+});
 const Reading = dynamic(() => import("./reading-panel"), {
   ssr: false,
   loading: () => <p>Đang mở bài đọc…</p>,
@@ -87,6 +92,7 @@ const nav = [
   "Luyện dịch",
   "Luyện nói",
   "Đọc hiểu",
+  "Game Center",
 ];
 const icons = [
   House,
@@ -104,6 +110,7 @@ const icons = [
   Languages,
   Mic,
   BookOpenText,
+  Gamepad2,
 ];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
@@ -127,7 +134,14 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   const p = sync.progress;
   useStudyMinutes(sync.change);
   const s = stats(p, now);
-  const groups = [[0], [1, 3, 8, 9, 10, 4], [2, 6, 11, 12, 13, 14], [5], [7]];
+  const groups = [
+    [0],
+    [1, 3, 8, 9, 10, 4],
+    [2, 6, 11, 12, 13, 14],
+    [5],
+    [7],
+    [15],
+  ];
   const group = groups.findIndex((g) => g.includes(page));
   const [base, setCatalog] = useState(starter);
   const catalog = useMemo(() => withPersonal(base, p.decks), [base, p.decks]);
@@ -285,22 +299,34 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
           <b lang="zh">中</b>36Chinese
         </button>
         <nav>
-          {["Tổng quan", "Kho học", "Luyện tập", "Ôn tập", "Thống kê"].map(
-            (n, i) => {
-              const Icon = [House, BookOpen, PenLine, Layers, ChartColumn][i];
-              return (
-                <button
-                  key={n}
-                  aria-current={group === i ? "page" : undefined}
-                  onClick={() => go(groups[i][0])}
-                >
-                  <Icon size={21} />
-                  {n}
-                  {i === 3 && due.length > 0 && <small>{due.length}</small>}
-                </button>
-              );
-            },
-          )}
+          {[
+            "Tổng quan",
+            "Kho học",
+            "Luyện tập",
+            "Ôn tập",
+            "Thống kê",
+            "Game",
+          ].map((n, i) => {
+            const Icon = [
+              House,
+              BookOpen,
+              PenLine,
+              Layers,
+              ChartColumn,
+              Gamepad2,
+            ][i];
+            return (
+              <button
+                key={n}
+                aria-current={group === i ? "page" : undefined}
+                onClick={() => go(groups[i][0])}
+              >
+                <Icon size={21} />
+                {n}
+                {i === 3 && due.length > 0 && <small>{due.length}</small>}
+              </button>
+            );
+          })}
         </nav>
         <div className="sideRank">
           <Rank s={s} />
@@ -331,6 +357,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             })}
           </div>
         )}
+        {page === 15 && <GameCenter />}
         {page === 14 && base !== starter && (
           <Reading
             byId={base.byId}

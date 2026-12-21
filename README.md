@@ -113,3 +113,13 @@ Mỗi câu hỏi có một câu dẫn chứng và bản dịch. Mỗi câu trả
 ## Giai đoạn 13.5 · Nhập học liệu mở
 
 [Quy trình nhập, lọc và duyệt](scripts/CORPUS.md) dùng Python 3.11+ và thư viện chuẩn. Dữ liệu thô nằm ngoài ứng dụng. Trong Kho học → Từ vựng, các ví dụ bổ sung dùng [nguồn Tatoeba](public/example-sources.txt). Thẻ nhập môn và ví dụ biên soạn trước đó luôn được ưu tiên.
+
+## G01 · Game Center và Hanzi Survivor
+
+Mở **Game → Chơi ngay**. Ải Sân đình hoa đào lấy ngẫu nhiên 15 mục tiêu từ bộ 30 từ nhập môn. Mỗi lượt có bốn yêu linh. Bắn vào yêu linh mang chữ khớp nghĩa Việt, sau 7 giây sẽ có gợi ý. Bắn nhầm mất chuỗi và từ đó được ghi lại để xem khi kết thúc trận. Nhân vật chịu được 5 lần va chạm trước khi thua.
+
+- Máy tính dùng WASD hoặc phím mũi tên, chuột trái để bắn, Space để né, R để nạp, Esc để tạm dừng.
+- Điện thoại kéo cần trái di chuyển, cần phải ngắm và bắn hoặc chạm mục tiêu. Có nút né và nạp đạn. Hết đạn sẽ tự nạp.
+- Trận đấu tự dừng khi mất tiêu điểm. Mở menu tạm dừng để quay lại Game Center. Điểm kỷ lục chỉ lưu trên trình duyệt, tách khỏi XP và Supabase.
+
+Game tải riêng khi mở. Đồ họa pixel tự vẽ bằng Canvas 2D, âm thanh tổng hợp bằng Web Audio. Logic trận đấu nằm trong app/survivor.mjs, phần vẽ trong app/survivor-art.mjs.
