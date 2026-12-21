@@ -1,0 +1,191 @@
+.reader {
+  max-width: 960px;
+  margin: auto;
+  line-height: 1.6;
+  padding-bottom: 90px;
+}
+.reader h2,
+.reader h3,
+.reader p {
+  margin: 6px 0;
+}
+.reader small,
+.rdTip,
+.rdLine p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.rdRow,
+.rdFlex {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rdRow {
+  justify-content: space-between;
+}
+.reader button,
+.reader input,
+.reader select {
+  font-size: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 9px 12px;
+  color: inherit;
+  border-radius: 11px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.reader button:disabled {
+  cursor: default;
+}
+.reader button[aria-pressed="true"],
+.reader button:enabled:hover,
+.rdLine[data-playing="true"],
+.rdEvidence {
+  background: var(--mint);
+  color: var(--green);
+  border-color: var(--green);
+}
+.reader button[data-wrong="true"] {
+  color: var(--red);
+  background: var(--warm, #fbeee9);
+  border-color: var(--red);
+}
+.rdBooks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.rdBooks button {
+  text-align: left;
+  justify-content: start;
+  padding: 14px;
+}
+.rdBooks b {
+  margin-left: auto;
+}
+.rdBooks small {
+  display: block;
+}
+.reader article {
+  padding: clamp(14px, 3vw, 32px);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 20px;
+  margin: 14px 0;
+}
+.reader article h2,
+.rdLookup strong {
+  font-size: 32px;
+}
+.reader button.rdListen {
+  background: var(--green);
+  color: var(--panel);
+}
+.reader .rdTip {
+  margin: 16px 0;
+}
+.rdLine {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+  border-radius: 12px;
+  padding: 10px 4px;
+}
+.rdLine > button,
+.rdLookup .rdRow button {
+  border: none;
+  background: transparent;
+  color: var(--green);
+  padding: 8px;
+}
+.rdText {
+  line-height: 1.8;
+  font-size: 25px;
+  color: var(--ink);
+  line-break: strict;
+}
+.rdText button {
+  display: inline-block;
+  font: inherit;
+  line-height: 1.65;
+  background: transparent;
+  padding: 3px 2px;
+  border: none;
+  border-radius: 6px;
+  vertical-align: baseline;
+}
+.rdText rt {
+  font:
+    500 13px "Be Vietnam Pro",
+    sans-serif;
+  color: var(--red);
+}
+.rdLookup,
+.rdEvidence {
+  padding: 14px;
+  border-radius: 12px;
+  grid-column: 1/-1;
+}
+.rdLookup {
+  background: var(--soft, #f4f3ef);
+  color: var(--ink);
+  border-left: 4px solid var(--green);
+}
+.rdLookup p {
+  color: var(--ink);
+  font-size: 16px;
+  margin: 4px 0 12px;
+}
+.rdQuestion {
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+.rdQuestion strong,
+.rdQuestion button {
+  font-size: 17px;
+}
+.rdQuestion .rdFlex {
+  margin: 12px 0;
+}
+.rdEvidence {
+  font-size: 14px;
+}
+.rdEvidence p {
+  font-size: 17px;
+}
+@media (max-width: 650px) {
+  .rdBooks {
+    grid-template-columns: 1fr;
+  }
+  .rdBooks button {
+    padding: 8px 12px;
+  }
+  .rdText {
+    font-size: 22px;
+  }
+  .rdText rt {
+    font-size: 12px;
+  }
+  .rdLine {
+    padding: 8px 0;
+    gap: 2px;
+  }
+  .rdLine > button {
+    padding: 7px 3px;
+  }
+  .rdQuestion button {
+    width: 100%;
+    justify-content: start;
+  }
+  .reader .rdFlex {
+    gap: 5px;
+  }
+  .reader .rdFlex button {
+    padding: 8px;
+  }
+}

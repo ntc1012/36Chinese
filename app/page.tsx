@@ -21,7 +21,18 @@ import {
   NotebookText,
 } from "lucide-react";
 import dynamic from "next/dynamic";
-import { ChartColumn, PenLine, Blocks, Mic, Languages } from "lucide-react";
+import {
+  ChartColumn,
+  PenLine,
+  Blocks,
+  Mic,
+  Languages,
+  BookOpenText,
+} from "lucide-react";
+const Reading = dynamic(() => import("./reading-panel"), {
+  ssr: false,
+  loading: () => <p>Đang mở bài đọc…</p>,
+});
 const Shadowing = dynamic(() => import("./shadow-panel"), {
   ssr: false,
   loading: () => <p>Đang mở phòng luyện nói…</p>,
@@ -75,6 +86,7 @@ const nav = [
   "Chép chính tả",
   "Luyện dịch",
   "Luyện nói",
+  "Đọc hiểu",
 ];
 const icons = [
   House,
@@ -91,6 +103,7 @@ const icons = [
   AudioLines,
   Languages,
   Mic,
+  BookOpenText,
 ];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
@@ -114,7 +127,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   const p = sync.progress;
   useStudyMinutes(sync.change);
   const s = stats(p, now);
-  const groups = [[0], [1, 3, 8, 9, 10, 4], [2, 6, 11, 12, 13], [5], [7]];
+  const groups = [[0], [1, 3, 8, 9, 10, 4], [2, 6, 11, 12, 13, 14], [5], [7]];
   const group = groups.findIndex((g) => g.includes(page));
   const [base, setCatalog] = useState(starter);
   const catalog = useMemo(() => withPersonal(base, p.decks), [base, p.decks]);
@@ -318,6 +331,18 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             })}
           </div>
         )}
+        {page === 14 && base !== starter && (
+          <Reading
+            byId={base.byId}
+            decks={p.decks ?? {}}
+            progress={p.reading ?? {}}
+            change={sync.change}
+            pass={(id) => {
+              time(Date.now());
+              sync.change({ type: "reading", id, date: dateKey(new Date()) });
+            }}
+          />
+        )}
         {page === 13 && (
           <Shadowing
             progress={p.shadow ?? {}}
@@ -484,7 +509,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             }
           />
         )}
-        {[3, 4, 5, 8, 11].includes(page) && base === starter && (
+        {[3, 4, 5, 8, 11, 14].includes(page) && base === starter && (
           <div className="empty">
             {issue ? (
               <>

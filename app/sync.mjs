@@ -4,7 +4,7 @@ export const empty = { saved: [], cards: {}, days: {} };
 export function apply(progress, change) {
   const stamp = (d) => d.split("-").reduce((n, v) => n * 100 + Number(v), 0);
   const practice = {};
-  for (const key of ["translation", "shadow"]) {
+  for (const key of ["translation", "shadow", "reading"]) {
     const dates = { ...progress[key] };
     const incoming =
       change.type === key

@@ -103,3 +103,9 @@ Chấm theo đáp án đã biên soạn, bỏ qua chữ hoa và dấu câu, gi�
 Trong **Luyện tập → Luyện nói**, chọn âm tiết, cụm từ hoặc câu hội thoại. **Nghe rồi nhại** phát mẫu trước khi bắt đầu ghi tối đa 15 giây. **Mẫu → Tôi** phát nối tiếp để nghe đối chiếu. Micro cần HTTPS hoặc localhost và quyền truy cập. Bản ghi chỉ giữ trong bộ nhớ của trang tới khi ghi đè, xóa, đổi mẫu hoặc rời bài.
 
 Ứng dụng dùng YIN để ước lượng cao độ trên thiết bị. Đồ thị so sánh theo thời gian tương đối và số bán âm so với trung vị riêng của mỗi giọng. Mẫu Audio-CMN có thể hiển thị hai đường. Với câu hội thoại, trình duyệt đọc tiếng Trung và chỉ bản ghi người học có dữ liệu để vẽ. Đường cao độ không xác nhận người học đã nói đúng từ. Chỉ mã mẫu và ngày luyện đầu tiên có cao độ đo được được lưu trong tiến độ (+5 XP mỗi mẫu).
+
+## Giai đoạn 13 · Đọc hiểu
+
+Mở **Luyện tập → Đọc hiểu**. Có 14 bài tự biên soạn, chia theo độ khó tham khảo HSK 1–6 và 7–9. Bài có thể chứa từ vượt cấp. Chạm vào một từ để xem nghĩa, nghe và thêm vào bộ cá nhân. Từ mở rộng dùng thẻ tự tạo. Pinyin hiển thị theo dạng từ điển. Nghe toàn bài dùng giọng zh-CN của trình duyệt, hỗ trợ tốc độ và lặp theo câu.
+
+Mỗi câu hỏi có một câu dẫn chứng và bản dịch. Mỗi câu trả lời đúng lần đầu nhận 5 XP. Tiến độ được đồng bộ theo mã bài và vị trí câu hỏi, nên giữ nguyên thứ tự câu hỏi đã phát hành trong `app/reading.json`.

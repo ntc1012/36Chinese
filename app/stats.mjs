@@ -12,6 +12,7 @@ export function stats(p, now) {
   for (const date of [
     ...Object.values(p.translation || {}),
     ...Object.values(p.shadow || {}),
+    ...Object.values(p.reading || {}),
   ])
     bonus[date] = (bonus[date] || 0) + 5;
   for (const { date, score } of Object.values(p.grammar || {}))

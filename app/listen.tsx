@@ -35,7 +35,7 @@ export function Options() {
         <option value={0.5}>0,5×</option>
       </select>
       <select
-        aria-label="Số lần nghe mỗi từ"
+        aria-label="Số lần lặp mỗi mục"
         value={state.times}
         onChange={(e) => player.configure({ times: Number(e.target.value) })}
       >
@@ -102,7 +102,7 @@ export function PlayerBar({ card }: { card?: string[] }) {
       <div className="listenButtons">
         {many && (
           <button
-            aria-label="Từ trước"
+            aria-label="Phát mục trước"
             disabled={s.index === 0}
             onClick={() => player.jump(s.index - 1)}
           >
@@ -117,7 +117,7 @@ export function PlayerBar({ card }: { card?: string[] }) {
         </button>
         {many && (
           <button
-            aria-label="Từ sau"
+            aria-label="Phát mục sau"
             disabled={s.index === s.rows.length - 1}
             onClick={() => player.jump(s.index + 1)}
           >
