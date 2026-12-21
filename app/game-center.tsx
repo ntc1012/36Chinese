@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Coins,
+  Gem,
   Flame,
   Keyboard,
   Pause,
@@ -19,8 +20,7 @@ import {
   next,
   goal,
   levels,
-  price,
-  upgrade,
+  maxHp,
   damage,
   stage,
   unit,
@@ -29,26 +29,21 @@ import {
 } from "./survivor.mjs";
 import { poster, scene } from "./survivor-art.mjs";
 import { createPlayer } from "./listening.mjs";
+import { Shop, fmt } from "./legends-shop";
+import { useGameWallet } from "./use-game-wallet";
 import "./game.css";
 
 type Mode = "typing" | "idle";
 type Game = ReturnType<typeof battle>;
 type Wallet = ReturnType<typeof wallet>;
-const fmt = (n: number) => n.toLocaleString("vi-VN");
-function load(key: string) {
-  try {
-    const raw = localStorage.getItem(key);
-    return { raw, w: wallet(JSON.parse(raw)), saved: true };
-  } catch {
-    return { raw: null, w: wallet(), saved: false };
-  }
-}
-
 function Purse({ w }: { w: Wallet }) {
   return (
     <div className="legPurse">
       <span>
         <Coins size={19} /> <b>{fmt(w.gold)}</b> vàng
+      </span>
+      <span>
+        <Gem size={18} /> {fmt(w.gems)} linh thạch
       </span>
       <span>
         <Zap size={18} /> Linh lực{" "}
@@ -61,7 +56,7 @@ function Purse({ w }: { w: Wallet }) {
         />
       </span>
       <span>
-        <Swords size={18} /> Công <b>{damage(w)}</b>
+        <Swords size={18} /> Công <b>{fmt(damage(w))}</b>
         {w.bonus > 0 && <em>×2 · {Math.ceil(w.bonus / 1000)}s</em>}
       </span>
     </div>
@@ -79,8 +74,6 @@ function Backdrop({ g, w }: { g: Game; w: Wallet }) {
   return <canvas width={448} height={168} ref={canvas} aria-hidden="true" />;
 }
 export default function GameCenter({ account }: { account: string }) {
-  const key = "36chinese.legends.v2." + account;
-  const [store] = useState(() => load(key));
   const [g, setGame] = useState<Game>(null);
   const [level, choose] = useState(1);
   const [player] = useState(() => createPlayer());
@@ -89,6 +82,14 @@ export default function GameCenter({ account }: { account: string }) {
   const composing = useRef(false);
   const entry = useRef<HTMLInputElement>(null);
   const [, render] = useReducer((n) => n + 1, 0);
+  const { store, save, ready, status, flush } = useGameWallet(
+    account,
+    (msg) => {
+      if (g) g.paused = true;
+      message(msg);
+      render();
+    },
+  );
   const w = store.w;
   const typing = g?.mode === "typing";
   const reply = g?.reply;
@@ -99,29 +100,9 @@ export default function GameCenter({ account }: { account: string }) {
       feedback.current?.scrollIntoView({ block: "nearest" });
   }, [reply, typing]);
 
-  function save() {
-    if (!store.saved) return;
-    try {
-      if (localStorage.getItem(key) !== store.raw) {
-        Object.assign(store, load(key));
-        if (g) g.paused = true;
-        message(
-          "Tiến độ đã thay đổi ở tab khác. Đã tải lại ví vàng và Linh lực.",
-        );
-        return;
-      }
-      const raw = JSON.stringify(store.w);
-      if (raw !== store.raw) {
-        localStorage.setItem(key, raw);
-        store.raw = raw;
-      }
-    } catch {
-      store.saved = false;
-    }
-  }
   function start(mode?: Mode) {
     player.stop();
-    if (store.saved) Object.assign(store, load(key));
+    if (store.ops.length) flush();
     message("");
     setGame(mode ? battle(mode, level) : null);
     window.scrollTo(0, 0);
@@ -148,20 +129,12 @@ export default function GameCenter({ account }: { account: string }) {
     function hide() {
       if (document.hidden) pause();
     }
-    function other(e: StorageEvent) {
-      if (e.key === key) {
-        pause();
-        Object.assign(store, load(key));
-        message("Đã cập nhật tài nguyên từ tab khác.");
-      }
-    }
     function escape(e: KeyboardEvent) {
       if (e.code === "Escape") pause();
     }
     document.addEventListener("visibilitychange", hide);
     window.addEventListener("blur", pause);
     window.addEventListener("pagehide", pause);
-    window.addEventListener("storage", other);
     window.addEventListener("keydown", escape);
     const timer = setInterval(() => {
       const now = performance.now(),
@@ -172,8 +145,11 @@ export default function GameCenter({ account }: { account: string }) {
         pause();
         return;
       }
-      advance(g, store.w, dt);
-      if (g.mode === "idle") save();
+      if (g.mode === "idle" && !store.w.energy) return;
+      const elapsed = Math.min(dt, store.w.energy);
+      advance(g, store.w, g.mode === "idle" && dt <= 1000 ? elapsed : dt);
+      if (g.mode === "idle" && dt > 0 && dt <= 1000)
+        save({ type: "time", ms: elapsed });
       render();
     }, 200);
     return () => {
@@ -181,14 +157,13 @@ export default function GameCenter({ account }: { account: string }) {
       document.removeEventListener("visibilitychange", hide);
       window.removeEventListener("blur", pause);
       window.removeEventListener("pagehide", pause);
-      window.removeEventListener("storage", other);
       window.removeEventListener("keydown", escape);
     };
-  }, [g, key, store, player]);
+  }, [g, store, player]);
   function submit(value: string | null) {
     if (g.reply || g.paused) return;
-    answer(g, w, value);
-    save();
+    const event = answer(g, w, value);
+    if (event) save({ type: "answer", event });
     render();
   }
   function proceed() {
@@ -200,27 +175,22 @@ export default function GameCenter({ account }: { account: string }) {
   }
   const listen = () => player.speak(word.han, word.pin);
   const reward = (
-    <div className="legShop">
-      <div>
-        <b>Kiếm khí · Cấp {w.power}</b>
-        <small>
-          Sát thương cơ bản {8 + 4 * w.power} → {12 + 4 * w.power} mỗi đòn
-        </small>
-      </div>
-      <button
-        disabled={w.gold < price(w)}
-        onClick={() => {
-          upgrade(w);
-          save();
-          render();
-        }}
-      >
-        Nâng cấp · {fmt(price(w))} vàng
-      </button>
-    </div>
+    <Shop
+      w={w}
+      buy={(cmd) => {
+        save(cmd);
+        render();
+      }}
+    />
   );
+  if (!ready) return <p>Đang tải tiến độ game…</p>;
   return (
     <section className="legends">
+      <small className="legStatus">
+        {account === "guest"
+          ? "Chế độ khách · Chỉ lưu trên thiết bị này"
+          : "Supabase · " + status}
+      </small>
       {!store.saved && (
         <p role="alert">
           Trình duyệt không lưu được dữ liệu. Tài nguyên chỉ có trong phiên này.
@@ -249,7 +219,7 @@ export default function GameCenter({ account }: { account: string }) {
               </h2>
               <p>
                 Gõ đáp án để đánh bại 15 yêu linh. Bạn có 3 tim. Mỗi từ đúng hồi
-                10 Linh lực và thưởng vàng.
+                10 Linh lực. Mỗi từ thưởng vàng tối đa 3 lần/ngày.
               </p>
               <select
                 aria-label="Độ khó nhập từ"
@@ -285,8 +255,7 @@ export default function GameCenter({ account }: { account: string }) {
           {reward}
           <p>
             Chỉ Idle Battle tiêu hao 5 Linh lực/phút. Khi hết, bạn vẫn có thể
-            trả lời để hồi sức. Không nhận thưởng khi rời game. Dữ liệu lưu trên
-            trình duyệt này, tách theo tài khoản.
+            trả lời để hồi sức. Không nhận thưởng khi rời game.
           </p>
         </>
       ) : (
@@ -322,8 +291,15 @@ export default function GameCenter({ account }: { account: string }) {
               <span>
                 <Flame size={16} />×{g.combo}
               </span>
-              <strong>+{g.earned} vàng</strong>
+              <strong>+{fmt(g.earned)} vàng</strong>
             </div>
+            {!typing && (
+              <div className="heroBar">
+                {w.revive
+                  ? "Hồi phục " + Math.ceil(w.revive / 1000) + "s"
+                  : fmt(w.hero) + " / " + fmt(maxHp(w)) + " HP"}
+              </div>
+            )}
             {g.paused && (
               <div className="legOverlay">
                 Tạm dừng · Không tiêu hao Linh lực
@@ -459,6 +435,10 @@ export default function GameCenter({ account }: { account: string }) {
                         {reply.gain === 10
                           ? "+10 Linh lực"
                           : "Linh lực đã hồi đầy"}
+                        {reply.gem && " · +1 linh thạch"}
+                        {typing &&
+                          !reply.gold &&
+                          " · Đã nhận đủ vàng từ này hôm nay"}
                         {reply.boost && " · ×2 sát thương Idle trong 30 giây"}
                       </p>
                     )}

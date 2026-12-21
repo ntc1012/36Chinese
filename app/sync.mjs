@@ -1,7 +1,10 @@
+import { replay } from "./legends-sync.mjs";
 import { decksAfter } from "./decks.mjs";
 export const empty = { saved: [], cards: {}, days: {} };
 
 export function apply(progress, change) {
+  if (change.type === "legends")
+    return { ...progress, legends: replay(progress.legends, change) };
   const stamp = (d) => d.split("-").reduce((n, v) => n * 100 + Number(v), 0);
   const practice = {};
   for (const key of ["translation", "shadow", "reading"]) {
@@ -101,6 +104,7 @@ export function apply(progress, change) {
     }
   }
   return {
+    ...(progress.legends ? { legends: progress.legends } : {}),
     ...practice,
     ...(Object.keys(grammar).length ? { grammar } : {}),
     ...(decks && Object.keys(decks).length ? { decks } : {}),

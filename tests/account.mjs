@@ -90,13 +90,45 @@ try {
   await b.page.reload();
   await b.ready();
   assert.deepEqual(row.progress.saved, ["你好", "我"]);
+  const synced = (p) =>
+    p.locator(".legStatus").filter({ hasText: "Đã đồng bộ" }).waitFor();
+  await a.page.evaluate(() =>
+    localStorage.setItem(
+      "36chinese.legends.v2.00000000-0000-4000-8000-000000000012",
+      JSON.stringify({ power: 1, gold: 2000, energy: 72000 }),
+    ),
+  );
+  await a.click("Game");
+  await synced(a.page);
+  await a.click("×10");
+  await a.page.locator(".trainingList button").first().click();
+  await synced(a.page);
+  assert.equal(row.progress.legends.wallet.gold, "500");
+  await b.click("Game");
+  await synced(b.page);
+  assert.match(
+    await b.page.locator(".trainingName").first().innerText(),
+    /Cấp 11/,
+  );
+  offline = true;
+  await b.page.locator(".trainingList button").first().click();
+  await b.page.getByText(/Chờ kết nối lại/).waitFor();
+  offline = false;
+  await b.page.reload();
+  await b.ready();
+  await b.click("Game");
+  await synced(b.page);
+  assert.equal(row.progress.legends.wallet.power, "12");
+  assert.equal(row.progress.legends.wallet.gold, "240");
+  assert.equal(row.progress.legends.wallet.energy, 72000);
+  await b.click("Tổng quan");
   await b.click("Tài khoản · Đã đồng bộ");
   await b.click("Đăng xuất");
   await b.page.getByLabel("Đăng nhập bằng Google").waitFor();
   await b.page.getByText("Bắt đầu học").waitFor();
   await b.page.getByLabel("Lưu 你好", { exact: true }).waitFor();
   console.log(
-    "OAuth, guest import, review, device sync, offline retry and sign-out OK",
+    "OAuth, guest import, review, device sync, game migration, purchases, offline retry and sign-out OK",
   );
 } finally {
   await browser.close();

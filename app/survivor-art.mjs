@@ -195,7 +195,7 @@ export function scene(canvas, g, w) {
     time = 0,
     prev = 0,
     impact = -1,
-    beat = w.beat,
+    beat = w.strikes,
     last = g.reply,
     kill = w.kills;
   function frame(now) {
@@ -204,9 +204,13 @@ export function scene(canvas, g, w) {
     time += Math.min(55, now - prev) / 1000;
     prev = now;
     const idle = g.mode === "idle";
-    if ((idle && w.beat < beat) || (!idle && g.reply && g.reply !== last))
+    if (
+      (idle && !w.energy && time - impact > 1) ||
+      (idle && w.strikes !== beat) ||
+      (!idle && g.reply && g.reply !== last)
+    )
       impact = time;
-    beat = w.beat;
+    beat = w.strikes;
     last = g.reply;
     const hit = time - impact;
     c.imageSmoothingEnabled = false;
@@ -220,6 +224,7 @@ export function scene(canvas, g, w) {
         1,
         "#ffc7b1",
       );
+    if (idle && w.revive) c.globalAlpha = 0.45;
     const x = idle
       ? 345
       : 118 + (224 * g.remaining) / (g.level >= 3 ? 30000 : 20000);
@@ -237,6 +242,7 @@ export function scene(canvas, g, w) {
           3,
           "#6fffea",
         );
+    c.globalAlpha = 1;
     const blast = idle || g.reply?.ok;
     if (hit < 0.23) {
       const t = hit / 0.23,
@@ -271,12 +277,22 @@ export function scene(canvas, g, w) {
     }
     if (idle) {
       r(x - 35, 78, 70, 7, "#261b37");
-      r(x - 34, 79, Math.ceil((68 * w.hp) / health(w)), 5, "#ff6664");
-      if (hit > 0.22 && hit < 0.75) {
+      r(
+        x - 34,
+        79,
+        Number((68n * w.hp + health(w) - 1n) / health(w)),
+        5,
+        "#ff6664",
+      );
+      if (w.energy && hit > 0.22 && hit < 0.75) {
         c.textAlign = "center";
         c.font = "bold 15px monospace";
-        c.fillStyle = "#fff8c4";
-        c.fillText("-" + damage(w), x, 74 - hit * 25);
+        c.fillStyle = w.wasCrit ? "#ffcd48" : "#fff8c4";
+        c.fillText(
+          (w.wasCrit ? "✦ " : "") + "-" + (w.lastHit || damage(w)),
+          x,
+          74 - hit * 25,
+        );
       }
     } else if (!g.reply && g.level < 3) {
       r(x - 29, 63, 58, 28, "#1b1934");

@@ -122,6 +122,18 @@ Mở **Game** và chọn một trong hai chế độ. G02 thay màn bắn thủ 
 - **Idle Battle** tự đánh mỗi giây. Hạ 10 yêu linh có thưởng sẽ lên một ải. Vàng dùng để nâng cấp kiếm khí, mỗi cấp thêm 4 sát thương cơ bản cho Idle. Trắc nghiệm cho chọn một trong bốn nghĩa. Có thể tiếp tục trả lời khi cạn Linh lực.
 - Mỗi đáp án đúng ở cả hai chế độ hồi 10 Linh lực, tối đa 100. Mỗi chuỗi 5 câu đúng làm mới hiệu ứng nhân đôi sát thương trong 30 giây Idle có Linh lực, không cộng dồn. Chỉ Idle tiêu hao 5 Linh lực/phút. Hết Linh lực, nhân vật vẫn đánh nhưng ngừng nhận vàng và tiến ải.
 - Esc hoặc chuyển tab sẽ tạm dừng. Không có phần thưởng khi đóng trang, ở tab nền hoặc rời trận. Thời gian tính bằng các khoảng hoạt động liên tiếp, không dùng chênh lệch thời gian từ lần đăng nhập trước.
-- Ví, Linh lực, hiệu ứng, nâng cấp, tiến độ Idle và kỷ lục gõ lưu trên trình duyệt theo mã người dùng hoặc khách. Phiên gõ và chuỗi hiện tại kết thúc khi rời trận. Dữ liệu game tách khỏi XP học tập và chưa đồng bộ lên Supabase. Xóa dữ liệu trang sẽ mất tiến độ cục bộ.
+- Phiên gõ và chuỗi hiện tại kết thúc khi rời trận. Điểm game tách khỏi XP học tập. G03 bổ sung đồng bộ ví và các chỉ số dài hạn.
 
 Kiểm tra luật chơi bằng `node --test tests/survivor.test.mjs`.
+
+## G03 · Tu luyện nhân vật
+
+Trong **Game → Tu luyện nhân vật**, chọn ×1, ×10, ×100 hoặc MAX, sau đó mua trên từng thẻ. MAX tìm số cấp tối đa theo số dư và giới hạn riêng. Giá mỗi cấp tăng tuyến tính, tổng giá mua nhiều cấp bằng tổng từng lần mua lẻ. Vàng, linh thạch, HP, sát thương và các cấp dùng số nguyên lớn, chuyển thành chuỗi thập phân khi lưu JSON.
+
+- Công kích, sinh lực, phòng thủ, sát thương chí mạng, thu nhập vàng và ngọc công kích không giới hạn cấp. Tốc độ tối đa 3 đòn/giây, chí mạng 100% và hút máu 20%. Phần trăm chí mạng tích lũy theo từng đòn. Mỗi 3 giây yêu linh phản công, hết HP nghỉ 5 giây. Vàng cơ bản mỗi quái bằng 5 cộng căn bậc hai số ải làm tròn lên. Phần lẻ của vàng và hút máu được cộng dồn.
+- Mỗi 10 từ khác nhau trả lời đúng trong ngày nhận 1 linh thạch, tối đa 3 viên/ngày dùng chung hai chế độ. Đổi ngày theo UTC+7. Mỗi cấp ngọc cộng 10% công cơ bản. Typing Battle chỉ thưởng vàng 3 lượt đúng đầu tiên cho mỗi từ trong ngày. Vẫn hồi Linh lực khi ôn lại.
+- Khách lưu riêng trên trình duyệt. Tài khoản đã đăng nhập dùng trường legends trong learner_progress của Supabase. Khi chưa có ví trên máy chủ, ví G02 của cùng tài khoản trên máy đầu tiên sẽ được dùng làm dữ liệu ban đầu. Ví khách không tự chuyển sang tài khoản. Không cộng gộp nhiều ví G02.
+- Thao tác trả lời đúng và mua được gửi ngay, thời gian Idle đang hoạt động được gom tối đa 15 giây giữa các đợt gửi khi trực tuyến. Khi mất kết nối, hàng đợi lưu cục bộ và thử lại khi vào Game, có mạng hoặc quay lại tab. Mỗi thiết bị có số thứ tự thao tác để tránh tính trùng. Nếu thiết bị khác đã mua cùng chỉ số và giá thay đổi, giao dịch cũ bị bỏ qua. Hãy đợi trạng thái “Đã đồng bộ” trước khi đổi thiết bị hoặc xóa dữ liệu trang.
+- Máy khách tính kết quả cho game chơi đơn. Quyền truy cập từng tài khoản do Supabase quản lý. Hệ thống chưa xác minh thành tích bằng máy chủ độc lập và chưa phù hợp cho giao dịch tiền thật hay xếp hạng cạnh tranh.
+
+Chạy `npm test` để kiểm tra công thức và đồng bộ. Bài kiểm tra `tests/account.mjs` mô phỏng máy chủ cho hai trình duyệt, bao gồm nâng cấp ngoại tuyến và kết nối lại.

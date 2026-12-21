@@ -115,8 +115,7 @@
   gap: 14px;
 }
 .legChoose > div,
-.legQuiz,
-.legShop {
+.legQuiz {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -132,7 +131,6 @@
 .legPurse span,
 .legPrompt,
 .legBar,
-.legShop,
 .legQuiz form,
 .legInfo,
 .legInfo span,
@@ -165,7 +163,6 @@
 }
 .legPurse,
 .legBar,
-.legShop,
 .legInfo,
 .legLabel {
   justify-content: space-between;
@@ -193,17 +190,7 @@
   font-style: normal;
   color: white;
 }
-.legShop {
-  margin-top: 14px;
-  padding: 14px 20px;
-}
-.legShop button {
-  background: #ffcf67;
-  color: #38233a;
-}
-.legShop small {
-  margin: 0;
-}
+
 .legBar button,
 .legQuiz .legSkip,
 .legPrompt button {
@@ -316,8 +303,7 @@
   .legPurse meter {
     display: none;
   }
-  .legBar button,
-  .legShop button {
+  .legBar button {
     padding: 10px 8px;
     gap: 3px;
     font-size: 13px;
@@ -326,14 +312,10 @@
     font-size: 14px;
     gap: 3px;
   }
-  .legShop,
   .legQuiz {
     padding: 12px;
   }
-  .legShop b,
-  .legShop small {
-    font-size: 12px;
-  }
+
   .legChoices {
     gap: 8px;
   }
@@ -372,4 +354,172 @@
   .legends .legQuiz button {
     scroll-margin-bottom: 22px;
   }
+}
+
+.legends .legStatus {
+  font-size: 12px;
+  text-align: right;
+  margin: 0 0 6px;
+}
+.legPurse span:nth-child(2) {
+  color: #d7baff;
+}
+.legPurse span:nth-child(3) {
+  color: #8ef7de;
+}
+.heroBar {
+  position: absolute;
+  bottom: 6px;
+  left: 8%;
+  color: #fff;
+  background: #211e3dbb;
+  border-left: 4px solid #ff6576;
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-size: 12px;
+}
+.training {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 16px;
+}
+.trainingHead,
+.trainingHead > div,
+.trainingName,
+.trainingStats,
+.trainingList button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trainingHead,
+.trainingStats {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.trainingHead h3,
+.trainingName small {
+  margin: 0;
+}
+.trainingHead > div {
+  gap: 4px;
+  background: var(--mint);
+  padding: 4px;
+  border-radius: 12px;
+}
+.trainingHead button {
+  font-size: 14px;
+  padding: 7px 12px;
+}
+.trainingHead button[aria-pressed="false"] {
+  background: none;
+  color: var(--green);
+}
+.trainingStats {
+  color: var(--green);
+  background: var(--mint);
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin: 14px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.trainingList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(238px, 100%), 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.trainingList > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+.trainingName svg {
+  color: var(--green);
+  flex-shrink: 0;
+}
+.trainingName small {
+  margin: 0 0 0 auto;
+  font-size: 12px;
+}
+.trainingList p {
+  flex: 1;
+  font-size: 13px;
+}
+.trainingList button {
+  justify-content: space-between;
+  width: 100%;
+  background: #ffcf67;
+  color: #352337;
+  font-size: 14px;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.trainingList button:disabled {
+  opacity: 1;
+  background: var(--soft, #f3f1eb);
+  color: var(--muted);
+}
+.trainingList .jade button:enabled {
+  background: #dfc5ff;
+}
+.training [role="status"] {
+  margin: 0;
+  position: static;
+  transform: none;
+  background: var(--mint);
+  color: var(--green);
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.training summary {
+  cursor: pointer;
+  color: var(--green);
+}
+@media (max-width: 600px) {
+  .training {
+    padding: 12px;
+  }
+  .trainingHead > div {
+    width: 100%;
+  }
+  .trainingHead button {
+    flex: 1;
+    padding: 8px 5px;
+  }
+  .trainingStats {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .trainingList {
+    gap: 8px;
+  }
+  .trainingList > div {
+    padding: 10px;
+  }
+  .legPurse span {
+    font-size: 12px;
+  }
+  .heroBar {
+    bottom: 1px;
+    font-size: 10px;
+    left: 6%;
+  }
+}
+
+.legends .legResult[role="status"],
+.legends > p[role="status"] {
+  position: static;
+  background: var(--mint);
+  color: var(--green);
+  width: auto;
+  margin-top: 12px;
 }

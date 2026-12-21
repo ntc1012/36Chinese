@@ -68,7 +68,7 @@ const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const guestKey = "36zh.v1";
 let instance: ReturnType<typeof createClient> | undefined;
-function supabase() {
+export function supabase() {
   if (!url || !key) return;
   return (instance ??= createClient(url, key, {
     auth: { flowType: "pkce", detectSessionInUrl: false },
