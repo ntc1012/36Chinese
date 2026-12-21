@@ -357,7 +357,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
             })}
           </div>
         )}
-        {page === 15 && <GameCenter />}
+        {page === 15 && <GameCenter account={user?.id ?? "guest"} />}
         {page === 14 && base !== starter && (
           <Reading
             byId={base.byId}

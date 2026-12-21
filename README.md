@@ -114,12 +114,14 @@ Mỗi câu hỏi có một câu dẫn chứng và bản dịch. Mỗi câu trả
 
 [Quy trình nhập, lọc và duyệt](scripts/CORPUS.md) dùng Python 3.11+ và thư viện chuẩn. Dữ liệu thô nằm ngoài ứng dụng. Trong Kho học → Từ vựng, các ví dụ bổ sung dùng [nguồn Tatoeba](public/example-sources.txt). Thẻ nhập môn và ví dụ biên soạn trước đó luôn được ưu tiên.
 
-## G01 · Game Center và Hanzi Survivor
+## G02 · Game Center và Hanzi Legends
 
-Mở **Game → Chơi ngay**. Ải Sân đình hoa đào lấy ngẫu nhiên 15 mục tiêu từ bộ 30 từ nhập môn. Mỗi lượt có bốn yêu linh. Bắn vào yêu linh mang chữ khớp nghĩa Việt, sau 7 giây sẽ có gợi ý. Bắn nhầm mất chuỗi và từ đó được ghi lại để xem khi kết thúc trận. Nhân vật chịu được 5 lần va chạm trước khi thua.
+Mở **Game** và chọn một trong hai chế độ. G02 thay màn bắn thủ công của G01, giữ phong cách pixel art và bộ 30 từ nhập môn.
 
-- Máy tính dùng WASD hoặc phím mũi tên, chuột trái để bắn, Space để né, R để nạp, Esc để tạm dừng.
-- Điện thoại kéo cần trái di chuyển, cần phải ngắm và bắn hoặc chạm mục tiêu. Có nút né và nạp đạn. Hết đạn sẽ tự nạp.
-- Trận đấu tự dừng khi mất tiêu điểm. Mở menu tạm dừng để quay lại Game Center. Điểm kỷ lục chỉ lưu trên trình duyệt, tách khỏi XP và Supabase.
+- **Typing Battle** có 3 tim, mục tiêu 15 câu đúng. Năm mức gồm chép Pinyin, Pinyin không dấu, Pinyin có dấu hoặc số, nhập chữ Hán theo nghĩa Việt và nghe rồi nhập chữ Hán. Bấm loa để nghe ở mức cuối, mức này không đếm ngược. Mỗi câu đúng có 5–30 vàng tùy mức độ. Trả lời sai, hết giờ hoặc bỏ qua sẽ mất một tim.
+- **Idle Battle** tự đánh mỗi giây. Hạ 10 yêu linh có thưởng sẽ lên một ải. Vàng dùng để nâng cấp kiếm khí, mỗi cấp thêm 4 sát thương cơ bản cho Idle. Trắc nghiệm cho chọn một trong bốn nghĩa. Có thể tiếp tục trả lời khi cạn Linh lực.
+- Mỗi đáp án đúng ở cả hai chế độ hồi 10 Linh lực, tối đa 100. Mỗi chuỗi 5 câu đúng làm mới hiệu ứng nhân đôi sát thương trong 30 giây Idle có Linh lực, không cộng dồn. Chỉ Idle tiêu hao 5 Linh lực/phút. Hết Linh lực, nhân vật vẫn đánh nhưng ngừng nhận vàng và tiến ải.
+- Esc hoặc chuyển tab sẽ tạm dừng. Không có phần thưởng khi đóng trang, ở tab nền hoặc rời trận. Thời gian tính bằng các khoảng hoạt động liên tiếp, không dùng chênh lệch thời gian từ lần đăng nhập trước.
+- Ví, Linh lực, hiệu ứng, nâng cấp, tiến độ Idle và kỷ lục gõ lưu trên trình duyệt theo mã người dùng hoặc khách. Phiên gõ và chuỗi hiện tại kết thúc khi rời trận. Dữ liệu game tách khỏi XP học tập và chưa đồng bộ lên Supabase. Xóa dữ liệu trang sẽ mất tiến độ cục bộ.
 
-Game tải riêng khi mở. Đồ họa pixel tự vẽ bằng Canvas 2D, âm thanh tổng hợp bằng Web Audio. Logic trận đấu nằm trong app/survivor.mjs, phần vẽ trong app/survivor-art.mjs.
+Kiểm tra luật chơi bằng `node --test tests/survivor.test.mjs`.

@@ -1,55 +1,115 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  createMatch,
+  advance,
+  answer,
+  battle,
+  capacity,
+  damage,
   goal,
-  clipSize,
-  tick,
-  resize,
   lexicon,
+  matches,
+  next,
+  numbered,
+  price,
+  stage,
+  unit,
+  upgrade,
+  wallet,
 } from "../app/survivor.mjs";
-function advance(g, n, action = {}) {
-  for (let i = 0; i < n; i++)
-    tick(g, { x: 0, y: 0, angle: 0, ...action }, 0.01);
+function seconds(g, w, n) {
+  for (let i = 0; i < n; i++) advance(g, w, 1000);
 }
-function shoot(g, e) {
-  advance(g, 1, { angle: Math.atan2(e.y - g.y, e.x - g.x), fire: true });
-  advance(g, 115);
-}
-test("one valid target per round, misses cost combo and all rounds can be won", () => {
-  const g = createMatch(640, 440);
-  assert.equal(new Set(lexicon.map((w) => w.vi)).size, lexicon.length);
-  g.combo = 2;
-  shoot(
-    g,
-    g.enemies.find((e) => e.word !== g.target),
-  );
-  assert.equal(g.combo, 0);
-  assert(g.missed.has(g.target));
-  for (let i = 0; i < goal; i++) {
-    assert.equal(g.enemies.filter((e) => e.word === g.target).length, 1);
-    shoot(
-      g,
-      g.enemies.find((e) => e.word === g.target),
-    );
-    assert.equal(g.kills, i + 1);
-    if (g.reload) advance(g, 90);
+test("typing with tones, neutral syllables and Hanzi input", () => {
+  for (const word of lexicon) {
+    assert(matches(word, 2, numbered(word)));
+    assert(matches(word, 2, word.pin));
+    assert(matches(word, 3, word.han));
+    assert(!matches(word, 4, word.pin));
   }
-  assert(g.finished && g.hp > 0);
+  const apple = lexicon[0];
+  assert(matches(apple, 1, "Ping Guo"));
+  assert(!matches(apple, 2, "pingguo"));
+  assert(matches(apple, 2, "ping2 guo3"));
+  assert(!matches(apple, 2, "ping1guo3"));
+  assert(
+    matches(
+      lexicon.find((v) => v.han === "朋友"),
+      2,
+      "peng2you0",
+    ),
+  );
 });
-test("bounds, dash cooldown, reload, resize and defeat", () => {
-  const g = createMatch(640, 440);
-  advance(g, 1, { dash: true, fire: true });
-  const x = g.x;
-  advance(g, 1, { dash: true });
-  assert.equal(x, g.x);
-  assert.equal(g.ammo, clipSize - 1);
-  advance(g, 95, { reload: true, x: 1 });
-  assert.equal(g.ammo, clipSize);
-  assert(g.x < g.w);
-  resize(g, 420, 700);
-  assert(g.x < 420 && g.y < 700);
-  advance(g, 5000);
-  assert.equal(g.hp, 0);
+test("20 minutes of idle income then no more gold, progress or banking time", () => {
+  const g = battle("idle"),
+    w = wallet();
+  seconds(g, w, 60);
+  assert.equal(w.energy, 95 * unit);
+  assert(w.gold > 0 && stage(w) > 1);
+  g.paused = true;
+  const frozen = JSON.stringify(w);
+  seconds(g, w, 100);
+  g.paused = false;
+  advance(g, w, 86400000);
+  assert.equal(JSON.stringify(w), frozen);
+  seconds(g, w, 1140);
+  assert.equal(w.energy, 0);
+  const saved = wallet(JSON.parse(JSON.stringify(w)));
+  seconds(battle("idle"), saved, 7200);
+  assert.equal(saved.gold, w.gold);
+  assert.equal(saved.kills, w.kills);
+  assert.equal(saved.energy, 0);
+  answer(g, saved, g.word.han);
+  assert.equal(saved.energy, 10 * unit);
+  seconds(g, saved, 120);
+  assert(saved.gold > w.gold);
+  assert.equal(saved.energy, 0);
+});
+test("no payment for kill after fractional last energy expires", () => {
+  const w = wallet({ energy: 100, beat: 850, hp: 1 });
+  advance(battle("idle"), w, 200);
+  assert.equal(w.gold, 0);
+  assert.equal(w.hp, 36);
+});
+test("four choices, no double claims, combo boost and shared upgrades", () => {
+  const g = battle("idle"),
+    w = wallet({ energy: 0 });
+  for (let i = 0; i < 5; i++) {
+    assert.equal(new Set(g.choices.map((v) => v.vi)).size, 4);
+    assert(g.choices.includes(g.word));
+    answer(g, w, g.word.han);
+    answer(g, w, g.word.han);
+    next(g);
+  }
+  assert.equal(w.energy, 50 * unit);
+  assert.equal(damage(w), 24);
+  assert(!upgrade(w));
+  seconds(g, w, 30);
+  assert.equal(damage(w), 12);
+  const t = battle("typing", 3);
+  for (let i = 0; i < goal; i++) {
+    answer(t, w, t.word.han);
+    next(t);
+  }
+  assert(t.finished);
+  assert.equal(t.earned, 20 * goal);
+  assert.equal(w.energy, capacity);
+  const balance = w.gold - price(w);
+  assert(upgrade(w));
+  assert.equal(w.gold, balance);
+  assert.equal(damage(w), 32);
+  seconds(g, w, 30);
+  assert.equal(damage(w), 16);
+});
+test("timeouts resolve once and lose a heart, no passive typing rewards", () => {
+  const g = battle("typing"),
+    w = wallet({ energy: 0 });
+  for (let i = 0; i < 3; i++) {
+    seconds(g, w, 40);
+    answer(g, w, g.word.pin);
+    next(g);
+  }
   assert(g.finished);
+  assert.equal(g.missed.size, 3);
+  assert.equal(w.gold + w.energy, 0);
 });

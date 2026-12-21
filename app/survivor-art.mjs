@@ -1,3 +1,4 @@
+import { damage, health } from "./survivor.mjs";
 // Hand-drawn tiles and sprites. Render scenery once, then blit it beneath the actors.
 function brush(ctx) {
   return (x, y, w, h, color) => {
@@ -103,7 +104,7 @@ const palette = {
   r: "#ed4646",
   g: "#ffc558",
 };
-export function poster(canvas) {
+export function poster(canvas, scene = false) {
   const c = canvas.getContext("2d"),
     r = brush(c),
     rand = rng();
@@ -166,6 +167,7 @@ export function poster(canvas) {
   lantern(r, w - 203, 100);
   lantern(r, w - 26, 87);
   for (let j = 0; j < 44; j++) r(w - rand() * 240, rand() * h, 2, 1, "#ffa59f");
+  if (scene) return;
   const x = w - 122;
   for (let i = 0; i < 36; i++)
     r(
@@ -181,123 +183,109 @@ export function poster(canvas) {
   r(x + 13, 120, 10, 5, "#42677a");
   r(x + 38, 119, 4, 9, "#18223c");
 }
-export function landscape(w, h) {
-  const tile = document.createElement("canvas");
-  tile.width = Math.ceil(w / 2);
-  tile.height = Math.ceil(h / 2);
-  const c = tile.getContext("2d"),
-    r = brush(c),
-    rand = rng();
-  const W = tile.width,
-    H = tile.height;
-  r(0, 0, W, H, "#193c43");
-  for (let y = 0; y < H; y += 15)
-    for (let x = -30; x < W; x += 30) {
-      const l = x + (y % 2) * 15;
+
+export function scene(canvas, g, w) {
+  const c = canvas.getContext("2d");
+  const bg = document.createElement("canvas");
+  bg.width = 448;
+  bg.height = 168;
+  poster(bg, true);
+  const r = brush(c);
+  let id,
+    time = 0,
+    prev = 0,
+    impact = -1,
+    beat = w.beat,
+    last = g.reply,
+    kill = w.kills;
+  function frame(now) {
+    id = requestAnimationFrame(frame);
+    if (now - prev < 32 || g.paused || (g.finished && prev)) return;
+    time += Math.min(55, now - prev) / 1000;
+    prev = now;
+    const idle = g.mode === "idle";
+    if ((idle && w.beat < beat) || (!idle && g.reply && g.reply !== last))
+      impact = time;
+    beat = w.beat;
+    last = g.reply;
+    const hit = time - impact;
+    c.imageSmoothingEnabled = false;
+    c.drawImage(bg, 0, 0);
+    r(0, 0, 448, 168, "#17173142");
+    for (let i = 0; i < 24; i++)
       r(
-        l,
-        y,
-        29,
-        14,
-        ["#235055", "#244c53", "#20494e", "#234950"][Math.floor(rand() * 4)],
+        (i * 71 + time * 12) % 448,
+        (i * 123 + time * 10) % 168,
+        2,
+        1,
+        "#ffc7b1",
       );
-      r(l + 1, y, 26, 1, "#2d5757");
-      if (rand() < 0.26) {
-        r(l + 17, y + 8, 3, 1, "#163b43");
-        r(l + 16, y + 9, 2, 1, "#163b43");
+    const x = idle
+      ? 345
+      : 118 + (224 * g.remaining) / (g.level >= 3 ? 30000 : 20000);
+    const y = 118 + Math.sin(time * 4) * 3;
+    r(48, 145, 53, 4, "#100e24");
+    sprite(c, fighter, 75, 119 + Math.sin(time * 4), 3.5, palette);
+    r(85, 121, 29, 6, "#22142b");
+    r(88, 122, 26, 2, "#ffcf63");
+    if (w.bonus)
+      for (let i = 0; i < 8; i++)
+        r(
+          72 + Math.sin(i + time * 2) * 26,
+          140 - ((time * 34 + i * 7) % 53),
+          2,
+          3,
+          "#6fffea",
+        );
+    const blast = idle || g.reply?.ok;
+    if (hit < 0.23) {
+      const t = hit / 0.23,
+        from = blast ? 112 : x - 12,
+        to = blast ? x : 75;
+      r(from + (to - from) * t - 9, 119, 18, 6, blast ? "#ffbf44" : "#fe5755");
+      r(from + (to - from) * t - 5, 120, 10, 3, "#fff7b4");
+    }
+    const gone = idle ? kill !== w.kills : g.reply?.ok;
+    if (hit > 0.6) kill = w.kills;
+    if (!gone || hit < 0.23) {
+      r(x - 21, 145, 42, 4, "#100e24");
+      sprite(c, spirit, x, y, 3.4, {
+        o: "#1f1337",
+        p: hit > 0.22 && hit < 0.38 ? "#fa6653" : "#8650c7",
+        l: "#e6b5ff",
+        y: "#ffe572",
+      });
+    }
+    if (hit > 0.22 && hit < 0.65) {
+      for (let i = 0; i < 18; i++) {
+        const a = i * 0.7,
+          d = (hit - 0.21) * 95;
+        r(
+          (blast ? x : 75) + Math.cos(a) * d,
+          y + Math.sin(a) * d,
+          3,
+          3,
+          i % 2 ? "#ffe66a" : "#ff7853",
+        );
       }
     }
-  for (const radius of [29, 32, 38]) {
-    for (let i = 0; i < 360; i++) {
-      const t = (i * Math.PI) / 180;
-      r(
-        W / 2 + Math.cos(t) * radius,
-        H / 2 + Math.sin(t) * radius,
-        1,
-        1,
-        "#45706a",
-      );
+    if (idle) {
+      r(x - 35, 78, 70, 7, "#261b37");
+      r(x - 34, 79, Math.ceil((68 * w.hp) / health(w)), 5, "#ff6664");
+      if (hit > 0.22 && hit < 0.75) {
+        c.textAlign = "center";
+        c.font = "bold 15px monospace";
+        c.fillStyle = "#fff8c4";
+        c.fillText("-" + damage(w), x, 74 - hit * 25);
+      }
+    } else if (!g.reply && g.level < 3) {
+      r(x - 29, 63, 58, 28, "#1b1934");
+      c.fillStyle = "#fff2cf";
+      c.textAlign = "center";
+      c.font = "bold 20px sans-serif";
+      c.fillText(g.word.han, x, 84);
     }
   }
-  for (let i = 0; i < 8; i++) {
-    c.save();
-    c.translate(W / 2, H / 2);
-    c.rotate((i * Math.PI) / 4);
-    r(-5, 20, 11, 2, "#45706a");
-    r(-5, 24, 4, 2, "#45706a");
-    r(2, 24, 4, 2, "#45706a");
-    c.restore();
-  }
-  for (let i = 0; i < W + H; i++) {
-    let x = rand() * W,
-      y = rand() * H;
-    if (i % 2) x = rand() * 15 + (i % 4 === 1 ? W - 15 : 0);
-    else y = rand() * 12 + (i % 4 === 2 ? H - 12 : 0);
-    r(x, y, 6, 4, "#14403e");
-    r(x + 1, y, 4, 2, "#296555");
-    r(x, y - 1, 1, 2, "#52936b");
-  }
-  for (let x = 0; x < W; x += 18) {
-    r(x, 0, 17, 7, "#151e32");
-    r(x, 3, 17, 2, "#87424b");
-  }
-  const mid = Math.round(W / 2);
-  for (const side of [-1, 1]) {
-    r(mid + side * 25, 0, 5, 19, "#582237");
-    r(mid + side * 25, 0, 2, 18, "#d34940");
-    lantern(r, mid + side * 34, 7);
-    tree(r, side < 0 ? 1 : W - 4, 49, side, rand);
-    tree(r, side < 0 ? 1 : W - 4, H + 35, side, rand);
-    for (let y = 78; y < H - 35; y += 72) lantern(r, side < 0 ? 5 : W - 6, y);
-  }
-  roof(r, mid, 0, 43);
-  for (let i = 0; i < W * 0.26; i++) r(rand() * W, rand() * H, 2, 1, "#d77b86");
-  return tile;
-}
-export function draw(c, g, bg) {
-  c.imageSmoothingEnabled = false;
-  c.drawImage(bg, 0, 0, g.w, g.h);
-  const r = brush(c);
-  for (let i = 0; i < 22; i++)
-    r(
-      (i * 89 + g.time * 9) % g.w,
-      (i * 127 + g.time * 17) % g.h,
-      4,
-      2,
-      "#ffafbe",
-    );
-  c.textAlign = "center";
-  c.font = 'bold 19px "Microsoft YaHei",sans-serif';
-  for (const [i, e] of g.enemies.entries()) {
-    const y = e.y + Math.sin(4 * g.time + i) * 3;
-    r(e.x - 13, e.y + 14, 26, 5, "#0d253499");
-    sprite(c, spirit, e.x, y, 2.5, {
-      o: "#141831",
-      y: "#ffea96",
-      p: e.hurt ? "#ff655e" : "#9252c7",
-      l: "#f1bcff",
-    });
-    const hint = g.elapsed > 7 && e.word === g.target;
-    r(e.x - 27, y - 48, 54, 27, hint ? "#ffcf63" : "#131c31");
-    c.fillStyle = hint ? "#221b38" : "#fffae1";
-    c.fillText(e.word.han, e.x, y - 28);
-  }
-  const bob = g.moving ? Math.sin(22 * g.time) * 2 : 0;
-  r(g.x - 16, g.y + 16, 32, 5, "#10203388");
-  c.save();
-  if (g.immune && Math.floor(g.time * 10) % 2) c.globalAlpha = 0.45;
-  sprite(c, fighter, g.x, g.y + bob, 3, palette, Math.cos(g.angle) < 0);
-  c.translate(g.x, g.y + 4);
-  c.rotate(g.angle);
-  r(7, -4, 24, 8, "#151b31");
-  r(11, -3, 19, 3, "#cca567");
-  r(11, -4, 12, 2, "#ffe186");
-  if (g.cool > 0.17) r(32, -3, 9, 6, "#fff394");
-  c.restore();
-  for (const s of g.shots) {
-    r(s.x - 5, s.y - 5, 10, 10, "#f69d2c");
-    r(s.x - 3, s.y - 3, 6, 6, "#fffcba");
-  }
-  for (const p of g.effects) r(p.x, p.y, 5, 5, p.color);
-  if (g.flash) r(0, 0, g.w, g.h, "#ff304627");
+  id = requestAnimationFrame(frame);
+  return () => cancelAnimationFrame(id);
 }

@@ -1,6 +1,3 @@
-.arcade {
-  line-height: 1.65;
-}
 .arcBanner {
   border-radius: 20px;
   position: relative;
@@ -32,8 +29,7 @@
 .arcTitle {
   padding: 24px 5%;
 }
-.arcTitle span,
-.arcPanel small {
+.arcTitle span {
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 700;
@@ -59,194 +55,7 @@
 .arcTitle p {
   font-size: 15px;
 }
-.arcTitle button,
-.arcMatch button.arcPlay {
-  background: #ffcd63;
-  box-shadow: 0 4px #be5e33;
-  color: #281c32;
-  font-weight: 700;
-  padding: 12px 24px;
-  border-radius: 8px;
-}
-.arcTitle button:hover,
-.arcMatch button.arcPlay:hover {
-  background: #ffe5a6;
-  color: #281c32;
-}
-.arcRecord,
-.arcGuide strong {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  color: var(--green);
-}
-.arcRecord {
-  margin: 18px 0;
-  font-size: 14px;
-}
-.arcGuide {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-.arcGuide > div {
-  padding: 20px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-}
-.arcade > p,
-.arcGuide p {
-  color: var(--muted);
-  font-size: 14px;
-}
-.arcMatch {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: #16172c;
-  color: #fff9e5;
-  display: flex;
-  flex-direction: column;
-  touch-action: none;
-  user-select: none;
-  overscroll-behavior: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right)
-    env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-main > .arcade {
-  width: 100%;
-}
-main > .arcMatch {
-  max-width: none;
-}
-.arcMatch canvas {
-  display: block;
-  width: 100%;
-  height: 0;
-  flex: 1;
-  min-height: 0;
-  cursor: crosshair;
-  touch-action: none;
-  image-rendering: pixelated;
-}
-.arcHud,
-.arcTarget,
-.arcPad {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(8px, 2vw, 28px);
-  padding: 6px 10px;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.arcHud strong,
-.arcHud span,
-.arcTarget b {
-  color: #ffcf62;
-}
-.arcHud button,
-.arcPad button,
-.arcPanel button {
-  background: #30314c;
-  color: #fff7db;
-}
-.arcMatch button:hover {
-  background: #494866;
-  color: white;
-}
-.arcHealth {
-  display: flex;
-  gap: 2px;
-  line-height: 1;
-}
-.arcHealth i {
-  font: normal 23px Arial;
-}
-.arcTarget {
-  background: #27263f;
-  border-bottom: 2px solid #514164;
-  color: #d3cde3;
-}
-.arcTarget b {
-  font-size: 19px;
-}
-.arcPad {
-  height: 55px;
-}
-.arcPad button {
-  min-width: 84px;
-}
-.arcPad button:disabled {
-  opacity: 0.5;
-}
-.arcStick {
-  display: none;
-  position: relative;
-  touch-action: none;
-  background: #232843;
-  border-radius: 50%;
-  border: 2px solid #686984;
-}
-.arcStick span {
-  position: absolute;
-  inset: 25%;
-  background: #486d84;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  transform: translate(var(--sx, 0px), var(--sy, 0px));
-  pointer-events: none;
-}
-.arcStick:last-child span {
-  background: #c74946;
-}
-.arcShade {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: #100e25cc;
-  backdrop-filter: blur(4px);
-  padding: 14px;
-}
-.arcPanel {
-  background: #25243f;
-  border: 1px solid #6c5672;
-  border-radius: 20px;
-  text-align: center;
-  max-height: 85dvh;
-  overflow: auto;
-  touch-action: pan-y;
-  padding: 24px;
-  width: min(420px, 100%);
-  font-size: 14px;
-}
-.arcPanel h2 {
-  font-size: 30px;
-  margin: 12px 0;
-}
-.arcPanel small {
-  justify-content: center;
-}
-.arcMiss {
-  padding: 14px;
-  background: #171930;
-  border-radius: 12px;
-  text-align: left;
-  line-height: 1.6;
-}
-.arcPanel button {
-  margin: 16px 5px 5px;
-  min-height: 44px;
-}
 @media (max-width: 760px) {
-  .arcGuide {
-    grid-template-columns: 1fr;
-  }
   .arcBanner {
     aspect-ratio: auto;
     min-height: 0;
@@ -270,133 +79,297 @@ main > .arcMatch {
     padding: 18px 22px;
     width: 100%;
   }
-  .arcTitle button {
-    width: 100%;
-  }
-  .arcTitle p {
-    margin: 8px 0 14px;
-  }
-  .arcTitle h2 {
-    margin: 8px 0;
-    font-size: 36px;
-  }
-  .arcHud {
-    font-size: 12px;
-    gap: 6px;
-    justify-content: space-around;
-    padding: 4px;
-  }
-  .arcHealth i {
-    font-size: 17px;
-  }
-  .arcPad button {
-    min-width: 0;
-    font-size: 12px;
-    gap: 4px;
-    padding: 10px 6px;
-  }
-  .arcTarget {
-    font-size: 12px;
-  }
-  .arcTarget b {
-    font-size: 16px;
-  }
 }
-@media (any-pointer: coarse), (max-width: 760px) {
-  .arcPad {
-    height: clamp(92px, 16dvh, 135px);
-    justify-content: space-evenly;
-    padding: 4px;
+
+.legends {
+  max-width: 920px;
+  line-height: 1.55;
+}
+.legends .arcTitle p {
+  color: #ffeac3;
+}
+.legends p,
+.legends small {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 9px 0;
+}
+.legends button {
+  padding: 11px 16px;
+  font-weight: 600;
+  background: var(--green);
+  color: var(--panel);
+  border-radius: 12px;
+}
+.legends button:enabled:hover {
+  filter: brightness(1.16);
+}
+.legends button:disabled {
+  cursor: default;
+  opacity: 0.66;
+}
+.legChoose,
+.legChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.legChoose > div,
+.legQuiz,
+.legShop {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+}
+.legChoose > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.legChoose h2,
+.legPurse span,
+.legPrompt,
+.legBar,
+.legShop,
+.legQuiz form,
+.legInfo,
+.legInfo span,
+.legLabel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.legChoose h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.legChoose p {
+  flex: 1;
+}
+.legChoose select,
+.legChoose strong,
+.legQuiz input {
+  border-radius: 11px;
+  color: var(--ink);
+  padding: 12px;
+  font: inherit;
+  background: var(--mint);
+  width: 100%;
+  border: 1px solid var(--border);
+}
+.legChoose strong,
+.legChoose select {
+  font-size: 14px;
+}
+.legPurse,
+.legBar,
+.legShop,
+.legInfo,
+.legLabel {
+  justify-content: space-between;
+}
+.legPurse {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #ffdf8b;
+  background: #25213b;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+.legPurse span:nth-child(2) {
+  color: #8ef7de;
+}
+.legPurse meter {
+  width: 80px;
+}
+.legPurse em {
+  font-style: normal;
+  color: white;
+}
+.legShop {
+  margin-top: 14px;
+  padding: 14px 20px;
+}
+.legShop button {
+  background: #ffcf67;
+  color: #38233a;
+}
+.legShop small {
+  margin: 0;
+}
+.legBar button,
+.legQuiz .legSkip,
+.legPrompt button {
+  background: var(--mint);
+  color: var(--green);
+  font-size: 14px;
+}
+.legStage {
+  position: relative;
+  background: #191931;
+  border-radius: 18px;
+  overflow: hidden;
+  max-height: clamp(145px, 31dvh, 310px);
+  display: grid;
+  align-content: end;
+}
+.legStage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.legInfo,
+.legOverlay {
+  position: absolute;
+  inset: 0 0 auto;
+  color: white;
+  padding: 10px 18px;
+  background: linear-gradient(#16132bec, transparent);
+  font-size: 15px;
+  text-shadow: 0 2px 3px #17142a;
+}
+.legInfo strong {
+  color: #ffda80;
+}
+.legOverlay {
+  bottom: 0;
+  background: #17142ada;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.legQuiz {
+  text-align: center;
+  margin-top: 12px;
+  padding: 14px 22px;
+}
+.legLabel {
+  font-size: 14px;
+  color: var(--muted);
+}
+.legLabel b,
+.legEmpty {
+  color: var(--red);
+}
+.legPrompt {
+  justify-content: center;
+  margin: 2px 0 12px;
+}
+.legPrompt strong {
+  font-size: 32px;
+}
+.legQuiz form {
+  max-width: 560px;
+  margin: auto;
+}
+.legQuiz input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+}
+.legQuiz .legSkip {
+  background: none;
+}
+.legChoices button {
+  background: var(--mint);
+  color: var(--green);
+  padding: 13px 8px;
+}
+.legChoices button[data-mark="right"] {
+  background: var(--green);
+  color: var(--panel);
+  opacity: 1;
+}
+.legChoices button[data-mark="wrong"] {
+  background: var(--warm, #ffebe7);
+  color: var(--red);
+  opacity: 1;
+}
+.legResult {
+  margin-top: 12px;
+  color: var(--green);
+}
+.legResult button {
+  margin: 10px auto 0;
+  display: flex;
+}
+@media (max-width: 760px) {
+  .legChoose {
+    grid-template-columns: 1fr;
+  }
+  .legPurse {
+    padding: 9px 10px;
+    font-size: 12px;
+    justify-content: space-around;
+  }
+  .legPurse span {
+    gap: 4px;
+  }
+  .legPurse meter {
+    display: none;
+  }
+  .legBar button,
+  .legShop button {
+    padding: 10px 8px;
+    gap: 3px;
+    font-size: 13px;
+  }
+  .legBar {
+    font-size: 14px;
     gap: 3px;
   }
-  .arcStick {
-    display: block;
-    width: clamp(68px, 23vw, 110px);
-    max-width: 14dvh;
-    aspect-ratio: 1;
+  .legShop,
+  .legQuiz {
+    padding: 12px;
   }
-}
-@media (orientation: landscape) and (max-height: 560px) {
-  .arcHud {
-    justify-content: flex-start;
-    gap: 10px;
-    height: 42px;
-    padding-inline: 10px;
+  .legShop b,
+  .legShop small {
+    font-size: 12px;
   }
-  .arcTarget {
-    position: absolute;
-    top: 0;
-    right: env(safe-area-inset-right);
-    height: 42px;
-    max-width: 40%;
-    font-size: 0;
-    gap: 0;
-    background: none;
-    border: none;
+  .legChoices {
+    gap: 8px;
   }
-  .arcTarget b {
-    font-size: 15px;
+  .legChoose > div {
+    padding: 15px;
   }
-  .arcPad {
-    height: 0;
-    padding: 0;
+  .legInfo {
+    font-size: 13px;
+    padding: 7px 11px;
   }
-  .arcPad > * {
-    position: absolute;
-    bottom: 10px;
-    opacity: 0.85;
+  .legends .arcBanner {
+    padding-top: 155px;
   }
-  .arcStick {
-    max-width: 25dvh;
-    left: 12px;
-  }
-  .arcStick:last-child {
-    left: auto;
-    right: 12px;
-  }
-  .arcPad button:nth-of-type(1) {
-    left: 32%;
-  }
-  .arcPad button:nth-of-type(2) {
-    right: 32%;
+  .legends .arcTitle h2 {
+    font-size: 36px;
+    margin: 8px 0;
   }
 }
 
-.arcTitle p,
-.arcPanel p {
-  color: #ffefd4;
-  margin: 12px 0;
+.legResult,
+.legends button,
+.legQuiz input {
+  scroll-margin-block: 12px 88px;
 }
-.arcGuide {
-  margin-top: 18px;
-}
-.arcGuide small {
-  color: var(--green);
-}
-@media (orientation: landscape) and (max-height: 560px) and (any-pointer: coarse) {
-  .arcMatch canvas {
-    width: calc(100% - 54dvh);
-    margin: auto;
+@media (max-width: 920px) {
+  body:has(.legBar) aside,
+  main:has(.legBar) > header {
+    display: none;
   }
-  .arcPad button:nth-of-type(1) {
-    left: 1%;
-    bottom: 40%;
+  main:has(.legBar) {
+    padding-block: 12px 36px;
   }
-  .arcPad button:nth-of-type(2) {
-    right: 1%;
-    bottom: 40%;
+  .legends .legResult {
+    scroll-margin-bottom: 20px;
   }
-  .arcPad button {
-    min-width: 0;
-    font-size: 12px;
-    gap: 4px;
-    padding: 9px;
-  }
-}
-@media (max-width: 760px) {
-  .arcBanner:before {
-    background:
-      linear-gradient(0deg, #191529 32%, transparent 61%),
-      linear-gradient(90deg, #19152999, transparent);
+  .legends .legQuiz button {
+    scroll-margin-bottom: 22px;
   }
 }
