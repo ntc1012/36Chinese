@@ -41,7 +41,7 @@ export function splitPinyin(text) {
 }
 const clean = (t) => Array.from(t.normalize("NFKC").replace(/[\s\p{P}]/gu, ""));
 const bare = (s) => parseInput(s).base;
-function align(actual, target, pin) {
+export function align(actual, target, pin) {
   const cost = Array.from({ length: actual.length + 1 }, (_, i) =>
     Array.from({ length: target.length + 1 }, (_, j) => i + j),
   );

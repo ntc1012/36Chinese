@@ -91,3 +91,9 @@ Kho học → Ngữ pháp gồm 106 bài tự biên soạn. Cấp độ tham kh�
 Trong Luyện tập → Chép chính tả, chọn cấp HSK và độ dài bài. Hai dạng luyện từ ưu tiên bản thu Audio-CMN. Hai dạng luyện câu dùng 106 ví dụ trong kho ngữ pháp và cần giọng đọc zh-CN của thiết bị. Nhập Pinyin bằng dấu hoặc số, dùng v hoặc u: cho ü và 5 hoặc 0 cho thanh nhẹ. Chấm thanh gốc theo từ điển. Bài chữ Hán bỏ qua khoảng trắng và dấu câu.
 
 Kết quả phân biệt sai thanh, sai âm, sai chữ, thiếu, thừa và câu bỏ qua. Chỉ điểm phần trăm cao nhất mỗi ngày theo dạng được lưu cùng tiến độ. Luyện lại lỗi trong lượt hiện tại không ghi đè điểm. Mỗi dạng hoàn thành lần đầu trong ngày cộng 20 XP và được tính vào nhiệm vụ nghe.
+
+## Luyện dịch
+
+Mở Luyện tập → Luyện dịch để chọn Việt → Trung, Trung → Việt hoặc xếp câu. Bản đồ có 12 chủ đề, mỗi chặng gồm 5 câu. Đúng 4 câu khác nhau trong một dạng sẽ mở chặng tiếp theo. Có thể chọn tự do để luyện vượt chặng.
+
+Chấm theo đáp án đã biên soạn, bỏ qua chữ hoa và dấu câu, giữ dấu tiếng Việt. Phản hồi đối chiếu với đáp án gần nhất theo số lần sửa ký tự hoặc từ. Các cách dịch khác vẫn có thể đúng. Câu trả lời chỉ ở trong lượt học. Ngày đầu làm đúng từng câu theo từng dạng được lưu với tiến độ để tính 5 XP một lần. Mã tiến độ dựa trên mã chủ đề, dạng và vị trí câu nên giữ thứ tự câu khi cập nhật dữ liệu.

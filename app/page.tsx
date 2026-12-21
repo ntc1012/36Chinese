@@ -21,7 +21,11 @@ import {
   NotebookText,
 } from "lucide-react";
 import dynamic from "next/dynamic";
-import { ChartColumn, PenLine, Blocks } from "lucide-react";
+import { ChartColumn, PenLine, Blocks, Languages } from "lucide-react";
+const Translation = dynamic(() => import("./translation-panel"), {
+  ssr: false,
+  loading: () => <p>Đang mở lộ trình dịch…</p>,
+});
 const Dictation = dynamic(() => import("./dictation-panel"), {
   ssr: false,
   loading: () => <p>Đang chuẩn bị bài nghe…</p>,
@@ -65,6 +69,7 @@ const nav = [
   "Bộ thủ",
   "Ngữ pháp",
   "Chép chính tả",
+  "Luyện dịch",
 ];
 const icons = [
   House,
@@ -79,6 +84,7 @@ const icons = [
   Blocks,
   BookOpen,
   AudioLines,
+  Languages,
 ];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
@@ -102,7 +108,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   const p = sync.progress;
   useStudyMinutes(sync.change);
   const s = stats(p, now);
-  const groups = [[0], [1, 3, 8, 9, 10, 4], [2, 6, 11], [5], [7]];
+  const groups = [[0], [1, 3, 8, 9, 10, 4], [2, 6, 11, 12], [5], [7]];
   const group = groups.findIndex((g) => g.includes(page));
   const [base, setCatalog] = useState(starter);
   const catalog = useMemo(() => withPersonal(base, p.decks), [base, p.decks]);
@@ -292,7 +298,9 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
           <Account user={user} sync={sync} notify={notify} />
         </header>
         {groups[group].length > 1 && (
-          <div className={group === 1 ? "subnav studyNav" : "subnav"}>
+          <div
+            className={group === 1 ? "subnav studyNav" : "subnav practiceNav"}
+          >
             {groups[group].map((n) => {
               const Icon = icons[n];
               return (
@@ -303,6 +311,21 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
               );
             })}
           </div>
+        )}
+        {page === 12 && (
+          <Translation
+            progress={p.translation ?? {}}
+            speak={speak}
+            stop={player.stop}
+            pass={(id) => {
+              time(Date.now());
+              sync.change({
+                type: "translation",
+                id,
+                date: dateKey(new Date()),
+              });
+            }}
+          />
         )}
         {page === 11 && base !== starter && (
           <Dictation

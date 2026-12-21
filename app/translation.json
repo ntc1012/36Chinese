@@ -1,0 +1,808 @@
+[
+  {
+    "id": "meet",
+    "glyph": "初",
+    "title": "Lần đầu gặp mặt",
+    "items": [
+      {
+        "words": "你 叫 什么 名字",
+        "pinyin": "Nǐ jiào shénme míngzi?",
+        "vi": "Bạn tên là gì?",
+        "zh": "你叫什么名字？",
+        "alsoZh": ["你叫什么"],
+        "alsoVi": [
+          "Bạn tên gì",
+          "Tên bạn là gì",
+          "Tên của bạn là gì",
+          "Bạn có tên là gì"
+        ],
+        "note": "什么 đứng trước 名字 để hỏi tên."
+      },
+      {
+        "words": "我 是 越南人",
+        "pinyin": "Wǒ shì Yuènán rén.",
+        "vi": "Tôi là người Việt Nam.",
+        "zh": "我是越南人。",
+        "alsoZh": [],
+        "alsoVi": ["Mình là người Việt Nam", "Tôi là người Việt"],
+        "note": "Ghép tên nước với 人 để chỉ quốc tịch."
+      },
+      {
+        "words": "你 是 学生 吗",
+        "pinyin": "Nǐ shì xuésheng ma?",
+        "vi": "Bạn là học sinh phải không?",
+        "zh": "你是学生吗？",
+        "alsoZh": ["你是不是学生"],
+        "alsoVi": [
+          "Bạn có phải là học sinh không",
+          "Bạn là sinh viên à",
+          "Bạn có phải là sinh viên không",
+          "Bạn là học sinh à",
+          "Bạn là học sinh đúng không",
+          "Bạn là sinh viên phải không"
+        ],
+        "note": "Thêm 吗 cuối câu hoặc dùng dạng chính phản 是不是."
+      },
+      {
+        "words": "我 也 是 老师",
+        "pinyin": "Wǒ yě shì lǎoshī.",
+        "vi": "Tôi cũng là giáo viên.",
+        "zh": "我也是老师。",
+        "alsoZh": [],
+        "alsoVi": [
+          "Mình cũng là giáo viên",
+          "Tôi cũng là thầy giáo",
+          "Tôi cũng là cô giáo"
+        ],
+        "note": "Đặt 也 trước 是 để diễn đạt sự tương đồng."
+      },
+      {
+        "words": "很 高兴 认识 你",
+        "pinyin": "Hěn gāoxìng rènshi nǐ.",
+        "vi": "Rất vui được gặp bạn.",
+        "zh": "很高兴认识你。",
+        "alsoZh": ["认识你很高兴", "我很高兴认识你"],
+        "alsoVi": [
+          "Rất vui được biết bạn",
+          "Rất vui được làm quen với bạn",
+          "Tôi rất vui được gặp bạn",
+          "Rất vui khi được gặp bạn"
+        ],
+        "note": "认识 ở đây nói về việc làm quen lần đầu."
+      }
+    ]
+  },
+  {
+    "id": "family",
+    "glyph": "家",
+    "title": "Gia đình và bạn bè",
+    "items": [
+      {
+        "words": "我 有 一个 妹妹",
+        "pinyin": "Wǒ yǒu yí ge mèimei.",
+        "vi": "Tôi có một em gái.",
+        "zh": "我有一个妹妹。",
+        "alsoZh": ["我有个妹妹"],
+        "alsoVi": ["Mình có một em gái", "Tôi có một người em gái"],
+        "note": "Đặt lượng từ 个 giữa số 一 và 妹妹."
+      },
+      {
+        "words": "她 是 我 的 朋友",
+        "pinyin": "Tā shì wǒ de péngyou.",
+        "vi": "Cô ấy là bạn của tôi.",
+        "zh": "她是我的朋友。",
+        "alsoZh": ["她是我朋友"],
+        "alsoVi": ["Cô ấy là bạn tôi", "Cô ấy là bạn của mình"],
+        "note": "Người sở hữu đứng trước 的, danh từ chính đứng sau."
+      },
+      {
+        "words": "爸爸 不 在 家",
+        "pinyin": "Bàba bú zài jiā.",
+        "vi": "Bố không có ở nhà.",
+        "zh": "爸爸不在家。",
+        "alsoZh": ["父亲不在家", "爸爸没在家"],
+        "alsoVi": ["Ba không có ở nhà", "Bố không ở nhà", "Ba không ở nhà"],
+        "note": "不在 phủ định vị trí hiện tại."
+      },
+      {
+        "words": "你家 有 几口 人",
+        "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+        "vi": "Nhà bạn có mấy người?",
+        "zh": "你家有几口人？",
+        "alsoZh": ["你家有几个人", "你家有多少人"],
+        "alsoVi": [
+          "Gia đình bạn có bao nhiêu người",
+          "Nhà bạn có bao nhiêu người",
+          "Gia đình bạn có mấy người"
+        ],
+        "note": "口 thường dùng khi đếm thành viên gia đình."
+      },
+      {
+        "words": "姐姐 比 我 高",
+        "pinyin": "Jiějie bǐ wǒ gāo.",
+        "vi": "Chị gái cao hơn tôi.",
+        "zh": "姐姐比我高。",
+        "alsoZh": ["我姐姐比我高", "我姐比我高"],
+        "alsoVi": [
+          "Chị tôi cao hơn tôi",
+          "Chị gái tôi cao hơn tôi",
+          "Chị cao hơn tôi"
+        ],
+        "note": "Đặt mốc so sánh 我 sau 比 và tính từ 高 cuối câu."
+      }
+    ]
+  },
+  {
+    "id": "time",
+    "glyph": "时",
+    "title": "Thời gian và hẹn gặp",
+    "items": [
+      {
+        "words": "现在 几 点",
+        "pinyin": "Xiànzài jǐ diǎn?",
+        "vi": "Bây giờ là mấy giờ?",
+        "zh": "现在几点？",
+        "alsoZh": ["现在几点了", "现在是几点"],
+        "alsoVi": ["Bây giờ mấy giờ", "Mấy giờ rồi", "Giờ là mấy giờ"],
+        "note": "几点 hỏi giờ, còn 多久 hỏi khoảng thời gian."
+      },
+      {
+        "words": "我 每天 六点 起床",
+        "pinyin": "Wǒ měitiān liù diǎn qǐchuáng.",
+        "vi": "Tôi thức dậy lúc sáu giờ mỗi ngày.",
+        "zh": "我每天六点起床。",
+        "alsoZh": ["每天我六点起床", "我每天6点起床"],
+        "alsoVi": [
+          "Mỗi ngày tôi dậy lúc 6 giờ",
+          "Tôi dậy lúc sáu giờ mỗi ngày",
+          "Mỗi ngày tôi thức dậy lúc sáu giờ",
+          "Tôi thức dậy lúc 6 giờ mỗi ngày"
+        ],
+        "note": "Đặt 每天 trước thời điểm cụ thể 六点."
+      },
+      {
+        "words": "明天 你 有空 吗",
+        "pinyin": "Míngtiān nǐ yǒu kòng ma?",
+        "vi": "Ngày mai bạn có rảnh không?",
+        "zh": "明天你有空吗？",
+        "alsoZh": ["你明天有空吗", "你明天有没有空", "明天你有时间吗"],
+        "alsoVi": [
+          "Mai bạn có rảnh không",
+          "Ngày mai bạn rảnh không",
+          "Bạn có rảnh ngày mai không"
+        ],
+        "note": "明天 có thể đứng đầu câu hoặc sau chủ ngữ."
+      },
+      {
+        "words": "我们 下午 三点 见",
+        "pinyin": "Wǒmen xiàwǔ sān diǎn jiàn.",
+        "vi": "Chúng ta gặp nhau lúc ba giờ chiều.",
+        "zh": "我们下午三点见。",
+        "alsoZh": ["我们下午三点见面", "我们下午3点见"],
+        "alsoVi": [
+          "Ba giờ chiều chúng ta gặp nhau",
+          "Chúng ta gặp nhau lúc 3 giờ chiều",
+          "Hẹn gặp lúc ba giờ chiều"
+        ],
+        "note": "Trong tiếng Trung, buổi 下午 đứng trước giờ 三点."
+      },
+      {
+        "words": "请 等 我 一下",
+        "pinyin": "Qǐng děng wǒ yíxià.",
+        "vi": "Vui lòng đợi tôi một chút.",
+        "zh": "请等我一下。",
+        "alsoZh": ["请等我一下儿", "请等我一会儿", "请等我一会"],
+        "alsoVi": [
+          "Xin đợi tôi một chút",
+          "Đợi tôi một chút nhé",
+          "Vui lòng chờ tôi một chút"
+        ],
+        "note": "一下 làm lời đề nghị nhẹ nhàng hơn."
+      }
+    ]
+  },
+  {
+    "id": "drink",
+    "glyph": "茶",
+    "title": "Gọi đồ uống",
+    "items": [
+      {
+        "words": "你 想 喝 什么",
+        "pinyin": "Nǐ xiǎng hē shénme?",
+        "vi": "Bạn muốn uống gì?",
+        "zh": "你想喝什么？",
+        "alsoZh": ["你要喝什么", "你想喝点什么"],
+        "alsoVi": ["Bạn muốn uống cái gì", "Bạn muốn uống gì nào"],
+        "note": "什么 thay đồ uống ở vị trí tân ngữ."
+      },
+      {
+        "words": "我 要 一杯 咖啡",
+        "pinyin": "Wǒ yào yì bēi kāfēi.",
+        "vi": "Tôi muốn một ly cà phê.",
+        "zh": "我要一杯咖啡。",
+        "alsoZh": ["我想要一杯咖啡", "我想喝一杯咖啡"],
+        "alsoVi": [
+          "Tôi muốn một cốc cà phê",
+          "Cho tôi một ly cà phê",
+          "Tôi muốn một tách cà phê"
+        ],
+        "note": "杯 là lượng từ dùng cho đồ uống đựng trong ly."
+      },
+      {
+        "words": "请 不要 加 糖",
+        "pinyin": "Qǐng bú yào jiā táng.",
+        "vi": "Xin đừng thêm đường.",
+        "zh": "请不要加糖。",
+        "alsoZh": ["请别加糖", "请不要放糖"],
+        "alsoVi": [
+          "Vui lòng không thêm đường",
+          "Xin đừng cho đường",
+          "Đừng thêm đường nhé"
+        ],
+        "note": "不要 hoặc 别 đứng trước động từ để yêu cầu không làm gì."
+      },
+      {
+        "words": "你 喝 茶 还是 咖啡",
+        "pinyin": "Nǐ hē chá háishi kāfēi?",
+        "vi": "Bạn uống trà hay cà phê?",
+        "zh": "你喝茶还是咖啡？",
+        "alsoZh": ["你喝茶还是喝咖啡", "你要喝茶还是咖啡"],
+        "alsoVi": [
+          "Bạn uống trà hay uống cà phê",
+          "Bạn muốn uống trà hay cà phê"
+        ],
+        "note": "Dùng 还是 giữa hai lựa chọn trong câu hỏi."
+      },
+      {
+        "words": "这杯 茶 太 烫 了",
+        "pinyin": "Zhè bēi chá tài tàng le.",
+        "vi": "Ly trà này nóng quá!",
+        "zh": "这杯茶太烫了！",
+        "alsoZh": ["这杯茶太热了"],
+        "alsoVi": [
+          "Cốc trà này nóng quá",
+          "Trà này nóng quá",
+          "Tách trà này nóng quá"
+        ],
+        "note": "烫 diễn tả nóng đến mức có thể gây bỏng. 太…了 dùng để cảm thán."
+      }
+    ]
+  },
+  {
+    "id": "shop",
+    "glyph": "买",
+    "title": "Mua sắm và trả giá",
+    "items": [
+      {
+        "words": "这件 衣服 多少 钱",
+        "pinyin": "Zhè jiàn yīfu duōshao qián?",
+        "vi": "Bộ quần áo này bao nhiêu tiền?",
+        "zh": "这件衣服多少钱？",
+        "alsoZh": ["这件衣服卖多少钱", "这件衣服多少钱啊"],
+        "alsoVi": [
+          "Cái áo này bao nhiêu tiền",
+          "Bộ quần áo này giá bao nhiêu",
+          "Chiếc áo này bao nhiêu tiền"
+        ],
+        "note": "件 dùng để đếm từng món quần áo."
+      },
+      {
+        "words": "能 便宜 一点 吗",
+        "pinyin": "Néng piányi yìdiǎn ma?",
+        "vi": "Có thể rẻ hơn một chút không?",
+        "zh": "能便宜一点吗？",
+        "alsoZh": [
+          "可以便宜一点吗",
+          "能便宜点吗",
+          "能便宜一点儿吗",
+          "可以便宜点吗"
+        ],
+        "alsoVi": [
+          "Có thể giảm giá một chút không",
+          "Có thể bớt một chút không",
+          "Rẻ hơn một chút được không"
+        ],
+        "note": "一点 đứng sau tính từ để đề nghị thay đổi mức độ."
+      },
+      {
+        "words": "我 想 试试 这双鞋",
+        "pinyin": "Wǒ xiǎng shìshi zhè shuāng xié.",
+        "vi": "Tôi muốn thử đôi giày này.",
+        "zh": "我想试试这双鞋。",
+        "alsoZh": ["我想试一下这双鞋", "我想试穿这双鞋", "我想试这双鞋"],
+        "alsoVi": [
+          "Tôi muốn đi thử đôi giày này",
+          "Tôi muốn thử đôi giày này xem sao"
+        ],
+        "note": "双 đếm đồ theo đôi. Lặp 试 để diễn đạt thử một chút."
+      },
+      {
+        "words": "有 大一点 的 吗",
+        "pinyin": "Yǒu dà yìdiǎn de ma?",
+        "vi": "Có cái nào lớn hơn một chút không?",
+        "zh": "有大一点的吗？",
+        "alsoZh": ["有没有大一点的", "有大一点儿的吗", "有大点的吗"],
+        "alsoVi": [
+          "Có cái to hơn một chút không",
+          "Có cỡ lớn hơn một chút không",
+          "Có cái lớn hơn chút không"
+        ],
+        "note": "的 thay cho món đồ cả hai bên đang nói tới."
+      },
+      {
+        "words": "我 可以 用手机 付款 吗",
+        "pinyin": "Wǒ kěyǐ yòng shǒujī fùkuǎn ma?",
+        "vi": "Tôi có thể thanh toán bằng điện thoại không?",
+        "zh": "我可以用手机付款吗？",
+        "alsoZh": [
+          "可以用手机付款吗",
+          "我能用手机付款吗",
+          "我可以用手机支付吗"
+        ],
+        "alsoVi": [
+          "Tôi có thể trả tiền bằng điện thoại không",
+          "Tôi thanh toán bằng điện thoại được không"
+        ],
+        "note": "用 dẫn phương tiện trước hành động 付款."
+      }
+    ]
+  },
+  {
+    "id": "route",
+    "glyph": "路",
+    "title": "Hỏi đường",
+    "items": [
+      {
+        "words": "请问， 地铁站 在 哪里",
+        "pinyin": "Qǐngwèn, dìtiězhàn zài nǎlǐ?",
+        "vi": "Xin hỏi, ga tàu điện ngầm ở đâu?",
+        "zh": "请问，地铁站在哪里？",
+        "alsoZh": ["请问地铁站在哪儿", "请问地铁站在哪"],
+        "alsoVi": [
+          "Cho tôi hỏi ga tàu điện ngầm ở đâu",
+          "Xin hỏi trạm tàu điện ngầm ở đâu"
+        ],
+        "note": "请问 mở đầu câu hỏi lịch sự, 哪里 hỏi vị trí."
+      },
+      {
+        "words": "从 这里 到 机场 有多远",
+        "pinyin": "Cóng zhèlǐ dào jīchǎng yǒu duō yuǎn?",
+        "vi": "Từ đây đến sân bay bao xa?",
+        "zh": "从这里到机场有多远？",
+        "alsoZh": [
+          "从这里到机场多远",
+          "从这儿到机场有多远",
+          "这里离机场有多远"
+        ],
+        "alsoVi": [
+          "Từ đây tới sân bay bao xa",
+          "Từ đây đến sân bay xa bao nhiêu"
+        ],
+        "note": "从 và 到 lần lượt đánh dấu điểm đi và điểm đến."
+      },
+      {
+        "words": "请 在 前面 左转",
+        "pinyin": "Qǐng zài qiánmiàn zuǒzhuǎn.",
+        "vi": "Vui lòng rẽ trái ở phía trước.",
+        "zh": "请在前面左转。",
+        "alsoZh": ["请在前面向左转", "请在前面往左拐"],
+        "alsoVi": ["Xin rẽ trái ở phía trước", "Hãy rẽ trái ở phía trước"],
+        "note": "Cụm địa điểm 在前面 đứng trước 左转."
+      },
+      {
+        "words": "我 坐 地铁 去 上班",
+        "pinyin": "Wǒ zuò dìtiě qù shàngbān.",
+        "vi": "Tôi đi làm bằng tàu điện ngầm.",
+        "zh": "我坐地铁去上班。",
+        "alsoZh": ["我坐地铁上班", "我乘地铁去上班"],
+        "alsoVi": ["Tôi đi tàu điện ngầm đi làm", "Tôi đi làm bằng tàu điện"],
+        "note": "Nêu cách đi 坐地铁 trước mục đích 去上班."
+      },
+      {
+        "words": "我们 是不是 走错 路 了",
+        "pinyin": "Wǒmen shì bu shì zǒucuò lù le?",
+        "vi": "Có phải chúng ta đi nhầm đường rồi không?",
+        "zh": "我们是不是走错路了？",
+        "alsoZh": ["我们走错路了吗", "我们是不是走错了路"],
+        "alsoVi": [
+          "Chúng ta đi nhầm đường rồi phải không",
+          "Chúng mình có đi nhầm đường không"
+        ],
+        "note": "错 theo sau 走 cho biết kết quả sai hướng."
+      }
+    ]
+  },
+  {
+    "id": "meal",
+    "glyph": "饭",
+    "title": "Ăn ở nhà hàng",
+    "items": [
+      {
+        "words": "我们 要 一张 两个人的 桌子",
+        "pinyin": "Wǒmen yào yì zhāng liǎng ge rén de zhuōzi.",
+        "vi": "Chúng tôi muốn một bàn cho hai người.",
+        "zh": "我们要一张两个人的桌子。",
+        "alsoZh": ["我们想要一张两个人的桌子", "我们要一张双人桌"],
+        "alsoVi": [
+          "Cho chúng tôi một bàn hai người",
+          "Chúng tôi muốn một bàn hai người"
+        ],
+        "note": "Cụm 两个人的 đứng trước danh từ 桌子."
+      },
+      {
+        "words": "可以 给我 看一下 菜单 吗",
+        "pinyin": "Kěyǐ gěi wǒ kàn yíxià càidān ma?",
+        "vi": "Cho tôi xem thực đơn một chút được không?",
+        "zh": "可以给我看一下菜单吗？",
+        "alsoZh": ["我可以看一下菜单吗", "能给我看一下菜单吗"],
+        "alsoVi": [
+          "Tôi có thể xem thực đơn một chút không",
+          "Tôi xem thực đơn được không"
+        ],
+        "note": "给我看 là cho tôi xem, 一下 làm yêu cầu nhẹ hơn."
+      },
+      {
+        "words": "这道菜 里 有 花生 吗",
+        "pinyin": "Zhè dào cài lǐ yǒu huāshēng ma?",
+        "vi": "Trong món này có đậu phộng không?",
+        "zh": "这道菜里有花生吗？",
+        "alsoZh": ["这道菜有花生吗", "这道菜里有没有花生"],
+        "alsoVi": [
+          "Món này có lạc không",
+          "Trong món này có lạc không",
+          "Món này có đậu phộng không"
+        ],
+        "note": "里 chỉ bên trong, 有 nêu thành phần có mặt."
+      },
+      {
+        "words": "我 对 海鲜 过敏",
+        "pinyin": "Wǒ duì hǎixiān guòmǐn.",
+        "vi": "Tôi dị ứng với hải sản.",
+        "zh": "我对海鲜过敏。",
+        "alsoZh": ["我对海鲜有过敏反应"],
+        "alsoVi": ["Tôi bị dị ứng với hải sản", "Tôi bị dị ứng hải sản"],
+        "note": "对 dẫn tác nhân gây dị ứng trước 过敏."
+      },
+      {
+        "words": "请 帮我 把剩下的菜 打包",
+        "pinyin": "Qǐng bāng wǒ bǎ shèngxià de cài dǎbāo.",
+        "vi": "Vui lòng gói phần thức ăn còn lại giúp tôi.",
+        "zh": "请帮我把剩下的菜打包。",
+        "alsoZh": ["请帮我打包剩下的菜", "请把剩下的菜打包"],
+        "alsoVi": [
+          "Xin gói giúp tôi phần thức ăn còn lại",
+          "Vui lòng gói giúp tôi thức ăn thừa"
+        ],
+        "note": "把 đưa phần thức ăn cần xử lý lên trước 打包."
+      }
+    ]
+  },
+  {
+    "id": "hotel",
+    "glyph": "旅",
+    "title": "Nhận phòng khách sạn",
+    "items": [
+      {
+        "words": "我 已经 订了 房间",
+        "pinyin": "Wǒ yǐjīng dìng le fángjiān.",
+        "vi": "Tôi đã đặt phòng rồi.",
+        "zh": "我已经订了房间。",
+        "alsoZh": ["我已经预订了房间", "我订好房间了"],
+        "alsoVi": ["Tôi đã đặt phòng", "Tôi đặt phòng rồi"],
+        "note": "已经 đặt trước hành động đã hoàn thành."
+      },
+      {
+        "words": "我 想 办理 入住手续",
+        "pinyin": "Wǒ xiǎng bànlǐ rùzhù shǒuxù.",
+        "vi": "Tôi muốn làm thủ tục nhận phòng.",
+        "zh": "我想办理入住手续。",
+        "alsoZh": ["我想办理入住", "我要办理入住手续"],
+        "alsoVi": ["Tôi muốn làm thủ tục vào ở", "Tôi muốn nhận phòng"],
+        "note": "办理 đi với 手续 để nói về việc làm thủ tục."
+      },
+      {
+        "words": "房费 包括 早餐 吗",
+        "pinyin": "Fángfèi bāokuò zǎocān ma?",
+        "vi": "Giá phòng có bao gồm bữa sáng không?",
+        "zh": "房费包括早餐吗？",
+        "alsoZh": ["房费含早餐吗", "房价包括早餐吗"],
+        "alsoVi": [
+          "Tiền phòng có bao gồm bữa sáng không",
+          "Giá phòng đã bao gồm ăn sáng chưa"
+        ],
+        "note": "包括 nối chi phí với dịch vụ đã bao gồm."
+      },
+      {
+        "words": "房间里 的 空调 坏了",
+        "pinyin": "Fángjiān lǐ de kōngtiáo huài le.",
+        "vi": "Điều hòa trong phòng bị hỏng rồi.",
+        "zh": "房间里的空调坏了。",
+        "alsoZh": ["房间的空调坏了", "房间里的空调坏掉了"],
+        "alsoVi": [
+          "Máy lạnh trong phòng hỏng rồi",
+          "Điều hòa trong phòng hỏng rồi"
+        ],
+        "note": "房间里的 xác định máy nào. 了 báo trạng thái mới."
+      },
+      {
+        "words": "最晚 几点 退房",
+        "pinyin": "Zuì wǎn jǐ diǎn tuìfáng?",
+        "vi": "Muộn nhất mấy giờ phải trả phòng?",
+        "zh": "最晚几点退房？",
+        "alsoZh": ["最晚几点要退房", "最晚几点可以退房"],
+        "alsoVi": ["Mấy giờ trả phòng muộn nhất", "Trễ nhất mấy giờ trả phòng"],
+        "note": "最晚 nêu giới hạn muộn nhất trước từ hỏi giờ."
+      }
+    ]
+  },
+  {
+    "id": "study",
+    "glyph": "学",
+    "title": "Học tiếng Trung",
+    "items": [
+      {
+        "words": "我 学中文 学了 两年 了",
+        "pinyin": "Wǒ xué Zhōngwén xué le liǎng nián le.",
+        "vi": "Tôi học tiếng Trung được hai năm rồi.",
+        "zh": "我学中文学了两年了。",
+        "alsoZh": [
+          "我学了两年中文了",
+          "我学汉语学了两年了",
+          "我学了两年汉语了"
+        ],
+        "alsoVi": [
+          "Tôi đã học tiếng Trung được hai năm",
+          "Tôi học tiếng Trung hai năm rồi"
+        ],
+        "note": "Có thể lặp 学 sau tân ngữ để thêm khoảng thời gian."
+      },
+      {
+        "words": "这个字 怎么 读",
+        "pinyin": "Zhège zì zěnme dú?",
+        "vi": "Chữ này đọc thế nào?",
+        "zh": "这个字怎么读？",
+        "alsoZh": ["这个字怎么念", "这个字怎么读啊"],
+        "alsoVi": ["Chữ này đọc sao", "Chữ này đọc như thế nào"],
+        "note": "怎么 đặt trước động từ để hỏi cách làm."
+      },
+      {
+        "words": "我 没 听懂 这句话",
+        "pinyin": "Wǒ méi tīngdǒng zhè jù huà.",
+        "vi": "Tôi đã không nghe hiểu câu này.",
+        "zh": "我没听懂这句话。",
+        "alsoZh": ["这句话我没听懂", "我没有听懂这句话"],
+        "alsoVi": [
+          "Tôi không nghe hiểu câu này",
+          "Tôi nghe không hiểu câu này"
+        ],
+        "note": "没听懂 nói về một lần nghe cụ thể. 听不懂 thường nhấn mạnh khả năng."
+      },
+      {
+        "words": "请 再 说 一遍",
+        "pinyin": "Qǐng zài shuō yí biàn.",
+        "vi": "Xin hãy nói lại một lần nữa.",
+        "zh": "请再说一遍。",
+        "alsoZh": ["请再说一次", "请你再说一遍"],
+        "alsoVi": [
+          "Vui lòng nói lại một lần nữa",
+          "Xin nói lại một lần nữa",
+          "Xin nói lại một lần"
+        ],
+        "note": "再 chỉ lần lặp sắp tới. 遍 chỉ một lượt từ đầu đến cuối."
+      },
+      {
+        "words": "只要 每天练习， 就 能 进步",
+        "pinyin": "Zhǐyào měitiān liànxí, jiù néng jìnbù.",
+        "vi": "Chỉ cần luyện tập mỗi ngày là có thể tiến bộ.",
+        "zh": "只要每天练习，就能进步。",
+        "alsoZh": ["只要每天练习就可以进步"],
+        "alsoVi": [
+          "Chỉ cần luyện tập hàng ngày là có thể tiến bộ",
+          "Chỉ cần luyện tập mỗi ngày thì có thể tiến bộ"
+        ],
+        "note": "只要 nêu điều kiện đủ, 就 dẫn kết quả."
+      }
+    ]
+  },
+  {
+    "id": "health",
+    "glyph": "医",
+    "title": "Đi khám bệnh",
+    "items": [
+      {
+        "words": "我 从 昨天 开始 发烧",
+        "pinyin": "Wǒ cóng zuótiān kāishǐ fāshāo.",
+        "vi": "Tôi bắt đầu sốt từ hôm qua.",
+        "zh": "我从昨天开始发烧。",
+        "alsoZh": ["我从昨天开始发烧了", "我昨天开始发烧"],
+        "alsoVi": ["Tôi bắt đầu bị sốt từ hôm qua", "Tôi bị sốt từ hôm qua"],
+        "note": "从…开始 đánh dấu thời điểm khởi đầu."
+      },
+      {
+        "words": "我 的 头 很 疼",
+        "pinyin": "Wǒ de tóu hěn téng.",
+        "vi": "Tôi rất đau đầu.",
+        "zh": "我的头很疼。",
+        "alsoZh": ["我头很疼", "我头很痛", "我很头疼"],
+        "alsoVi": ["Đầu tôi rất đau", "Tôi đau đầu lắm"],
+        "note": "Trong 我的头很疼, đầu là chủ thể của trạng thái đau."
+      },
+      {
+        "words": "这种药 一天 吃 几次",
+        "pinyin": "Zhè zhǒng yào yì tiān chī jǐ cì?",
+        "vi": "Thuốc này uống mấy lần một ngày?",
+        "zh": "这种药一天吃几次？",
+        "alsoZh": ["这种药每天吃几次", "这种药一天要吃几次"],
+        "alsoVi": [
+          "Loại thuốc này uống mấy lần mỗi ngày",
+          "Thuốc này một ngày uống mấy lần"
+        ],
+        "note": "Dùng 吃药 khi nói uống thuốc. 次 đếm số lần."
+      },
+      {
+        "words": "我 需要 预约 吗",
+        "pinyin": "Wǒ xūyào yùyuē ma?",
+        "vi": "Tôi có cần đặt lịch hẹn không?",
+        "zh": "我需要预约吗？",
+        "alsoZh": ["我需要提前预约吗", "需要预约吗"],
+        "alsoVi": ["Tôi có cần đặt lịch không", "Tôi có cần hẹn trước không"],
+        "note": "需要 đứng trước hành động 预约."
+      },
+      {
+        "words": "我 今天 感觉 好多了",
+        "pinyin": "Wǒ jīntiān gǎnjué hǎo duō le.",
+        "vi": "Hôm nay tôi thấy đỡ hơn nhiều rồi.",
+        "zh": "我今天感觉好多了。",
+        "alsoZh": ["今天我感觉好多了", "我今天觉得好多了"],
+        "alsoVi": [
+          "Hôm nay tôi cảm thấy khỏe hơn nhiều",
+          "Tôi thấy đỡ hơn nhiều rồi hôm nay"
+        ],
+        "note": "好多了 diễn tả trạng thái đã cải thiện rõ rệt."
+      }
+    ]
+  },
+  {
+    "id": "office",
+    "glyph": "工",
+    "title": "Trao đổi công việc",
+    "items": [
+      {
+        "words": "会议 改到 明天 上午 了",
+        "pinyin": "Huìyì gǎi dào míngtiān shàngwǔ le.",
+        "vi": "Cuộc họp đã chuyển sang sáng mai.",
+        "zh": "会议改到明天上午了。",
+        "alsoZh": ["会议改到明天早上了", "会议已经改到明天上午了"],
+        "alsoVi": [
+          "Cuộc họp được dời sang sáng mai",
+          "Cuộc họp đã dời sang sáng mai"
+        ],
+        "note": "改到 dẫn thời điểm mới của lịch họp."
+      },
+      {
+        "words": "请 把 文件 发给 我",
+        "pinyin": "Qǐng bǎ wénjiàn fā gěi wǒ.",
+        "vi": "Vui lòng gửi tài liệu cho tôi.",
+        "zh": "请把文件发给我。",
+        "alsoZh": ["请发文件给我", "请把文件发给我吧", "请把资料发给我"],
+        "alsoVi": [
+          "Xin gửi tài liệu cho tôi",
+          "Hãy gửi tài liệu cho tôi",
+          "Vui lòng gửi tệp cho tôi"
+        ],
+        "note": "把 nêu đối tượng, 发给 nêu hành động và người nhận."
+      },
+      {
+        "words": "报告 还 没 写完",
+        "pinyin": "Bàogào hái méi xiěwán.",
+        "vi": "Báo cáo vẫn chưa viết xong.",
+        "zh": "报告还没写完。",
+        "alsoZh": ["报告还没有写完", "还没写完报告"],
+        "alsoVi": [
+          "Vẫn chưa viết xong báo cáo",
+          "Bản báo cáo vẫn chưa viết xong"
+        ],
+        "note": "还没 phủ định việc hoàn thành cho tới hiện tại."
+      },
+      {
+        "words": "他 正在 跟客户 打电话",
+        "pinyin": "Tā zhèngzài gēn kèhù dǎ diànhuà.",
+        "vi": "Anh ấy đang nói chuyện điện thoại với khách hàng.",
+        "zh": "他正在跟客户打电话。",
+        "alsoZh": ["他正在和客户打电话", "他在跟客户打电话"],
+        "alsoVi": [
+          "Anh ấy đang gọi điện cho khách hàng",
+          "Anh ấy đang nói chuyện với khách hàng qua điện thoại"
+        ],
+        "note": "跟 dẫn đối phương trong cuộc gọi và đặt trước 打电话."
+      },
+      {
+        "words": "如果 有问题， 请 随时 联系我",
+        "pinyin": "Rúguǒ yǒu wèntí, qǐng suíshí liánxì wǒ.",
+        "vi": "Nếu có vấn đề, vui lòng liên hệ tôi bất cứ lúc nào.",
+        "zh": "如果有问题，请随时联系我。",
+        "alsoZh": ["如果有问题请随时跟我联系", "有问题请随时联系我"],
+        "alsoVi": [
+          "Nếu có vấn đề xin hãy liên hệ với tôi bất cứ lúc nào",
+          "Nếu có vấn đề hãy liên hệ tôi bất cứ lúc nào"
+        ],
+        "note": "随时 đứng trước 联系 để nói bất kỳ lúc nào."
+      }
+    ]
+  },
+  {
+    "id": "trade",
+    "glyph": "商",
+    "title": "Đặt hàng và vận chuyển",
+    "items": [
+      {
+        "words": "这个 产品 的 单价 是多少",
+        "pinyin": "Zhège chǎnpǐn de dānjià shì duōshao?",
+        "vi": "Đơn giá của sản phẩm này là bao nhiêu?",
+        "zh": "这个产品的单价是多少？",
+        "alsoZh": [
+          "这个产品单价是多少",
+          "这个产品的单价多少",
+          "这款产品的单价是多少"
+        ],
+        "alsoVi": [
+          "Sản phẩm này có đơn giá bao nhiêu",
+          "Đơn giá sản phẩm này là bao nhiêu"
+        ],
+        "note": "Đặt 产品的 trước 单价 để xác định đơn giá của mặt hàng nào."
+      },
+      {
+        "words": "价格 包含 运费 吗",
+        "pinyin": "Jiàgé bāohán yùnfèi ma?",
+        "vi": "Giá có bao gồm phí vận chuyển không?",
+        "zh": "价格包含运费吗？",
+        "alsoZh": ["价格包括运费吗", "价格含运费吗"],
+        "alsoVi": [
+          "Giá đã bao gồm phí vận chuyển chưa",
+          "Giá có gồm tiền vận chuyển không"
+        ],
+        "note": "包含 và 包括 đều có thể hỏi về khoản đã tính trong giá."
+      },
+      {
+        "words": "最少 要 订 多少 件",
+        "pinyin": "Zuì shǎo yào dìng duōshao jiàn?",
+        "vi": "Tối thiểu phải đặt bao nhiêu sản phẩm?",
+        "zh": "最少要订多少件？",
+        "alsoZh": ["最少要订多少件货", "至少要订多少件"],
+        "alsoVi": [
+          "Ít nhất phải đặt bao nhiêu cái",
+          "Tối thiểu phải đặt bao nhiêu cái"
+        ],
+        "note": "最少 đặt giới hạn tối thiểu. 件 theo sau 多少."
+      },
+      {
+        "words": "可以 先 寄 一个 样品 吗",
+        "pinyin": "Kěyǐ xiān jì yí ge yàngpǐn ma?",
+        "vi": "Có thể gửi trước một mẫu không?",
+        "zh": "可以先寄一个样品吗？",
+        "alsoZh": ["能先寄一个样品吗", "可以先寄一个样品给我吗"],
+        "alsoVi": [
+          "Có thể gửi một mẫu trước không",
+          "Gửi trước một mẫu được không"
+        ],
+        "note": "先 đứng trước 寄 để xác định thứ tự."
+      },
+      {
+        "words": "收到 付款 后， 我们 会 立即 发货",
+        "pinyin": "Shōudào fùkuǎn hòu, wǒmen huì lìjí fāhuò.",
+        "vi": "Sau khi nhận thanh toán, chúng tôi sẽ gửi hàng ngay.",
+        "zh": "收到付款后，我们会立即发货。",
+        "alsoZh": [
+          "收到货款后我们会立即发货",
+          "我们收到付款后会马上发货",
+          "收到付款后我们会马上发货"
+        ],
+        "alsoVi": [
+          "Chúng tôi sẽ giao hàng ngay sau khi nhận được thanh toán",
+          "Sau khi nhận được tiền chúng tôi sẽ gửi hàng ngay"
+        ],
+        "note": "后 đặt sau sự việc xảy ra trước. 立即 bổ nghĩa cho 发货."
+      }
+    ]
+  }
+]

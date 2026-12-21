@@ -2,10 +2,20 @@ import { decksAfter } from "./decks.mjs";
 export const empty = { saved: [], cards: {}, days: {} };
 
 export function apply(progress, change) {
+  const stamp = (d) => d.split("-").reduce((n, v) => n * 100 + Number(v), 0);
+  const translation = { ...progress.translation };
+  function pass(id, date) {
+    if (!translation[id] || stamp(date) < stamp(translation[id]))
+      translation[id] = date;
+  }
+  if (change.type === "translation") pass(change.id, change.date);
+  if (change.type === "import")
+    for (const [id, date] of Object.entries(change.progress.translation || {}))
+      pass(id, date);
   const grammar = { ...progress.grammar };
   function recordGrammar(id, { score, date }) {
     const old = grammar[id];
-    const stamp = (d) => d.split("-").reduce((n, v) => n * 100 + Number(v), 0);
+
     if (
       !old ||
       score > old.score ||
@@ -87,6 +97,7 @@ export function apply(progress, change) {
     }
   }
   return {
+    ...(Object.keys(translation).length ? { translation } : {}),
     ...(Object.keys(grammar).length ? { grammar } : {}),
     ...(decks && Object.keys(decks).length ? { decks } : {}),
     ...(Object.keys(activity).length ? { activity } : {}),

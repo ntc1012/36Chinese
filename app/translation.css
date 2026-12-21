@@ -1,0 +1,319 @@
+.translate,
+.trCard,
+.trFeedback {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.trHero,
+.trModes,
+.trLine,
+.trTiles,
+.trNote,
+.trStars {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trHero,
+.trLine {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.trHero {
+  background: var(--mint);
+  color: var(--green);
+  padding: 24px;
+  border-radius: 18px;
+}
+.trHero > div {
+  flex: 1 1 320px;
+}
+.trHero small {
+  font-size: 11px;
+  letter-spacing: 1.7px;
+  margin-bottom: 6px;
+}
+.trHero p {
+  font-size: 14px;
+  max-width: 530px;
+}
+.trModes {
+  padding: 5px;
+  gap: 4px;
+  border-radius: 14px;
+  background: var(--track);
+}
+.trModes button {
+  flex: 1;
+  padding: 12px 4px;
+}
+.trModes [aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--green);
+  box-shadow: 0 2px 4px #10282310;
+}
+.trMap,
+.trTopics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.trMap button,
+.trTopics button,
+.trCard {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+}
+.trMap button,
+.trTopics button {
+  position: relative;
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 115px;
+  padding: 15px 12px;
+}
+.trMap button > div,
+.trTopics button > div {
+  flex: 1;
+  min-width: 0;
+}
+.trMap small,
+.trTopics small {
+  font-size: 12px;
+  margin: 0 0 5px;
+}
+.trMap button span,
+.trTopics button span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 49px;
+  border-radius: 12px;
+  font-size: 30px;
+  background: var(--mint);
+  color: var(--green);
+}
+.trMap button:disabled {
+  cursor: default;
+  opacity: 1;
+  color: var(--muted);
+}
+.trMap button:disabled span {
+  background: var(--track);
+  color: var(--muted);
+}
+.trMap button:hover:not(:disabled),
+.trTopics button:hover,
+.translate button.trCurrent {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+.trMap button.trCurrent span {
+  background: #245f53;
+  color: white;
+}
+.trStars {
+  gap: 4px;
+  margin-top: 11px;
+}
+.trStars i {
+  width: 13px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--track);
+}
+.trStars i[data-done="true"] {
+  background: var(--green);
+}
+.trMap button:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: 32px;
+  top: 50%;
+  border-top: 2px dashed var(--muted);
+  pointer-events: none;
+}
+@media (min-width: 1061px) {
+  .trMap button:nth-child(4) {
+    grid-area: 2/3;
+  }
+  .trMap button:nth-child(5) {
+    grid-area: 2/2;
+  }
+  .trMap button:nth-child(6) {
+    grid-area: 2/1;
+  }
+  .trMap button:nth-child(10) {
+    grid-area: 4/3;
+  }
+  .trMap button:nth-child(11) {
+    grid-area: 4/2;
+  }
+  .trMap button:nth-child(12) {
+    grid-area: 4/1;
+  }
+  .trMap button:nth-child(6n + 4):after,
+  .trMap button:nth-child(6n + 5):after {
+    left: auto;
+    right: 100%;
+  }
+  .trMap button:nth-child(3n):not(:last-child):after {
+    left: 50%;
+    top: 100%;
+    width: 0;
+    height: 32px;
+    border-left: 2px dashed var(--muted);
+    border-top: 0;
+  }
+}
+.trCard {
+  padding: clamp(16px, 3vw, 32px);
+  max-width: 840px;
+  width: 100%;
+  margin: auto;
+}
+.trCard progress {
+  margin: 0;
+}
+.trSentence {
+  font-weight: 600;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.55;
+}
+.trSentence button {
+  vertical-align: middle;
+  color: var(--green);
+}
+.trCard textarea,
+.trTiles button {
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+.trCard textarea {
+  resize: vertical;
+  line-height: 1.55;
+  width: 100%;
+}
+.trCard textarea:focus {
+  outline: 2px solid var(--green);
+}
+.trHint {
+  justify-self: start;
+  color: var(--green);
+}
+.trTiles {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.trTiles button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.trTiles button:not(:disabled):hover {
+  border-color: var(--green);
+}
+.trAnswer,
+.trNote {
+  padding: 14px;
+  background: var(--mint);
+  color: var(--green);
+  border-radius: 14px;
+}
+.trAnswer {
+  min-height: 75px;
+}
+.trNote {
+  line-height: 1.6;
+}
+.trNote svg {
+  flex: none;
+}
+.trFeedback {
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.trFeedback b,
+.trFeedback ins {
+  color: var(--green);
+}
+.trFeedback del,
+.trFeedback .trMiss {
+  color: var(--red);
+}
+.trDiff span {
+  display: inline-block;
+  padding: 6px 10px;
+  margin: 6px 5px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.trCard summary {
+  cursor: pointer;
+  padding-bottom: 12px;
+}
+@media (max-width: 1060px) {
+  .trTopics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .trMap {
+    grid-template-columns: 1fr;
+    gap: 23px;
+    width: min(100%, 630px);
+    margin: auto;
+  }
+  .trMap button {
+    width: 79%;
+    min-height: 90px;
+  }
+  .trMap button:nth-child(even) {
+    justify-self: end;
+  }
+  .trMap button:not(:last-child):after {
+    left: 64%;
+    top: 100%;
+    height: 23px;
+    width: 0;
+    border-left: 2px dashed var(--muted);
+    border-top: 0;
+  }
+  .trMap button:nth-child(even):not(:last-child):after {
+    left: 36%;
+  }
+}
+@media (max-width: 600px) {
+  .trTopics {
+    grid-template-columns: 1fr;
+  }
+  .trModes button {
+    font-size: 12px;
+  }
+  .trHero {
+    padding: 16px;
+  }
+  .trLine button {
+    font-size: 13px;
+  }
+  .trTiles button {
+    padding: 10px;
+  }
+  .trCard {
+    gap: 14px;
+  }
+  .trMap button {
+    width: 88%;
+  }
+  .trCard h2 {
+    font-size: 18px;
+  }
+}
