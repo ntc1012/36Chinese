@@ -11,11 +11,14 @@ import { apply, empty } from "../app/sync.mjs";
 import { stats } from "../app/stats.mjs";
 
 test("all topics support translation and reconstruction", () => {
-  assert.equal(topics.length, 12);
+  assert.equal(topics.length, 24);
   const ids = new Set();
+  const clips = new Set();
   for (const t of topics) {
     assert.equal(t.items.length, 5);
     for (const [i, l] of t.items.entries()) {
+      assert(!clips.has(l.zh), l.zh);
+      clips.add(l.zh);
       assert(l.pinyin && l.note && l.words.split(" ").length >= 3);
       for (const answer of [l.vi, ...l.alsoVi])
         assert(compare(l, "vi", answer.toUpperCase()).correct);
@@ -28,7 +31,7 @@ test("all topics support translation and reconstruction", () => {
       }
     }
   }
-  assert.equal(ids.size, 180);
+  assert.equal(ids.size, 360);
 });
 test("distinguish incorrect order, missing words and Vietnamese tones", () => {
   const q = topics[0].items[0];

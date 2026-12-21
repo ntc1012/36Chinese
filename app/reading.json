@@ -72,7 +72,45 @@
     "地方": ["dìfang", "Nơi, chỗ"],
     "光顾": ["guānggù", "Ghé mua hàng"],
     "下去": ["xiàqù", "Tiếp tục làm việc gì đó"],
-    "起初": ["qǐchū", "Ban đầu"]
+    "起初": ["qǐchū", "Ban đầu"],
+    "同桌": ["tóngzhuō", "Bạn cùng bàn"],
+    "星期五": ["xīngqīwǔ", "Thứ Sáu"],
+    "电影票": ["diànyǐngpiào", "Vé xem phim"],
+    "工作人员": ["gōngzuò rényuán", "Nhân viên"],
+    "运动鞋": ["yùndòngxié", "Giày thể thao"],
+    "商家": ["shāngjiā", "Nhà bán hàng"],
+    "发货": ["fāhuò", "Gửi hàng đi"],
+    "午休": ["wǔxiū", "Nghỉ trưa"],
+    "会议室": ["huìyìshì", "Phòng họp"],
+    "第一次": ["dì yī cì", "Lần đầu tiên"],
+    "订货": ["dìnghuò", "Đặt hàng"],
+    "浇水": ["jiāoshuǐ", "Tưới nước"],
+    "约好": ["yuēhǎo", "Hẹn trước, thống nhất với nhau"],
+    "菜园": ["càiyuán", "Vườn rau"],
+    "客服": ["kèfú", "Bộ phận chăm sóc khách hàng"],
+    "摊主": ["tānzhǔ", "Chủ sạp"],
+    "食材": ["shícái", "Nguyên liệu nấu ăn"],
+    "归为": ["guīwéi", "Xếp vào nhóm"],
+    "利用率": ["lìyònglǜ", "Tỷ lệ sử dụng"],
+    "闲聊": ["xiánliáo", "Tán gẫu"],
+    "有时": ["yǒushí", "Đôi khi"],
+    "杂志社": ["zázhìshè", "Tòa soạn tạp chí"],
+    "稿件": ["gǎojiàn", "Bản thảo"],
+    "隐去": ["yǐnqù", "Ẩn đi"],
+    "给出": ["gěichū", "Đưa ra"],
+    "把": ["bǎ", "Lượng từ cho đồ có tay cầm như ô"],
+    "热": ["rè", "Hâm nóng"],
+    "使得": ["shǐde", "Khiến cho"],
+    "hsk30-b5-0036": ["biānji", "Biên tập viên"],
+    "种": ["zhǒng", "Loại, kiểu"],
+    "户": ["hù", "Hộ gia đình"],
+    "较": ["jiào", "Tương đối, hơn"],
+    "配": ["pèi", "Kèm theo"],
+    "深": ["shēn", "Đậm, sẫm màu"],
+    "原来": ["yuánlái", "Ban đầu"],
+    "分布": ["fēnbù", "Sự phân bố"],
+    "极": ["jí", "Cực kỳ"],
+    "项": ["xiàng", "Lượng từ cho biện pháp, hạng mục"]
   },
   "data": [
     {
@@ -141,6 +179,76 @@
         {
           "ask": "Mèo nhỏ ăn gì?",
           "options": ["米饭", "鱼", "苹果"],
+          "key": 1,
+          "evidence": 3
+        }
+      ]
+    },
+    {
+      "id": "breakfast",
+      "level": "1",
+      "title": "早饭",
+      "vi": "Bữa sáng",
+      "lines": [
+        ["今天 早上 我 六 点 起床 。", "Sáng nay tôi dậy lúc sáu giờ."],
+        ["妈妈 还 在 睡觉 。", "Mẹ vẫn đang ngủ."],
+        ["我 和 爸爸 一起 做 早饭 。", "Tôi cùng bố làm bữa sáng."],
+        ["爸爸 煮 鸡蛋 ， 我 热 牛奶 。", "Bố luộc trứng, tôi hâm sữa."]
+      ],
+      "quiz": [
+        {
+          "ask": "Tôi dậy lúc mấy giờ?",
+          "options": ["七点", "六点", "八点"],
+          "key": 1,
+          "evidence": 0
+        },
+        {
+          "ask": "Ai vẫn đang ngủ?",
+          "options": ["妈妈", "我", "爸爸"],
+          "key": 0,
+          "evidence": 1
+        },
+        {
+          "ask": "Tôi hâm gì?",
+          "options": ["水", "茶", "牛奶"],
+          "key": 2,
+          "evidence": 3
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "level": "1",
+      "title": "谁的书",
+      "vi": "Sách của ai?",
+      "lines": [
+        ["桌子 上 有 三 本 书 。", "Trên bàn có ba cuốn sách."],
+        [
+          "两 本 是 我 的 ， 一 本 是 哥哥 的 。",
+          "Hai cuốn là của tôi, một cuốn là của anh trai."
+        ],
+        ["哥哥 今天 不 在 家 。", "Hôm nay anh trai không ở nhà."],
+        [
+          "我 hsk30-b3-0007 他 的 书 放 在 他 的 房间 里 。",
+          "Tôi đặt sách của anh vào phòng anh."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "Trên bàn có mấy cuốn sách?",
+          "options": ["三本", "两本", "一本"],
+          "key": 0,
+          "evidence": 0
+        },
+        {
+          "ask": "Anh trai có mấy cuốn trên bàn?",
+          "options": ["三本", "两本", "一本"],
+          "key": 2,
+          "evidence": 1
+        },
+        {
+          "ask": "Tôi mang sách của anh đến đâu?",
+          "options": ["学校", "哥哥的房间", "我的房间"],
           "key": 1,
           "evidence": 3
         }
@@ -227,6 +335,94 @@
           "ask": "最后买了什么？",
           "options": ["衣服", "书", "音乐会的票"],
           "key": 2,
+          "evidence": 3
+        }
+      ]
+    },
+    {
+      "id": "umbrella",
+      "level": "2",
+      "title": "两把伞",
+      "vi": "Hai chiếc ô",
+      "lines": [
+        [
+          "早上 出门 的 时候 ， 天气 很 好 。",
+          "Lúc ra ngoài buổi sáng, trời rất đẹp."
+        ],
+        [
+          "妈妈 说 下午 会 下雨 ， 让 我 带 伞 。",
+          "Mẹ bảo chiều sẽ mưa và dặn tôi mang ô."
+        ],
+        [
+          "我 知道 同桌 没有 伞 ， 就 带 了 两 把 。",
+          "Biết bạn cùng bàn không có ô, tôi liền mang hai chiếc."
+        ],
+        [
+          "放学 时 真 的 下雨 了 ， 我们 一 人 一 把 。",
+          "Tan học trời mưa thật, mỗi đứa có một chiếc."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "早上天气怎么样？",
+          "options": ["下雪", "下雨", "很好"],
+          "key": 2,
+          "evidence": 0
+        },
+        {
+          "ask": "谁提醒我带伞？",
+          "options": ["妈妈", "同桌", "老师"],
+          "key": 0,
+          "evidence": 1
+        },
+        {
+          "ask": "为什么带两把伞？",
+          "options": ["伞太小", "同桌没有伞", "妈妈忘了带伞"],
+          "key": 1,
+          "evidence": 2
+        }
+      ]
+    },
+    {
+      "id": "train",
+      "level": "2",
+      "title": "去看奶奶",
+      "vi": "Đi thăm bà nội",
+      "lines": [
+        [
+          "星期五 晚上 ， 我 和 妹妹 坐 火车 去 看 奶奶 。",
+          "Tối thứ Sáu, tôi và em gái đi tàu hỏa thăm bà nội."
+        ],
+        [
+          "从 我们 家 到 奶奶 家 要 两 个 小时 。",
+          "Từ nhà chúng tôi đến nhà bà mất hai tiếng."
+        ],
+        [
+          "我们 到 的 时候 ， 奶奶 正 在 做 饭 。",
+          "Khi chúng tôi đến, bà đang nấu cơm."
+        ],
+        [
+          "她 做 了 妹妹 最 喜欢 的 饺子 。",
+          "Bà làm món sủi cảo mà em gái thích nhất."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "我们怎么去看奶奶？",
+          "options": ["坐飞机", "坐火车", "坐汽车"],
+          "key": 1,
+          "evidence": 0
+        },
+        {
+          "ask": "路上要多长时间？",
+          "options": ["两天", "一个小时", "两个小时"],
+          "key": 2,
+          "evidence": 1
+        },
+        {
+          "ask": "妹妹最喜欢吃什么？",
+          "options": ["饺子", "面包", "米饭"],
+          "key": 0,
           "evidence": 3
         }
       ]
@@ -320,6 +516,94 @@
       ]
     },
     {
+      "id": "ticket",
+      "level": "3",
+      "title": "电影票",
+      "vi": "Vé xem phim",
+      "lines": [
+        [
+          "朋友 送 给 我 两 张 电影票 ， 我 请 弟弟 一起 去 看 。",
+          "Bạn tặng tôi hai vé xem phim, tôi rủ em trai đi cùng."
+        ],
+        [
+          "我们 以为 电影 八 点 开始 ， 七 点 半 就 到 了 电影院 。",
+          "Tưởng phim bắt đầu lúc tám giờ, chúng tôi đến rạp từ bảy rưỡi."
+        ],
+        [
+          "工作人员 看 了 看 票 ， 笑 着 说 我们 来 早 了 一 天 。",
+          "Nhân viên xem vé rồi cười bảo chúng tôi đến sớm một ngày."
+        ],
+        [
+          "我们 只好 先 去 附近 的 书店 ， 第 二 天 再 来 看 电影 。",
+          "Chúng tôi đành tới nhà sách gần đó trước, hôm sau mới quay lại xem phim."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "谁送的票？",
+          "options": ["朋友", "弟弟", "工作人员"],
+          "key": 0,
+          "evidence": 0
+        },
+        {
+          "ask": "他们几点到电影院？",
+          "options": ["八点", "七点半", "六点半"],
+          "key": 1,
+          "evidence": 1
+        },
+        {
+          "ask": "他们弄错了什么？",
+          "options": ["电影院", "座位", "日期"],
+          "key": 2,
+          "evidence": 2
+        }
+      ]
+    },
+    {
+      "id": "moving",
+      "level": "3",
+      "title": "新家",
+      "vi": "Nhà mới",
+      "lines": [
+        [
+          "上 个 月 我 搬 到 了 地铁站 附近 。",
+          "Tháng trước tôi chuyển tới gần ga tàu điện ngầm."
+        ],
+        [
+          "新 房子 比 以前 的 小 ， 房租 也 贵 一点儿 。",
+          "Nhà mới nhỏ hơn nhà cũ, tiền thuê cũng đắt hơn chút."
+        ],
+        [
+          "不过 ， 以前 我 每 天 坐 车 上班 要 一 个 小时 ， 现在 只 需要 十 分钟 。",
+          "Nhưng trước kia mỗi ngày tôi đi xe đến chỗ làm mất một tiếng, giờ chỉ mất mười phút."
+        ],
+        [
+          "我 可以 用 hsk30-b2-0482 下来 的 时间 做 早饭 ， 还 可以 多 睡 一会儿 。",
+          "Tôi có thể dùng thời gian tiết kiệm được để làm bữa sáng và ngủ thêm một lát."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "新家在哪儿？",
+          "options": ["学校附近", "公司楼上", "地铁站附近"],
+          "key": 2,
+          "evidence": 0
+        },
+        {
+          "ask": "新房子有什么特点？",
+          "options": ["更小也更贵", "更大也更贵", "更大也更便宜"],
+          "key": 0,
+          "evidence": 1
+        },
+        {
+          "ask": "现在上班路上要多久？",
+          "options": ["一个小时", "十分钟", "半个小时"],
+          "key": 1,
+          "evidence": 2
+        }
+      ]
+    },
+    {
       "id": "shop",
       "level": "4",
       "title": "晚一点关门",
@@ -408,6 +692,94 @@
       ]
     },
     {
+      "id": "parcel",
+      "level": "4",
+      "title": "迟到的包裹",
+      "vi": "Kiện hàng đến muộn",
+      "lines": [
+        [
+          "我 在 网上 给 父亲 买 了 一 双 运动鞋 ， 希望 能 在 他 生日 前 送 到 。",
+          "Tôi mua giày thể thao trên mạng cho bố, mong hàng đến trước sinh nhật bố."
+        ],
+        [
+          "商家 很 快 就 发货 了 ， 可是 三 天 后 包裹 还 在 原来 的 城市 。",
+          "Cửa hàng gửi hàng rất nhanh, nhưng ba ngày sau kiện hàng vẫn ở thành phố ban đầu."
+        ],
+        [
+          "我 联系 了 快递 公司 ， 才 知道 自己 hsk30-b3-0007 地址 写 错 了 。",
+          "Liên hệ với công ty chuyển phát tôi mới biết mình ghi sai địa chỉ."
+        ],
+        [
+          "虽然 鞋 晚 到 了 两 天 ， 父亲 却 说 大小 正 合适 ， 每 天 都 穿 着 它们 散步 。",
+          "Dù giày đến muộn hai ngày, bố bảo rất vừa và ngày nào cũng mang đi dạo."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "作者买鞋是为了什么？",
+          "options": ["参加比赛", "送生日礼物", "自己散步"],
+          "key": 1,
+          "evidence": 0
+        },
+        {
+          "ask": "包裹为什么迟到？",
+          "options": ["商家没货", "天气不好", "地址写错了"],
+          "key": 2,
+          "evidence": 2
+        },
+        {
+          "ask": "父亲觉得鞋怎么样？",
+          "options": ["大小合适", "太小", "太大"],
+          "key": 0,
+          "evidence": 3
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "level": "4",
+      "title": "午休时间",
+      "vi": "Giờ nghỉ trưa",
+      "lines": [
+        [
+          "公司 搬 到 新 办公室 后 ， 大家 hsk30-b2-0145 午休 时间 有 了 不同 的 意见 。",
+          "Sau khi chuyển văn phòng, mọi người có ý kiến khác nhau về giờ nghỉ trưa."
+        ],
+        [
+          "有的 同事 想 安静 地 睡 一会儿 ， 有的 同事 却 喜欢 一边 喝 咖啡 一边 聊天 。",
+          "Có người muốn yên tĩnh chợp mắt, người khác lại thích vừa uống cà phê vừa trò chuyện."
+        ],
+        [
+          "经理 没有 要求 大家 保持 安静 ， 而是 决定 中午 开放 小 会议室 ， 让 大家 去 那里 聊天 。",
+          "Quản lý không yêu cầu mọi người giữ yên lặng mà mở phòng họp nhỏ vào buổi trưa để mọi người tới đó nói chuyện."
+        ],
+        [
+          "这样 ， 想 休息 的 人 和 想 交流 的 人 都 满意 了 。",
+          "Như vậy cả người muốn nghỉ lẫn người muốn trò chuyện đều hài lòng."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "大家对什么有不同意见？",
+          "options": ["午休", "工资", "上班时间"],
+          "key": 0,
+          "evidence": 0
+        },
+        {
+          "ask": "经理让大家去哪里聊天？",
+          "options": ["咖啡店", "小会议室", "走廊"],
+          "key": 1,
+          "evidence": 2
+        },
+        {
+          "ask": "结果怎么样？",
+          "options": ["没人睡觉", "没人聊天", "双方都满意"],
+          "key": 2,
+          "evidence": 3
+        }
+      ]
+    },
+    {
       "id": "repair",
       "level": "5",
       "title": "修理的价值",
@@ -490,6 +862,94 @@
         {
           "ask": "谁从新地图中受益？",
           "options": ["游客和小店", "只有学生", "只有车站"],
+          "key": 0,
+          "evidence": 3
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "level": "5",
+      "title": "颜色的差别",
+      "vi": "Sự khác biệt về màu sắc",
+      "lines": [
+        [
+          "第一次 向 这 hsk30-b2-0257 工厂 订货 时 ， 我们 只 根据 照片 选择 了 一 种 蓝色 。",
+          "Lần đầu đặt hàng ở nhà máy này, chúng tôi chỉ dựa vào ảnh để chọn một màu xanh lam."
+        ],
+        [
+          "收到 货 后 ， 我们 发现 实际 的 颜色 比 照片 上 的 深 hsk30-b2-0118 多 。",
+          "Nhận hàng rồi chúng tôi thấy màu thực tế đậm hơn trên ảnh nhiều."
+        ],
+        [
+          "工厂 解释 说 ， 拍照 时 的 光线 和 手机 屏幕 都 可能 影响 颜色 的 显示 。",
+          "Nhà máy giải thích ánh sáng lúc chụp và màn hình điện thoại đều có thể ảnh hưởng đến màu hiển thị."
+        ],
+        [
+          "从 那 以后 ， 每 次 大量 订货 之前 ， 我们 都 会 先 请 工厂 寄 来 样品 ， 确认 后 再 生产 。",
+          "Từ đó mỗi khi đặt số lượng lớn, chúng tôi đều yêu cầu nhà máy gửi mẫu trước, xác nhận xong mới sản xuất."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "第一次选颜色时参考了什么？",
+          "options": ["样品", "客户意见", "照片"],
+          "key": 2,
+          "evidence": 0
+        },
+        {
+          "ask": "实际颜色怎么样？",
+          "options": ["更深", "更浅", "完全一样"],
+          "key": 0,
+          "evidence": 1
+        },
+        {
+          "ask": "后来怎样减少误差？",
+          "options": ["换手机", "先确认样品", "只买白色"],
+          "key": 1,
+          "evidence": 3
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "level": "5",
+      "title": "屋顶上的菜园",
+      "vi": "Vườn rau trên mái",
+      "lines": [
+        [
+          "刚 开始 ， 楼 里 的 居民 都 很 支持 在 屋顶 上 hsk30-b4-0964 菜 ， 可是 没有 人 愿意 每 天 上楼 浇水 。",
+          "Ban đầu cư dân đều ủng hộ trồng rau trên mái, nhưng chẳng ai muốn ngày nào cũng lên tưới."
+        ],
+        [
+          "有人 建议 请 工人 来 管理 ， 大家 又 觉得 费用 太 高 。",
+          "Có người đề nghị thuê người chăm, mọi người lại thấy chi phí quá cao."
+        ],
+        [
+          "最后 ， 十 四 户 人家 约好 轮流 照顾 菜园 ， 每 户 每 两 周 只 需要 负责 一 天 。",
+          "Cuối cùng mười bốn hộ thống nhất luân phiên chăm vườn, mỗi hộ chỉ phụ trách một ngày trong hai tuần."
+        ],
+        [
+          "收获 的 时候 ， 孩子 们 也 来 帮忙 ， 平时 很 少 见面 的 邻居 因此 熟悉 了 起来 。",
+          "Đến mùa thu hoạch, trẻ em cũng đến phụ, nhờ vậy những người hàng xóm ít gặp nhau dần quen thân."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "起初最大的困难是什么？",
+          "options": ["屋顶太小", "没人愿意天天浇水", "没有种子"],
+          "key": 1,
+          "evidence": 0
+        },
+        {
+          "ask": "每户多久负责一天？",
+          "options": ["每天", "每月", "每两周"],
+          "key": 2,
+          "evidence": 2
+        },
+        {
+          "ask": "除了收获蔬菜，还有什么变化？",
+          "options": ["邻居更熟悉了", "费用更高了", "孩子不再上楼"],
           "key": 0,
           "evidence": 3
         }
@@ -584,6 +1044,94 @@
       ]
     },
     {
+      "id": "labels",
+      "level": "6",
+      "title": "看不懂的说明书",
+      "vi": "Tờ hướng dẫn khó hiểu",
+      "lines": [
+        [
+          "一 hsk30-b2-0257 公司 推出 新 的 洗衣机 后 ， 客服 部门 经常 接到 电话 ， 询问 如何 使用 最 基本 的 功能 。",
+          "Sau khi công ty ra mắt máy giặt mới, bộ phận chăm sóc khách hàng thường nhận cuộc gọi hỏi cách dùng những chức năng cơ bản nhất."
+        ],
+        [
+          "工程师 感到 困惑 ， 因为 说明书 里 不仅 有 详细 的 文字 ， 还 配 了 清楚 的 图片 。",
+          "Các kỹ sư bối rối vì sách hướng dẫn có cả mô tả chi tiết lẫn hình rõ ràng."
+        ],
+        [
+          "直到 他们 邀请 用户 现场 操作 ， 才 发现 用户 习惯 按 任务 找 答案 ， 而 说明书 是 按 零件 名称 编写 的 。",
+          "Mãi khi mời người dùng thao tác trực tiếp, họ mới thấy người dùng tìm theo việc cần làm, còn tài liệu lại được viết theo tên linh kiện."
+        ],
+        [
+          "公司 没有 增加 内容 ， 只 调整 了 目录 的 顺序 和 标题 ， 咨询 电话 就 明显 减少 了 。",
+          "Công ty không thêm nội dung, chỉ chỉnh thứ tự và tiêu đề trong mục lục mà số cuộc gọi hỏi cách dùng giảm hẳn."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "用户常问什么？",
+          "options": ["基本功能怎么用", "价格会不会下降", "哪里可以买到"],
+          "key": 0,
+          "evidence": 0
+        },
+        {
+          "ask": "问题的根源是什么？",
+          "options": ["图片不足", "信息组织方式不符合使用习惯", "零件损坏"],
+          "key": 1,
+          "evidence": 2
+        },
+        {
+          "ask": "公司采取了什么措施？",
+          "options": ["增加图片", "更换零件", "修改目录"],
+          "key": 2,
+          "evidence": 3
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "level": "6",
+      "title": "最后半小时",
+      "vi": "Nửa giờ cuối",
+      "lines": [
+        [
+          "市场 即将 关门 时 ， 不少 摊主 会 降低 价格 ， 尽快 卖 掉 剩 下 的 蔬菜 。",
+          "Khi chợ sắp đóng cửa, nhiều chủ sạp hạ giá để bán nhanh rau còn lại."
+        ],
+        [
+          "一 位 摊主 却 发现 ， 如果 每 天 都 在 固定 时间 降价 ， 一部分 老 顾客 就 会 故意 推迟 买 菜 的 时间 。",
+          "Một chủ sạp nhận ra nếu ngày nào cũng hạ giá đúng giờ, một số khách quen sẽ chủ động đi mua rau muộn hơn."
+        ],
+        [
+          "于是 ， 他 改为 hsk30-b3-0007 不同 的 蔬菜 搭配 在 一起 ， 按 较 低 的 价格 整 包 出售 ， 但 不 允许 挑选 。",
+          "Vì thế ông chuyển sang phối nhiều loại rau thành gói, bán cả gói với giá thấp hơn nhưng không cho chọn."
+        ],
+        [
+          "这样 既 减少 了 浪费 ， 也 让 需要 特定 食材 的 顾客 仍然 愿意 早 一点儿 来 。",
+          "Cách này vừa giảm lãng phí vừa khiến khách cần nguyên liệu cụ thể vẫn sẵn lòng tới sớm."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "定时降价改变了什么？",
+          "options": ["蔬菜的味道", "市场的位置", "部分顾客买菜的时间"],
+          "key": 2,
+          "evidence": 1
+        },
+        {
+          "ask": "新办法有什么限制？",
+          "options": ["不能挑选", "必须提前付款", "只能买一种菜"],
+          "key": 0,
+          "evidence": 2
+        },
+        {
+          "ask": "谁还愿意早点来？",
+          "options": ["只看价格的人", "需要特定食材的人", "不买菜的人"],
+          "key": 1,
+          "evidence": 3
+        }
+      ]
+    },
+    {
       "id": "museum",
       "level": "7-9",
       "title": "展柜之外",
@@ -671,6 +1219,102 @@
           "ask": "馆方最终如何调整？",
           "options": ["彻底放弃统计", "结合多种信息", "只购买热门读物"],
           "key": 1,
+          "evidence": 3
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "level": "7-9",
+      "title": "地图上的空白",
+      "vi": "Khoảng trống trên bản đồ",
+      "lines": [
+        [
+          "一 群 学生 试图 通过 分析 手机 定位 数据 ， 描绘 老 城区 居民 日常 活动 的 空间 分布 。",
+          "Một nhóm sinh viên thử phân tích dữ liệu định vị điện thoại để mô tả phân bố không gian hoạt động thường ngày của cư dân phố cổ."
+        ],
+        [
+          "地图 上 有 几 处 几乎 没有 记录 的 空白 ， 他们 原本 打算 将 这些 区域 归为 利用率 极 低 的 公共 空间 。",
+          "Bản đồ có vài khoảng trắng gần như không có bản ghi, họ định xếp chúng vào nhóm không gian công cộng ít được sử dụng."
+        ],
+        [
+          "然而 ， 实地 调查 表明 ， 那里 聚集 着 许多 习惯 出门 不 带 手机 的 老人 ， 他们 或 下棋 ， 或 闲聊 。",
+          "Nhưng khảo sát thực địa cho thấy nhiều người cao tuổi có thói quen ra ngoài không mang điện thoại tụ tập ở đó để đánh cờ hoặc tán gẫu."
+        ],
+        [
+          "学生 们 终于 意识 到 ， 数据 的 缺失 有时 反映 的 是 采集 方式 的 局限 ， 而 非 活动 本身 的 缺失 。",
+          "Cuối cùng nhóm sinh viên hiểu ra rằng dữ liệu bị thiếu đôi khi phản ánh hạn chế của cách thu thập chứ không phải sự vắng mặt của hoạt động."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "最初的判断依据是什么？",
+          "options": ["手机定位记录", "居民访谈", "历史照片"],
+          "key": 0,
+          "evidence": 0
+        },
+        {
+          "ask": "为什么老人的活动不容易被记录？",
+          "options": ["他们很少出门", "他们常不带手机", "他们拒绝下棋"],
+          "key": 1,
+          "evidence": 2
+        },
+        {
+          "ask": "这项调查说明了什么？",
+          "options": [
+            "地图没有用途",
+            "空白一定意味着闲置",
+            "需要考虑数据采集的局限"
+          ],
+          "key": 2,
+          "evidence": 3
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "level": "7-9",
+      "title": "匿名评审",
+      "vi": "Phản biện ẩn danh",
+      "lines": [
+        [
+          "为了 避免 作者 的 名气 影响 判断 ， 杂志社 在 评审 稿件 时 隐去 了 作者 的 姓名 和 所在 单位 。",
+          "Để danh tiếng tác giả không ảnh hưởng đến nhận định, tòa soạn ẩn tên và cơ quan của người viết khi thẩm định bản thảo."
+        ],
+        [
+          "然而 ， 在 研究 领域 十分 狭窄 的 情况 下 ， 评审 专家 仍 有 可能 根据 引用 的 文献 和 独特 的 写作 风格 推测 出 作者 的 身份 。",
+          "Tuy nhiên, trong lĩnh vực nghiên cứu rất hẹp, chuyên gia vẫn có thể đoán ra tác giả nhờ tài liệu trích dẫn và văn phong đặc trưng."
+        ],
+        [
+          "hsk30-b5-0036 因此 要求 专家 在 给出 结论 的 同时 ， 明确 指出 支持 hsk30-b79-1233 结论 的 具体 证据 ， 并 说明 推理 过程 。",
+          "Vì thế biên tập viên yêu cầu chuyên gia khi đưa ra kết luận cũng phải chỉ rõ bằng chứng cụ thể và trình bày quá trình suy luận."
+        ],
+        [
+          "这 项 措施 hsk30-b4-0051 不 保证 判断 完全 客观 ， 却 使得 原本 难以 察觉 的 偏见 更 容易 受到 质疑 。",
+          "Biện pháp này không đảm bảo nhận định hoàn toàn khách quan, nhưng khiến những thiên kiến vốn khó nhận ra dễ bị chất vấn hơn."
+        ]
+      ],
+      "quiz": [
+        {
+          "ask": "隐去姓名的初衷是什么？",
+          "options": ["节省篇幅", "减少名气的影响", "保护写作风格"],
+          "key": 1,
+          "evidence": 0
+        },
+        {
+          "ask": "专家可能通过什么推测作者身份？",
+          "options": ["邮寄地址", "稿件价格", "引文和文风"],
+          "key": 2,
+          "evidence": 1
+        },
+        {
+          "ask": "要求说明推理过程有何意义？",
+          "options": [
+            "便于发现并质疑偏见",
+            "保证所有结论正确",
+            "完全取代匿名评审"
+          ],
+          "key": 0,
           "evidence": 3
         }
       ]

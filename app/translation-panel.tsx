@@ -90,7 +90,10 @@ export default function Translation(props: Props) {
       </div>
       <div className="trLine">
         <div>
-          <b>{completed} / 60 câu đúng</b>
+          <b>
+            {completed} / {topics.reduce((sum, t) => sum + t.items.length, 0)}{" "}
+            câu đúng
+          </b>
           <small>{directions[mode]} · 5 XP mỗi câu đúng lần đầu</small>
         </div>
         <button onClick={() => browse(!free)}>

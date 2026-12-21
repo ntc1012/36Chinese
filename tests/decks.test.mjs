@@ -10,7 +10,7 @@ const base = indexWords(
   words,
 );
 test("all topic cards resolve by sense", () => {
-  assert.equal(topics.length, 16);
+  assert.equal(topics.length, 32);
   for (const d of topics) {
     assert.equal(Object.keys(d.items).length, 12);
     for (const k of Object.keys(d.items)) assert(base.byId.has(k), k);

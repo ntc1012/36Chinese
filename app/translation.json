@@ -804,5 +804,629 @@
         "note": "后 đặt sau sự việc xảy ra trước. 立即 bổ nghĩa cho 发货."
       }
     ]
+  },
+  {
+    "id": "rent",
+    "glyph": "租",
+    "title": "Thuê nhà",
+    "items": [
+      {
+        "words": "这套 房子 有 几个 房间",
+        "pinyin": "Zhè tào fángzi yǒu jǐ ge fángjiān?",
+        "vi": "Căn nhà này có mấy phòng?",
+        "zh": "这套房子有几个房间？",
+        "alsoZh": ["这套房有几个房间"],
+        "alsoVi": ["Nhà này có bao nhiêu phòng?"],
+        "note": "套 đếm cả căn nhà, 个 đếm từng phòng."
+      },
+      {
+        "words": "房租 包括 水电费 吗",
+        "pinyin": "Fángzū bāokuò shuǐdiànfèi ma?",
+        "vi": "Tiền thuê nhà đã bao gồm tiền điện nước chưa?",
+        "zh": "房租包括水电费吗？",
+        "alsoZh": ["房租包含水电费吗"],
+        "alsoVi": ["Tiền nhà có bao gồm điện nước không?"],
+        "note": "包括 diễn đạt khoản đã tính trong giá."
+      },
+      {
+        "words": "我 想 先 看看 房子",
+        "pinyin": "Wǒ xiǎng xiān kànkan fángzi.",
+        "vi": "Tôi muốn xem nhà trước.",
+        "zh": "我想先看看房子。",
+        "alsoZh": ["我想先看房"],
+        "alsoVi": ["Mình muốn xem nhà trước."],
+        "note": "先 đứng trước hành động làm trước."
+      },
+      {
+        "words": "这里 离 地铁站 远 吗",
+        "pinyin": "Zhèlǐ lí dìtiězhàn yuǎn ma?",
+        "vi": "Từ đây đến ga tàu điện ngầm có xa không?",
+        "zh": "这里离地铁站远吗？",
+        "alsoZh": ["这儿离地铁站远吗"],
+        "alsoVi": ["Ở đây có xa ga tàu điện ngầm không?"],
+        "note": "A 离 B 远 hỏi khoảng cách giữa hai nơi."
+      },
+      {
+        "words": "下个月 可以 搬进来 吗",
+        "pinyin": "Xià ge yuè kěyǐ bān jìnlai ma?",
+        "vi": "Tháng sau có thể dọn vào không?",
+        "zh": "下个月可以搬进来吗？",
+        "alsoZh": ["我下个月可以搬进来吗"],
+        "alsoVi": ["Tháng tới tôi có thể chuyển vào không?"],
+        "note": "进来 chỉ hướng vào phía người nói."
+      }
+    ]
+  },
+  {
+    "id": "kitchen",
+    "glyph": "厨",
+    "title": "Trong bếp",
+    "items": [
+      {
+        "words": "冰箱 里 还有 鸡蛋 吗",
+        "pinyin": "Bīngxiāng lǐ hái yǒu jīdàn ma?",
+        "vi": "Trong tủ lạnh còn trứng gà không?",
+        "zh": "冰箱里还有鸡蛋吗？",
+        "alsoZh": ["冰箱里还有没有鸡蛋"],
+        "alsoVi": ["Tủ lạnh còn trứng không?"],
+        "note": "里 chỉ vị trí bên trong."
+      },
+      {
+        "words": "请 把 土豆 切成 小块",
+        "pinyin": "Qǐng bǎ tǔdòu qiē chéng xiǎo kuài.",
+        "vi": "Hãy cắt khoai tây thành miếng nhỏ.",
+        "zh": "请把土豆切成小块。",
+        "alsoZh": ["请把土豆切成小块儿"],
+        "alsoVi": ["Vui lòng cắt khoai tây thành từng miếng nhỏ."],
+        "note": "切成 nêu kết quả sau khi cắt."
+      },
+      {
+        "words": "我 来 洗菜 吧",
+        "pinyin": "Wǒ lái xǐ cài ba.",
+        "vi": "Để tôi rửa rau nhé.",
+        "zh": "我来洗菜吧。",
+        "alsoZh": ["让我来洗菜吧"],
+        "alsoVi": ["Để mình rửa rau cho."],
+        "note": "我来 dùng khi xung phong làm việc gì."
+      },
+      {
+        "words": "汤 里 别 放 太多 盐",
+        "pinyin": "Tāng lǐ bié fàng tài duō yán.",
+        "vi": "Đừng cho quá nhiều muối vào canh.",
+        "zh": "汤里别放太多盐。",
+        "alsoZh": ["别在汤里放太多盐"],
+        "alsoVi": ["Đừng bỏ quá nhiều muối vào súp."],
+        "note": "别 đứng trước động từ để nhắc đừng làm."
+      },
+      {
+        "words": "饭 已经 做好 了",
+        "pinyin": "Fàn yǐjīng zuò hǎo le.",
+        "vi": "Cơm đã nấu xong rồi.",
+        "zh": "饭已经做好了。",
+        "alsoZh": ["饭已经做完了"],
+        "alsoVi": ["Cơm đã làm xong."],
+        "note": "好 sau 做 cho biết việc đã hoàn tất."
+      }
+    ]
+  },
+  {
+    "id": "weather",
+    "glyph": "雨",
+    "title": "Thời tiết và kế hoạch",
+    "items": [
+      {
+        "words": "明天 会 下雨 吗",
+        "pinyin": "Míngtiān huì xià yǔ ma?",
+        "vi": "Ngày mai trời sẽ mưa không?",
+        "zh": "明天会下雨吗？",
+        "alsoZh": ["明天会不会下雨"],
+        "alsoVi": ["Mai có mưa không?"],
+        "note": "会 chỉ dự đoán về tương lai."
+      },
+      {
+        "words": "今天 比 昨天 冷 多了",
+        "pinyin": "Jīntiān bǐ zuótiān lěng duō le.",
+        "vi": "Hôm nay lạnh hơn hôm qua nhiều.",
+        "zh": "今天比昨天冷多了。",
+        "alsoZh": ["今天比昨天冷得多"],
+        "alsoVi": ["Hôm nay lạnh hơn hôm qua rất nhiều."],
+        "note": "多了 nhấn mạnh mức chênh lệch."
+      },
+      {
+        "words": "出门 前 记得 带 伞",
+        "pinyin": "Chūmén qián jìde dài sǎn.",
+        "vi": "Trước khi ra ngoài nhớ mang ô.",
+        "zh": "出门前记得带伞。",
+        "alsoZh": ["出门之前记得带伞"],
+        "alsoVi": ["Nhớ mang dù trước khi ra ngoài."],
+        "note": "Đặt 前 sau hành động làm mốc thời gian."
+      },
+      {
+        "words": "雨 停了 再 走 吧",
+        "pinyin": "Yǔ tíng le zài zǒu ba.",
+        "vi": "Đợi mưa tạnh rồi đi nhé.",
+        "zh": "雨停了再走吧。",
+        "alsoZh": ["等雨停了再走吧"],
+        "alsoVi": ["Mưa tạnh rồi hãy đi."],
+        "note": "再 đánh dấu việc thực hiện sau."
+      },
+      {
+        "words": "我们 改天 再 去 爬山 吧",
+        "pinyin": "Wǒmen gǎitiān zài qù pá shān ba.",
+        "vi": "Hôm khác chúng ta đi leo núi nhé.",
+        "zh": "我们改天再去爬山吧。",
+        "alsoZh": ["改天我们再去爬山吧"],
+        "alsoVi": ["Để hôm khác mình đi leo núi nhé."],
+        "note": "改天 chỉ một hôm khác chưa xác định."
+      }
+    ]
+  },
+  {
+    "id": "rail",
+    "glyph": "铁",
+    "title": "Đi tàu cao tốc",
+    "items": [
+      {
+        "words": "我 想 买 一张 去 上海 的 票",
+        "pinyin": "Wǒ xiǎng mǎi yì zhāng qù Shànghǎi de piào.",
+        "vi": "Tôi muốn mua một vé đi Thượng Hải.",
+        "zh": "我想买一张去上海的票。",
+        "alsoZh": ["我想买一张到上海的票"],
+        "alsoVi": ["Tôi muốn mua vé đi Thượng Hải."],
+        "note": "去上海的 bổ nghĩa cho 票."
+      },
+      {
+        "words": "最早 的 车 几点 开",
+        "pinyin": "Zuì zǎo de chē jǐ diǎn kāi?",
+        "vi": "Chuyến tàu sớm nhất khởi hành lúc mấy giờ?",
+        "zh": "最早的车几点开？",
+        "alsoZh": ["最早的车几点出发"],
+        "alsoVi": ["Chuyến sớm nhất mấy giờ chạy?"],
+        "note": "最 đứng trước tính từ để chỉ mức cao nhất."
+      },
+      {
+        "words": "请问 在 哪儿 检票",
+        "pinyin": "Qǐngwèn zài nǎr jiǎn piào?",
+        "vi": "Xin hỏi kiểm vé ở đâu?",
+        "zh": "请问在哪儿检票？",
+        "alsoZh": ["请问在哪里检票"],
+        "alsoVi": ["Cho hỏi soát vé ở đâu?"],
+        "note": "在 đặt trước nơi diễn ra hoạt động."
+      },
+      {
+        "words": "这个 座位 有 人 吗",
+        "pinyin": "Zhège zuòwèi yǒu rén ma?",
+        "vi": "Chỗ này có người ngồi chưa?",
+        "zh": "这个座位有人吗？",
+        "alsoZh": ["这个位子有人吗"],
+        "alsoVi": ["Ghế này có ai ngồi không?"],
+        "note": "有人 hỏi chỗ đã có người hay chưa."
+      },
+      {
+        "words": "到站 以后 请 提醒 我",
+        "pinyin": "Dào zhàn yǐhòu qǐng tíxǐng wǒ.",
+        "vi": "Đến ga rồi hãy nhắc tôi.",
+        "zh": "到站以后请提醒我。",
+        "alsoZh": ["到站后请提醒我"],
+        "alsoVi": ["Khi đến ga vui lòng nhắc tôi."],
+        "note": "以后 đứng sau sự kiện làm mốc."
+      }
+    ]
+  },
+  {
+    "id": "airport",
+    "glyph": "飞",
+    "title": "Tại sân bay",
+    "items": [
+      {
+        "words": "我 在 哪里 办理 登机手续",
+        "pinyin": "Wǒ zài nǎlǐ bànlǐ dēngjī shǒuxù?",
+        "vi": "Tôi làm thủ tục lên máy bay ở đâu?",
+        "zh": "我在哪里办理登机手续？",
+        "alsoZh": ["我在哪儿办理登机手续"],
+        "alsoVi": ["Tôi làm thủ tục bay ở đâu?"],
+        "note": "办理 thường đi với 手续."
+      },
+      {
+        "words": "这件 行李 需要 托运 吗",
+        "pinyin": "Zhè jiàn xíngli xūyào tuōyùn ma?",
+        "vi": "Kiện hành lý này có cần ký gửi không?",
+        "zh": "这件行李需要托运吗？",
+        "alsoZh": ["这件行李要托运吗"],
+        "alsoVi": ["Hành lý này cần ký gửi không?"],
+        "note": "件 là lượng từ cho từng kiện hành lý."
+      },
+      {
+        "words": "能 给 我 一个 靠窗 的 座位 吗",
+        "pinyin": "Néng gěi wǒ yí ge kào chuāng de zuòwèi ma?",
+        "vi": "Có thể cho tôi một chỗ ngồi cạnh cửa sổ không?",
+        "zh": "能给我一个靠窗的座位吗？",
+        "alsoZh": ["可以给我一个靠窗的座位吗"],
+        "alsoVi": ["Cho tôi ghế gần cửa sổ được không?"],
+        "note": "靠窗的 mô tả vị trí ghế."
+      },
+      {
+        "words": "登机口 已经 换 了",
+        "pinyin": "Dēngjīkǒu yǐjīng huàn le.",
+        "vi": "Cửa lên máy bay đã thay đổi.",
+        "zh": "登机口已经换了。",
+        "alsoZh": ["登机口已经改了"],
+        "alsoVi": ["Đã đổi cửa lên máy bay rồi."],
+        "note": "了 ở cuối câu báo tình hình mới."
+      },
+      {
+        "words": "航班 推迟 了 两个 小时",
+        "pinyin": "Hángbān tuīchí le liǎng ge xiǎoshí.",
+        "vi": "Chuyến bay bị hoãn hai tiếng.",
+        "zh": "航班推迟了两个小时。",
+        "alsoZh": ["航班延误了两个小时"],
+        "alsoVi": ["Chuyến bay đã trễ hai giờ."],
+        "note": "Khoảng thời gian đứng sau 推迟了."
+      }
+    ]
+  },
+  {
+    "id": "bank",
+    "glyph": "银",
+    "title": "Giao dịch ngân hàng",
+    "items": [
+      {
+        "words": "我 想 开 一个 账户",
+        "pinyin": "Wǒ xiǎng kāi yí ge zhànghù.",
+        "vi": "Tôi muốn mở một tài khoản.",
+        "zh": "我想开一个账户。",
+        "alsoZh": ["我想开个账户"],
+        "alsoVi": ["Tôi muốn mở tài khoản."],
+        "note": "开账户 là mở tài khoản."
+      },
+      {
+        "words": "今天 的 汇率 是 多少",
+        "pinyin": "Jīntiān de huìlǜ shì duōshao?",
+        "vi": "Tỷ giá hôm nay là bao nhiêu?",
+        "zh": "今天的汇率是多少？",
+        "alsoZh": ["今天汇率是多少"],
+        "alsoVi": ["Hôm nay tỷ giá bao nhiêu?"],
+        "note": "多少 dùng để hỏi giá trị cụ thể."
+      },
+      {
+        "words": "换钱 需要 护照 吗",
+        "pinyin": "Huàn qián xūyào hùzhào ma?",
+        "vi": "Đổi tiền có cần hộ chiếu không?",
+        "zh": "换钱需要护照吗？",
+        "alsoZh": ["换钱要护照吗"],
+        "alsoVi": ["Có cần hộ chiếu để đổi tiền không?"],
+        "note": "换钱 là chủ đề được nêu đầu câu."
+      },
+      {
+        "words": "我 忘了 银行卡 的 密码",
+        "pinyin": "Wǒ wàng le yínhángkǎ de mìmǎ.",
+        "vi": "Tôi quên mật khẩu thẻ ngân hàng rồi.",
+        "zh": "我忘了银行卡的密码。",
+        "alsoZh": ["我把银行卡的密码忘了"],
+        "alsoVi": ["Tôi đã quên mã PIN thẻ ngân hàng."],
+        "note": "的 nối thẻ với mật khẩu của thẻ."
+      },
+      {
+        "words": "这笔 钱 什么时候 到账",
+        "pinyin": "Zhè bǐ qián shénme shíhou dào zhàng?",
+        "vi": "Khi nào khoản tiền này vào tài khoản?",
+        "zh": "这笔钱什么时候到账？",
+        "alsoZh": ["这笔钱何时到账"],
+        "alsoVi": ["Bao giờ số tiền này về tài khoản?"],
+        "note": "笔 là lượng từ cho khoản tiền."
+      }
+    ]
+  },
+  {
+    "id": "message",
+    "glyph": "信",
+    "title": "Nhắn tin và gọi điện",
+    "items": [
+      {
+        "words": "你 现在 方便 接电话 吗",
+        "pinyin": "Nǐ xiànzài fāngbiàn jiē diànhuà ma?",
+        "vi": "Bây giờ bạn tiện nghe điện thoại không?",
+        "zh": "你现在方便接电话吗？",
+        "alsoZh": ["你现在方便接听电话吗"],
+        "alsoVi": ["Giờ bạn có tiện nghe máy không?"],
+        "note": "方便 đi trước việc muốn hỏi người khác có tiện làm không."
+      },
+      {
+        "words": "我 这边 信号 不太 好",
+        "pinyin": "Wǒ zhèbiān xìnhào bú tài hǎo.",
+        "vi": "Chỗ tôi sóng không tốt lắm.",
+        "zh": "我这边信号不太好。",
+        "alsoZh": ["我这里信号不太好"],
+        "alsoVi": ["Bên tôi tín hiệu không được tốt lắm."],
+        "note": "不太 làm nhẹ lời nhận xét."
+      },
+      {
+        "words": "麻烦 你 再 说 一遍",
+        "pinyin": "Máfan nǐ zài shuō yí biàn.",
+        "vi": "Phiền bạn nói lại một lần nữa.",
+        "zh": "麻烦你再说一遍。",
+        "alsoZh": ["请你再说一遍"],
+        "alsoVi": ["Làm ơn nói lại lần nữa."],
+        "note": "遍 đếm một lượt từ đầu tới cuối."
+      },
+      {
+        "words": "请 把 地址 发给 我",
+        "pinyin": "Qǐng bǎ dìzhǐ fā gěi wǒ.",
+        "vi": "Vui lòng gửi địa chỉ cho tôi.",
+        "zh": "请把地址发给我。",
+        "alsoZh": ["请给我发一下地址"],
+        "alsoVi": ["Hãy gửi cho tôi địa chỉ."],
+        "note": "发给 đi kèm người nhận."
+      },
+      {
+        "words": "我 晚点 给 你 回电话",
+        "pinyin": "Wǒ wǎn diǎn gěi nǐ huí diànhuà.",
+        "vi": "Tôi sẽ gọi lại cho bạn sau.",
+        "zh": "我晚点给你回电话。",
+        "alsoZh": ["我晚一点给你回电话"],
+        "alsoVi": ["Lát nữa tôi gọi lại cho bạn."],
+        "note": "晚点 nói về thời điểm muộn hơn hiện tại."
+      }
+    ]
+  },
+  {
+    "id": "fitness",
+    "glyph": "跑",
+    "title": "Thể thao và sức khỏe",
+    "items": [
+      {
+        "words": "你 每周 运动 几次",
+        "pinyin": "Nǐ měi zhōu yùndòng jǐ cì?",
+        "vi": "Mỗi tuần bạn tập thể dục mấy lần?",
+        "zh": "你每周运动几次？",
+        "alsoZh": ["你一个星期运动几次"],
+        "alsoVi": ["Bạn tập thể thao bao nhiêu lần một tuần?"],
+        "note": "几次 hỏi số lần thực hiện hoạt động."
+      },
+      {
+        "words": "我 通常 早上 去 跑步",
+        "pinyin": "Wǒ tōngcháng zǎoshang qù pǎobù.",
+        "vi": "Tôi thường đi chạy bộ vào buổi sáng.",
+        "zh": "我通常早上去跑步。",
+        "alsoZh": ["我一般早上去跑步"],
+        "alsoVi": ["Tôi thường chạy bộ buổi sáng."],
+        "note": "通常 diễn tả thói quen."
+      },
+      {
+        "words": "今天 我们 练了 半个 小时",
+        "pinyin": "Jīntiān wǒmen liàn le bàn ge xiǎoshí.",
+        "vi": "Hôm nay chúng tôi đã tập nửa tiếng.",
+        "zh": "今天我们练了半个小时。",
+        "alsoZh": ["我们今天练了半个小时"],
+        "alsoVi": ["Hôm nay chúng ta tập được nửa giờ."],
+        "note": "半个小时 là nửa giờ."
+      },
+      {
+        "words": "你 会 打 羽毛球 吗",
+        "pinyin": "Nǐ huì dǎ yǔmáoqiú ma?",
+        "vi": "Bạn biết chơi cầu lông không?",
+        "zh": "你会打羽毛球吗？",
+        "alsoZh": ["你会不会打羽毛球"],
+        "alsoVi": ["Bạn có biết đánh cầu lông không?"],
+        "note": "会 chỉ kỹ năng đã học."
+      },
+      {
+        "words": "我们 休息 一会儿 吧",
+        "pinyin": "Wǒmen xiūxi yíhuìr ba.",
+        "vi": "Chúng ta nghỉ một lát nhé.",
+        "zh": "我们休息一会儿吧。",
+        "alsoZh": ["我们休息一下吧"],
+        "alsoVi": ["Mình nghỉ chút đi."],
+        "note": "一会儿 diễn tả khoảng thời gian ngắn."
+      }
+    ]
+  },
+  {
+    "id": "interview",
+    "glyph": "聘",
+    "title": "Phỏng vấn xin việc",
+    "items": [
+      {
+        "words": "你 为什么 想 来 我们 公司",
+        "pinyin": "Nǐ wèishénme xiǎng lái wǒmen gōngsī?",
+        "vi": "Tại sao bạn muốn đến công ty chúng tôi?",
+        "zh": "你为什么想来我们公司？",
+        "alsoZh": ["你为什么想加入我们公司"],
+        "alsoVi": ["Vì sao bạn muốn vào công ty chúng tôi?"],
+        "note": "为什么 đứng trước cụm diễn đạt ý định."
+      },
+      {
+        "words": "我 有 三年 的 工作经验",
+        "pinyin": "Wǒ yǒu sān nián de gōngzuò jīngyàn.",
+        "vi": "Tôi có ba năm kinh nghiệm làm việc.",
+        "zh": "我有三年的工作经验。",
+        "alsoZh": ["我有三年工作经验"],
+        "alsoVi": ["Tôi có ba năm kinh nghiệm công tác."],
+        "note": "三年的 bổ nghĩa cho 工作经验."
+      },
+      {
+        "words": "我 以前 负责 客户服务",
+        "pinyin": "Wǒ yǐqián fùzé kèhù fúwù.",
+        "vi": "Trước đây tôi phụ trách chăm sóc khách hàng.",
+        "zh": "我以前负责客户服务。",
+        "alsoZh": ["以前我负责客户服务"],
+        "alsoVi": ["Trước kia tôi phụ trách dịch vụ khách hàng."],
+        "note": "负责 theo sau là công việc đảm nhiệm."
+      },
+      {
+        "words": "你 最早 什么时候 能 上班",
+        "pinyin": "Nǐ zuì zǎo shénme shíhou néng shàngbān?",
+        "vi": "Sớm nhất khi nào bạn có thể đi làm?",
+        "zh": "你最早什么时候能上班？",
+        "alsoZh": ["你最早什么时候可以上班"],
+        "alsoVi": ["Bạn có thể bắt đầu làm việc sớm nhất khi nào?"],
+        "note": "最早 giới hạn thời điểm sớm nhất có thể."
+      },
+      {
+        "words": "我 下周一 就 能 开始 工作",
+        "pinyin": "Wǒ xià zhōuyī jiù néng kāishǐ gōngzuò.",
+        "vi": "Tôi có thể bắt đầu làm việc ngay thứ Hai tuần sau.",
+        "zh": "我下周一就能开始工作。",
+        "alsoZh": ["我下周一就可以开始工作"],
+        "alsoVi": ["Ngay thứ hai tuần tới tôi có thể bắt đầu làm việc."],
+        "note": "就 nhấn mạnh có thể bắt đầu sớm."
+      }
+    ]
+  },
+  {
+    "id": "sample",
+    "glyph": "样",
+    "title": "Hỏi mẫu và đặt số lượng",
+    "items": [
+      {
+        "words": "这款 有 现货 吗",
+        "pinyin": "Zhè kuǎn yǒu xiànhuò ma?",
+        "vi": "Mẫu này có hàng sẵn không?",
+        "zh": "这款有现货吗？",
+        "alsoZh": ["这一款有现货吗"],
+        "alsoVi": ["Mẫu này còn hàng không?"],
+        "note": "款 dùng để chỉ kiểu hoặc mẫu sản phẩm."
+      },
+      {
+        "words": "样品 什么时候 能 寄出",
+        "pinyin": "Yàngpǐn shénme shíhou néng jì chū?",
+        "vi": "Khi nào có thể gửi mẫu đi?",
+        "zh": "样品什么时候能寄出？",
+        "alsoZh": ["什么时候可以寄出样品"],
+        "alsoVi": ["Bao giờ có thể gửi hàng mẫu?"],
+        "note": "寄出 nhấn mạnh việc gửi hàng đi."
+      },
+      {
+        "words": "样品费 能 退 吗",
+        "pinyin": "Yàngpǐnfèi néng tuì ma?",
+        "vi": "Phí mẫu có được hoàn lại không?",
+        "zh": "样品费能退吗？",
+        "alsoZh": ["样品费可以退吗"],
+        "alsoVi": ["Có thể hoàn tiền mẫu không?"],
+        "note": "退 ở đây chỉ hoàn tiền."
+      },
+      {
+        "words": "这款 最少 要 订 多少 件",
+        "pinyin": "Zhè kuǎn zuì shǎo yào dìng duōshao jiàn?",
+        "vi": "Mẫu này phải đặt tối thiểu bao nhiêu chiếc?",
+        "zh": "这款最少要订多少件？",
+        "alsoZh": ["这款至少要订多少件"],
+        "alsoVi": ["Mẫu này cần đặt ít nhất bao nhiêu cái?"],
+        "note": "最少 hỏi mức tối thiểu."
+      },
+      {
+        "words": "不同 颜色 可以 混批 吗",
+        "pinyin": "Bùtóng yánsè kěyǐ hùnpī ma?",
+        "vi": "Có thể lấy sỉ lẫn nhiều màu không?",
+        "zh": "不同颜色可以混批吗？",
+        "alsoZh": ["不同颜色能混批吗"],
+        "alsoVi": ["Có thể nhập sỉ nhiều màu chung một lô không?"],
+        "note": "混批 là gộp các mẫu hoặc màu trong một lô sỉ."
+      }
+    ]
+  },
+  {
+    "id": "packing",
+    "glyph": "箱",
+    "title": "Đóng gói và giao hàng",
+    "items": [
+      {
+        "words": "每箱 装 多少 件",
+        "pinyin": "Měi xiāng zhuāng duōshao jiàn?",
+        "vi": "Mỗi thùng đóng bao nhiêu chiếc?",
+        "zh": "每箱装多少件？",
+        "alsoZh": ["一箱装多少件"],
+        "alsoVi": ["Một thùng đựng bao nhiêu cái?"],
+        "note": "每箱 chỉ số lượng tính theo từng thùng."
+      },
+      {
+        "words": "请 把 两种 颜色 分开 包装",
+        "pinyin": "Qǐng bǎ liǎng zhǒng yánsè fēnkāi bāozhuāng.",
+        "vi": "Vui lòng đóng gói riêng hai màu.",
+        "zh": "请把两种颜色分开包装。",
+        "alsoZh": ["请把这两种颜色分开包装"],
+        "alsoVi": ["Hãy tách hai màu ra đóng gói riêng."],
+        "note": "分开 đứng trước 包装 để chỉ cách đóng gói."
+      },
+      {
+        "words": "发货 前 请 拍照 给 我 看",
+        "pinyin": "Fā huò qián qǐng pāi zhào gěi wǒ kàn.",
+        "vi": "Trước khi gửi hàng vui lòng chụp ảnh cho tôi xem.",
+        "zh": "发货前请拍照给我看。",
+        "alsoZh": ["请在发货前拍照给我看"],
+        "alsoVi": ["Hãy chụp hình cho tôi xem trước khi giao hàng."],
+        "note": "给我看 nêu người xem ảnh."
+      },
+      {
+        "words": "运费 由 谁 来 付",
+        "pinyin": "Yùnfèi yóu shéi lái fù?",
+        "vi": "Phí vận chuyển do ai trả?",
+        "zh": "运费由谁来付？",
+        "alsoZh": ["谁来付运费"],
+        "alsoVi": ["Ai sẽ thanh toán tiền vận chuyển?"],
+        "note": "由 giới thiệu bên chịu trách nhiệm."
+      },
+      {
+        "words": "请 发 一下 快递单号",
+        "pinyin": "Qǐng fā yíxià kuàidì dānhào.",
+        "vi": "Vui lòng gửi mã vận đơn.",
+        "zh": "请发一下快递单号。",
+        "alsoZh": ["请把快递单号发给我"],
+        "alsoVi": ["Làm ơn gửi số vận đơn."],
+        "note": "一下 giúp lời yêu cầu nhẹ nhàng hơn."
+      }
+    ]
+  },
+  {
+    "id": "returns",
+    "glyph": "换",
+    "title": "Đổi trả và khiếu nại",
+    "items": [
+      {
+        "words": "我 收到 的 颜色 不对",
+        "pinyin": "Wǒ shōudào de yánsè bú duì.",
+        "vi": "Màu tôi nhận được không đúng.",
+        "zh": "我收到的颜色不对。",
+        "alsoZh": ["我收到的颜色错了"],
+        "alsoVi": ["Tôi nhận sai màu rồi."],
+        "note": "我收到的 bổ nghĩa cho 颜色."
+      },
+      {
+        "words": "箱子 里 少了 两件 衣服",
+        "pinyin": "Xiāngzi lǐ shǎo le liǎng jiàn yīfu.",
+        "vi": "Trong thùng thiếu hai chiếc áo.",
+        "zh": "箱子里少了两件衣服。",
+        "alsoZh": ["箱子里面少了两件衣服"],
+        "alsoVi": ["Trong thùng thiếu hai món quần áo."],
+        "note": "少了 đứng trước số lượng còn thiếu."
+      },
+      {
+        "words": "这个 杯子 有 一道 裂缝",
+        "pinyin": "Zhège bēizi yǒu yí dào lièfèng.",
+        "vi": "Chiếc cốc này có một vết nứt.",
+        "zh": "这个杯子有一道裂缝。",
+        "alsoZh": ["这个杯子上有一道裂缝"],
+        "alsoVi": ["Cái ly này có một đường nứt."],
+        "note": "道 đếm các dấu vết dạng đường."
+      },
+      {
+        "words": "可以 给 我 换 一个 吗",
+        "pinyin": "Kěyǐ gěi wǒ huàn yí ge ma?",
+        "vi": "Có thể đổi cho tôi một cái khác không?",
+        "zh": "可以给我换一个吗？",
+        "alsoZh": ["能给我换一个吗"],
+        "alsoVi": ["Đổi cho tôi cái khác được không?"],
+        "note": "给我 đặt trước 换 để chỉ người được đổi hàng."
+      },
+      {
+        "words": "退款 大概 需要 几天",
+        "pinyin": "Tuìkuǎn dàgài xūyào jǐ tiān?",
+        "vi": "Hoàn tiền mất khoảng mấy ngày?",
+        "zh": "退款大概需要几天？",
+        "alsoZh": ["退款大约需要几天"],
+        "alsoVi": ["Khoảng bao nhiêu ngày thì được hoàn tiền?"],
+        "note": "大概 dùng khi hỏi thời gian ước tính."
+      }
+    ]
   }
 ]

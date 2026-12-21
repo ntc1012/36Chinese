@@ -9,8 +9,10 @@ import { stats } from "../app/stats.mjs";
 const index = indexWords(source, []);
 test("reading words, answer keys and evidence resolve for every level", () => {
   assert.equal(new Set(readings.map((a) => a.id)).size, readings.length);
-  for (const level of bands) assert.ok(readings.some((a) => a.level === level));
+  for (const level of bands)
+    assert.equal(readings.filter((a) => a.level === level).length, 4);
   for (const a of readings) {
+    assert.equal(a.quiz.length, 3);
     const lines = passage(a, index.byId);
     for (const line of lines) {
       assert.ok(line.vi && line.zh);
