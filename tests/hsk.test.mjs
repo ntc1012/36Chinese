@@ -37,3 +37,31 @@ test("Pinyin, traditional characters, Vietnamese and homographs", () => {
   );
   assert.notEqual(...readings.map(keyOf));
 });
+
+test("reviewed examples fill empty HSK senses with attribution", async () => {
+  const { words } = await import("../app/data.ts");
+  const actual = indexWords(source, words);
+  const credits = readFileSync("public/example-sources.txt", "utf8");
+  const pairs = JSON.parse(readFileSync("app/reviewed-examples.json", "utf8"));
+  const seen = new Set();
+  for (const [id, pair] of Object.entries(pairs)) {
+    const row = actual.byId.get(id);
+    assert.deepEqual(row.slice(3, 5), pair);
+    assert(pair[0].includes(row[0]) && pair[1].trim());
+    assert(!seen.has(pair[0]));
+    seen.add(pair[0]);
+    assert(
+      credits
+        .split("\n")
+        .some(
+          (line) =>
+            line.startsWith(id + " · ") &&
+            line.split("tatoeba.org/en/sentences/show/").length === 3,
+        ),
+    );
+  }
+  assert.equal(
+    seen.size,
+    readFileSync("scripts/reviewed.tsv", "utf8").trim().split("\n").length,
+  );
+});

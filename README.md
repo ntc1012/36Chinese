@@ -109,3 +109,7 @@ Trong **Luyện tập → Luyện nói**, chọn âm tiết, cụm từ hoặc c
 Mở **Luyện tập → Đọc hiểu**. Có 28 bài tự biên soạn, chia theo độ khó tham khảo HSK 1–6 và 7–9. Bài có thể chứa từ vượt cấp. Chạm vào một từ để xem nghĩa, nghe và thêm vào bộ cá nhân. Từ mở rộng dùng thẻ tự tạo. Pinyin hiển thị theo dạng từ điển. Nghe toàn bài dùng giọng zh-CN của trình duyệt, hỗ trợ tốc độ và lặp theo câu.
 
 Mỗi câu hỏi có một câu dẫn chứng và bản dịch. Mỗi câu trả lời đúng lần đầu nhận 5 XP. Tiến độ được đồng bộ theo mã bài và vị trí câu hỏi, nên giữ nguyên thứ tự câu hỏi đã phát hành trong `app/reading.json`.
+
+## Giai đoạn 13.5 · Nhập học liệu mở
+
+[Quy trình nhập, lọc và duyệt](scripts/CORPUS.md) dùng Python 3.11+ và thư viện chuẩn. Dữ liệu thô nằm ngoài ứng dụng. Trong Kho học → Từ vựng, các ví dụ bổ sung dùng [nguồn Tatoeba](public/example-sources.txt). Thẻ nhập môn và ví dụ biên soạn trước đó luôn được ưu tiên.

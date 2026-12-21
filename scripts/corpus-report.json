@@ -1,0 +1,46 @@
+{
+  "dictionary": {
+    "candidate": 101981,
+    "duplicate": 113,
+    "flag:alternative": 1057,
+    "flag:foreign_letters": 18063,
+    "flag:han_in_vi": 17795,
+    "flag:invalid": 61,
+    "flag:no_diacritics": 2999,
+    "flag:possible_english": 87,
+    "reject": 61,
+    "review": 20442,
+    "rows": 122597
+  },
+  "hsk_flagged": 162,
+  "pairs": {
+    "candidate": 477,
+    "cmn": 89484,
+    "flag:alternative": 131,
+    "flag:mixed_zh": 10,
+    "flag:numbers": 8,
+    "flag:question": 2,
+    "flag:simplified_suggestion": 220,
+    "review": 321,
+    "rows": 798,
+    "vie": 33328
+  },
+  "sources": {
+    "CVDICT.u8": {
+      "sha256": "4dde4b204193efa9c192d7f7daeab1bb579c8ccd7c41ed90d1b6caee22ba0948",
+      "url": "https://raw.githubusercontent.com/ph0ngp/CVDICT/c379d909e308343a247e51619f7839a2060a271c/CVDICT.u8"
+    },
+    "cmn-vie_links.tsv.bz2": {
+      "sha256": "bd1db1ec9741ae918c62b2fd41b5b569c0e3be44b222a9a9d417a928d7d2d26c",
+      "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn-vie_links.tsv.bz2"
+    },
+    "cmn_sentences_detailed.tsv.bz2": {
+      "sha256": "7e80ae8132ad6891a9c4e5effeee88003d28597da9902618827200a499433d4b",
+      "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn_sentences_detailed.tsv.bz2"
+    },
+    "vie_sentences_detailed.tsv.bz2": {
+      "sha256": "fe7baa395aac3c5930e5d8afa7f05790e6e647af3edc2acc84e75ec3b49e6563",
+      "url": "https://downloads.tatoeba.org/exports/per_language/vie/vie_sentences_detailed.tsv.bz2"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import reviewed from "./reviewed-examples.json" with { type: "json" };
 import { examples as extraExamples } from "./examples.mjs";
 const glosses = new Map(
   Object.entries({
@@ -39,7 +40,8 @@ export function indexWords(source, starter) {
   const groups = new Map(bands.map((level) => [level, []]));
   const lookup = new Map();
   const all = source.map(([hanzi, pinyin, vi, band, id, traditional]) => {
-    const example = examples.get(id)?.slice(3) ?? extraExamples.get(id);
+    const example =
+      examples.get(id)?.slice(3) ?? extraExamples.get(id) ?? reviewed[id];
     const word = [
       hanzi,
       pinyin,

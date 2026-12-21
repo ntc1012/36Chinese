@@ -10,3 +10,6 @@ next-env.d.ts
 
 supabase/.temp/
 public/strokes/
+
+.corpus/
+__pycache__/

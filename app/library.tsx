@@ -191,6 +191,10 @@ export function Library({ index, p, start, renderRows }: Props) {
         <a href="/hsk-sources.txt" target="_blank" rel="noreferrer">
           Nguồn và giấy phép
         </a>
+        {" · "}
+        <a href="/example-sources.txt" target="_blank" rel="noreferrer">
+          Ví dụ từ Tatoeba
+        </a>
       </small>
     </div>
   );
