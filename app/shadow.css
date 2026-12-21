@@ -1,0 +1,105 @@
+.shadowLab {
+  max-width: 860px;
+  margin: auto;
+  line-height: 1.55;
+}
+.shadowLab p,
+.shadowLab small,
+.shadowLab [role="status"] {
+  color: var(--muted);
+  font-size: 14px;
+}
+.shRow,
+.shGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.shGroup {
+  justify-content: center;
+}
+.shadowLab select,
+.shCard,
+.shGroup button {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+}
+.shCard {
+  text-align: center;
+  border-radius: 22px;
+  padding: 8px clamp(12px, 4vw, 36px) 24px;
+}
+.shCard .shRow {
+  color: var(--green);
+}
+.shText {
+  font-size: clamp(36px, 6vw, 62px);
+  margin: 20px auto 8px;
+  line-height: 1.35;
+}
+.shText + b {
+  color: var(--red);
+  font-size: 19px;
+}
+.shGroup button:hover,
+.shGroup button[aria-pressed="true"] {
+  color: var(--green);
+  background: var(--mint);
+  border-color: var(--green);
+}
+.shGroup button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.shActions {
+  margin-top: 24px;
+}
+.shActions button.shMain {
+  background: var(--accent, var(--red));
+  color: white;
+  border-color: transparent;
+}
+.shChart {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  text-align: left;
+}
+.shChart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--mint);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (max-width: 650px) {
+  .shGroup button,
+  .shadowLab select {
+    font-size: 13px;
+    padding: 10px 8px;
+    gap: 5px;
+  }
+  .shadowLab h2 {
+    margin-bottom: 0;
+  }
+  .shActions button.shMain {
+    order: -1;
+    width: 100%;
+  }
+}
+
+.shChart a {
+  color: inherit;
+}

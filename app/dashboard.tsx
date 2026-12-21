@@ -188,6 +188,7 @@ export function Rank({ s }: Pick<Props, "s">) {
 export function Report({ s, p, go }: Props & { p: Progress }) {
   const ink = Object.values(p.writing || {});
   const totals = [
+    [Object.keys(p.shadow ?? {}).length, "Mẫu đã luyện nói"],
     [Object.keys(p.translation ?? {}).length, "Bài tập dịch đã làm đúng"],
     [
       Object.values(p.grammar ?? {}).filter((r) => r.score === 2).length,
@@ -262,10 +263,10 @@ export function Report({ s, p, go }: Props & { p: Progress }) {
         <p>
           Mỗi 500 XP tăng một cấp. Mỗi từ được 5 XP lần đầu và 2 XP mỗi ngày ôn
           sau đó. Mỗi chữ viết xong được 5 XP, hoặc 10 XP nếu viết không lỗi.
-          Mỗi câu dịch hoặc xếp câu đúng lần đầu được 5 XP theo từng dạng. Lần
-          đầu đạt 2/2 ở mỗi bài ngữ pháp được 25 XP. Hoàn thành mỗi dạng nghe
-          thanh điệu hoặc chép chính tả được 20 XP mỗi ngày. Hoàn tất cả ba
-          nhiệm vụ được thêm 50 XP.
+          Lần đầu ghi được cao độ của mỗi mẫu nói được 5 XP. Mỗi câu dịch hoặc
+          xếp câu đúng lần đầu được 5 XP theo từng dạng. Lần đầu đạt 2/2 ở mỗi
+          bài ngữ pháp được 25 XP. Hoàn thành mỗi dạng nghe thanh điệu hoặc chép
+          chính tả được 20 XP mỗi ngày. Hoàn tất cả ba nhiệm vụ được thêm 50 XP.
         </p>
         <p>
           Mỗi từ, chữ hoặc dạng nghe chỉ tính một lần mỗi ngày. Luyện lại có thể

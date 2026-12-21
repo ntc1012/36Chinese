@@ -3,15 +3,19 @@ export const empty = { saved: [], cards: {}, days: {} };
 
 export function apply(progress, change) {
   const stamp = (d) => d.split("-").reduce((n, v) => n * 100 + Number(v), 0);
-  const translation = { ...progress.translation };
-  function pass(id, date) {
-    if (!translation[id] || stamp(date) < stamp(translation[id]))
-      translation[id] = date;
+  const practice = {};
+  for (const key of ["translation", "shadow"]) {
+    const dates = { ...progress[key] };
+    const incoming =
+      change.type === key
+        ? { [change.id]: change.date }
+        : change.type === "import"
+          ? change.progress[key]
+          : null;
+    for (const [id, date] of Object.entries(incoming || {}))
+      if (!dates[id] || stamp(date) < stamp(dates[id])) dates[id] = date;
+    if (Object.keys(dates).length) practice[key] = dates;
   }
-  if (change.type === "translation") pass(change.id, change.date);
-  if (change.type === "import")
-    for (const [id, date] of Object.entries(change.progress.translation || {}))
-      pass(id, date);
   const grammar = { ...progress.grammar };
   function recordGrammar(id, { score, date }) {
     const old = grammar[id];
@@ -97,7 +101,7 @@ export function apply(progress, change) {
     }
   }
   return {
-    ...(Object.keys(translation).length ? { translation } : {}),
+    ...practice,
     ...(Object.keys(grammar).length ? { grammar } : {}),
     ...(decks && Object.keys(decks).length ? { decks } : {}),
     ...(Object.keys(activity).length ? { activity } : {}),

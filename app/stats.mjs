@@ -9,7 +9,10 @@ export function stats(p, now) {
     return Date.UTC(y, m - 1, day);
   };
   const bonus = {};
-  for (const date of Object.values(p.translation || {}))
+  for (const date of [
+    ...Object.values(p.translation || {}),
+    ...Object.values(p.shadow || {}),
+  ])
     bonus[date] = (bonus[date] || 0) + 5;
   for (const { date, score } of Object.values(p.grammar || {}))
     if (score === 2) bonus[date] = (bonus[date] || 0) + 25;

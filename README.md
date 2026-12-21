@@ -97,3 +97,9 @@ Kết quả phân biệt sai thanh, sai âm, sai chữ, thiếu, thừa và câu
 Mở Luyện tập → Luyện dịch để chọn Việt → Trung, Trung → Việt hoặc xếp câu. Bản đồ có 12 chủ đề, mỗi chặng gồm 5 câu. Đúng 4 câu khác nhau trong một dạng sẽ mở chặng tiếp theo. Có thể chọn tự do để luyện vượt chặng.
 
 Chấm theo đáp án đã biên soạn, bỏ qua chữ hoa và dấu câu, giữ dấu tiếng Việt. Phản hồi đối chiếu với đáp án gần nhất theo số lần sửa ký tự hoặc từ. Các cách dịch khác vẫn có thể đúng. Câu trả lời chỉ ở trong lượt học. Ngày đầu làm đúng từng câu theo từng dạng được lưu với tiến độ để tính 5 XP một lần. Mã tiến độ dựa trên mã chủ đề, dạng và vị trí câu nên giữ thứ tự câu khi cập nhật dữ liệu.
+
+## Giai đoạn 12 · Shadowing
+
+Trong **Luyện tập → Luyện nói**, chọn âm tiết, cụm từ hoặc câu hội thoại. **Nghe rồi nhại** phát mẫu trước khi bắt đầu ghi tối đa 15 giây. **Mẫu → Tôi** phát nối tiếp để nghe đối chiếu. Micro cần HTTPS hoặc localhost và quyền truy cập. Bản ghi chỉ giữ trong bộ nhớ của trang tới khi ghi đè, xóa, đổi mẫu hoặc rời bài.
+
+Ứng dụng dùng YIN để ước lượng cao độ trên thiết bị. Đồ thị so sánh theo thời gian tương đối và số bán âm so với trung vị riêng của mỗi giọng. Mẫu Audio-CMN có thể hiển thị hai đường. Với câu hội thoại, trình duyệt đọc tiếng Trung và chỉ bản ghi người học có dữ liệu để vẽ. Đường cao độ không xác nhận người học đã nói đúng từ. Chỉ mã mẫu và ngày luyện đầu tiên có cao độ đo được được lưu trong tiến độ (+5 XP mỗi mẫu).

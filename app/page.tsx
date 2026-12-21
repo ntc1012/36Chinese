@@ -21,7 +21,11 @@ import {
   NotebookText,
 } from "lucide-react";
 import dynamic from "next/dynamic";
-import { ChartColumn, PenLine, Blocks, Languages } from "lucide-react";
+import { ChartColumn, PenLine, Blocks, Mic, Languages } from "lucide-react";
+const Shadowing = dynamic(() => import("./shadow-panel"), {
+  ssr: false,
+  loading: () => <p>Đang mở phòng luyện nói…</p>,
+});
 const Translation = dynamic(() => import("./translation-panel"), {
   ssr: false,
   loading: () => <p>Đang mở lộ trình dịch…</p>,
@@ -70,6 +74,7 @@ const nav = [
   "Ngữ pháp",
   "Chép chính tả",
   "Luyện dịch",
+  "Luyện nói",
 ];
 const icons = [
   House,
@@ -85,6 +90,7 @@ const icons = [
   BookOpen,
   AudioLines,
   Languages,
+  Mic,
 ];
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import type { User } from "@supabase/supabase-js";
@@ -108,7 +114,7 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
   const p = sync.progress;
   useStudyMinutes(sync.change);
   const s = stats(p, now);
-  const groups = [[0], [1, 3, 8, 9, 10, 4], [2, 6, 11, 12], [5], [7]];
+  const groups = [[0], [1, 3, 8, 9, 10, 4], [2, 6, 11, 12, 13], [5], [7]];
   const group = groups.findIndex((g) => g.includes(page));
   const [base, setCatalog] = useState(starter);
   const catalog = useMemo(() => withPersonal(base, p.decks), [base, p.decks]);
@@ -311,6 +317,15 @@ function Study({ user, failed }: { user: User | null; failed: boolean }) {
               );
             })}
           </div>
+        )}
+        {page === 13 && (
+          <Shadowing
+            progress={p.shadow ?? {}}
+            pass={(id) => {
+              time(Date.now());
+              sync.change({ type: "shadow", id, date: dateKey(new Date()) });
+            }}
+          />
         )}
         {page === 12 && (
           <Translation
