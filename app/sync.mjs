@@ -1,6 +1,11 @@
 import { replay } from "./legends-sync.mjs";
 import { decksAfter } from "./decks.mjs";
 export const empty = { saved: [], cards: {}, days: {} };
+export const MAX_PROGRESS_BYTES = 1_850_000;
+const encoder = new TextEncoder();
+export function progressBytes(progress) {
+  return encoder.encode(JSON.stringify(progress)).length;
+}
 
 export function apply(progress, change) {
   if (change.type === "legends")

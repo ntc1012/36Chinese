@@ -829,3 +829,43 @@ nav .navHsk {
 .levels button {
   transition: none;
 }
+.modalDialog {
+  background: var(--panel, #fff);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  width: min(420px, 94vw);
+  text-align: left;
+  box-shadow: 0 20px 50px #0000002e;
+}
+.modalDialog .row {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.modalBody {
+  display: grid;
+  gap: 14px;
+}
+.modalBody p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.modalBody input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--base, #fafaf7);
+  color: var(--ink);
+}
+.modalBody .actions {
+  justify-content: flex-end;
+  gap: 8px;
+}
+.modalBody .actions button:not(.primary) {
+  background: var(--soft, #f0efea);
+}
+.modalBody .actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

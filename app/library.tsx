@@ -1,5 +1,5 @@
 import { ListenList } from "./listen";
-import { useState, useRef } from "react";
+import { useDeferredValue, useMemo, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -13,7 +13,7 @@ import type { Progress } from "./account";
 type Props = {
   index: ReturnType<typeof indexWords>;
   p: Progress;
-  start: (name: string, rows: string[][]) => void;
+  start: (name: string, rows: string[][], mode?: "flashcard" | "active") => void;
   renderRows: (rows: string[][]) => React.ReactNode;
 };
 const format = (n: number) => n.toLocaleString("vi-VN");
@@ -25,33 +25,54 @@ export function Library({ index, p, start, renderRows }: Props) {
     [status, filter] = useState("all"),
     [query, search] = useState(""),
     [offset, move] = useState(0);
+  const deferredQuery = useDeferredValue(query);
   const top = useRef<HTMLDivElement>(null);
-  const known = (row: string[]) => !!p.cards[keyOf(row)];
-  const saved = new Set(p.saved);
+  const saved = useMemo(() => new Set(p.saved), [p.saved]);
   const options = ["all", ...bands, "intro"];
-  const rows: string[][] =
-    band === "all"
-      ? index.all
-      : band === "intro"
-        ? words
-        : index.groups.get(band);
+  const rows: string[][] = useMemo(
+    () =>
+      band === "all"
+        ? index.all
+        : band === "intro"
+          ? words
+          : index.groups.get(band),
+    [band, index],
+  );
   const total = rows.length;
-  const studied = rows.filter(known).length;
-  const scope =
-    band === "all" && query.trim() ? Array.from(index.byId.values()) : rows;
-  const results = searchWords(index, scope, query).filter((r: string[]) =>
-    status === "new"
-      ? !known(r)
-      : status === "done"
-        ? known(r)
-        : status === "saved"
-          ? saved.has(keyOf(r))
-          : true,
+  const studied = useMemo(
+    () => rows.filter((row) => !!p.cards[keyOf(row)]).length,
+    [rows, p.cards],
+  );
+  const scope = useMemo(
+    () =>
+      band === "all" && deferredQuery.trim()
+        ? Array.from(index.byId.values())
+        : rows,
+    [band, deferredQuery, index.byId, rows],
+  );
+  const results = useMemo(
+    () =>
+      searchWords(index, scope, deferredQuery).filter((r: string[]) =>
+        status === "new"
+          ? !p.cards[keyOf(r)]
+          : status === "done"
+            ? !!p.cards[keyOf(r)]
+            : status === "saved"
+              ? saved.has(keyOf(r))
+              : true,
+      ),
+    [index, scope, deferredQuery, status, p.cards, saved],
   );
   const last = Math.max(0, Math.ceil(results.length / size) - 1);
   const page = Math.min(last, offset);
-  const visible = results.slice(page * size, (page + 1) * size);
-  const batch = results.filter((w: string[]) => !known(w)).slice(0, 10);
+  const visible = useMemo(
+    () => results.slice(page * size, (page + 1) * size),
+    [results, page],
+  );
+  const batch = useMemo(
+    () => results.filter((w: string[]) => !p.cards[keyOf(w)]).slice(0, 10),
+    [results, p.cards],
+  );
   const reset = () => {
     move(0);
     filter("all");
@@ -79,16 +100,27 @@ export function Library({ index, p, start, renderRows }: Props) {
         <progress max={total || 1} value={studied} />
         <div className="row">
           <small>{format(total - studied)} mục chưa học</small>
-          <button
-            className="primary"
-            disabled={!batch.length}
-            onClick={() => start(levelName(band) + " · Từ mới", batch)}
-          >
-            <Layers size={17} />
-            {batch.length
-              ? "Học " + batch.length + " từ mới"
-              : "Hết từ mới trong bộ lọc"}
-          </button>
+          <div className="row">
+            {batch.length >= 2 && (
+              <button
+                onClick={() =>
+                  start(levelName(band) + " · Học 4 bước", batch, "active")
+                }
+              >
+                Học 4 bước
+              </button>
+            )}
+            <button
+              className="primary"
+              disabled={!batch.length}
+              onClick={() => start(levelName(band) + " · Từ mới", batch)}
+            >
+              <Layers size={17} />
+              {batch.length
+                ? "Học " + batch.length + " từ mới"
+                : "Hết từ mới trong bộ lọc"}
+            </button>
+          </div>
         </div>
       </section>
       <div className="levels" role="group" aria-label="Cấp độ">

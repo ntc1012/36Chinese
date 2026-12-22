@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,6 +19,8 @@ import {
   unlocked,
 } from "./translation.mjs";
 import { shuffleChunks } from "./grammar.mjs";
+import { buildMask, nextHintCount } from "./hint-mask.mjs";
+import "./study-session.css";
 import "./translation.css";
 type Props = {
   progress: Record<string, string>;
@@ -319,11 +321,53 @@ function Question({
 }) {
   const [text, type] = useState(""),
     [hint, reveal] = useState(false),
+    [revealed, setRevealed] = useState(0),
     [picked, pick] = useState<number[]>([]);
   const [tiles] = useState<string[]>(() => shuffleChunks(l.words.split(" ")));
+  const ctrlSolo = useRef(false);
+  const areaRef = useRef<HTMLTextAreaElement>(null);
   const order = mode === "order",
     vi = mode === "vi";
+  const targetText = vi ? l.vi : l.zh;
+  const maskMode = vi ? "vi" : "han";
   const answer = order ? picked.map((n) => tiles[n]).join("") : text.trim();
+  useEffect(() => {
+    function onDown(e: KeyboardEvent) {
+      if (e.key === "Control" && !e.altKey && !e.shiftKey && !e.metaKey) {
+        ctrlSolo.current = true;
+        return;
+      }
+      ctrlSolo.current = false;
+      if (e.isComposing || e.keyCode === 229) return;
+      if ((e.altKey && e.key.toLowerCase() === "r") || e.key === "F2") {
+        e.preventDefault();
+        speak(l.zh);
+      } else if (e.key === "Escape" && !mark) {
+        e.preventDefault();
+        submit("");
+      } else if (
+        e.key === "Enter" &&
+        mark &&
+        !(e.target instanceof HTMLButtonElement)
+      ) {
+        e.preventDefault();
+        advance();
+      }
+    }
+    function onUp(e: KeyboardEvent) {
+      if (e.key === "Control" && ctrlSolo.current && !mark && !order) {
+        ctrlSolo.current = false;
+        setRevealed((r) => nextHintCount(targetText, text, r, maskMode));
+        areaRef.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", onDown);
+    window.addEventListener("keyup", onUp);
+    return () => {
+      window.removeEventListener("keydown", onDown);
+      window.removeEventListener("keyup", onUp);
+    };
+  });
   if (mark)
     return (
       <>
@@ -380,28 +424,74 @@ function Question({
           </div>
         </>
       ) : (
-        <textarea
-          aria-label="Bản dịch"
-          autoFocus
-          rows={3}
-          placeholder={
-            vi ? "Nhập bản dịch tiếng Việt có dấu" : "Nhập chữ Hán giản thể"
-          }
-          value={text}
-          maxLength={220}
-          onChange={(e) => type(e.target.value)}
-        />
+        <>
+          <div className="maskRow" aria-label="Gợi ý độ dài đáp án">
+            {buildMask(targetText, text, revealed, maskMode).map((slot, idx) =>
+              slot.state === "punct" ? (
+                <span className="maskPunct" key={idx}>
+                  {slot.text}
+                </span>
+              ) : (
+                <span
+                  className="maskCell"
+                  data-state={slot.state}
+                  key={idx}
+                  lang={vi ? undefined : "zh"}
+                >
+                  {slot.state === "hidden" ? (vi ? "___" : "□") : slot.text}
+                </span>
+              ),
+            )}
+          </div>
+          <textarea
+            ref={areaRef}
+            aria-label="Bản dịch"
+            autoFocus
+            rows={3}
+            placeholder={
+              vi ? "Nhập bản dịch tiếng Việt có dấu" : "Nhập chữ Hán giản thể"
+            }
+            value={text}
+            maxLength={220}
+            onChange={(e) => type(e.target.value)}
+            onKeyDown={(e) => {
+              if (
+                e.key === "Enter" &&
+                !e.shiftKey &&
+                !e.nativeEvent.isComposing &&
+                e.keyCode !== 229
+              ) {
+                e.preventDefault();
+                if (answer) submit(answer);
+              }
+            }}
+          />
+        </>
       )}
-      {hint ? (
-        <div className="trNote">
-          {vi ? l.pinyin : "Cụm đầu theo mẫu · " + l.words.split(" ")[0]}
-        </div>
-      ) : (
-        <button className="trHint" onClick={() => reveal(true)}>
-          <Lightbulb size={16} />
-          {vi ? "Xem Pinyin" : "Gợi ý cụm đầu"}
-        </button>
-      )}
+      <div className="trLine">
+        {!order && (
+          <button
+            className="trHint"
+            onClick={() => {
+              setRevealed((r) => nextHintCount(targetText, text, r, maskMode));
+              areaRef.current?.focus();
+            }}
+          >
+            <Lightbulb size={16} />
+            Gợi ý tiếp theo
+          </button>
+        )}
+        {hint ? (
+          <div className="trNote">
+            {vi ? l.pinyin : "Cụm đầu theo mẫu · " + l.words.split(" ")[0]}
+          </div>
+        ) : (
+          <button className="trHint" onClick={() => reveal(true)}>
+            <Lightbulb size={16} />
+            {vi ? "Xem Pinyin" : "Gợi ý cụm đầu"}
+          </button>
+        )}
+      </div>
       <div className="trLine">
         <button onClick={() => submit("")}>Bỏ qua</button>
         <button
@@ -412,6 +502,22 @@ function Question({
           Kiểm tra <Check size={16} />
         </button>
       </div>
+      {!order && (
+        <div className="kbdBar">
+          <span>
+            <kbd>Ctrl</kbd>Gợi ý tiếp
+          </span>
+          <span>
+            <kbd>Enter</kbd>Kiểm tra / Tiếp
+          </span>
+          <span>
+            <kbd>Shift+Enter</kbd>Xuống dòng
+          </span>
+          <span>
+            <kbd>Esc</kbd>Bỏ qua
+          </span>
+        </div>
+      )}
       <small>
         Chấm theo các bản dịch có sẵn, bỏ qua dấu câu và chữ hoa. Cách diễn đạt
         khác vẫn có thể đúng.

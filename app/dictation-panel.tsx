@@ -1,8 +1,9 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   Headphones,
+  Lightbulb,
   Volume2,
   RotateCcw,
   BookOpen,
@@ -14,8 +15,10 @@ import {
 import { Options, usePlayer } from "./listen";
 import { bands } from "./vocab.mjs";
 import { parseInput } from "./pinyin.mjs";
+import { buildMask, nextHintCount } from "./hint-mask.mjs";
 import lessons from "./grammar.json";
 import { modes, wordPool, sentencePool, sample, grade } from "./dictation.mjs";
+import "./study-session.css";
 import "./dictation.css";
 
 type Question = {
@@ -91,8 +94,10 @@ export default function Dictation({ rows, best, finish }: Props) {
     [index, turn] = useState(0);
   const [input, type] = useState(""),
     [hint, reveal] = useState(false),
+    [revealed, setRevealed] = useState(0),
     [retry, setRetry] = useState(false);
   const field = useRef<HTMLInputElement>(null);
+  const ctrlSolo = useRef(false);
   const words = mode === "pin" || mode === "han";
   const pool: Question[] = useMemo(
     () =>
@@ -122,6 +127,7 @@ export default function Dictation({ rows, best, finish }: Props) {
     turn(0);
     type("");
     reveal(false);
+    setRevealed(0);
     setRetry(false);
     window.scrollTo(0, 0);
   }
@@ -148,9 +154,52 @@ export default function Dictation({ rows, best, finish }: Props) {
     type("");
     turn(index + 1);
     reveal(false);
+    setRevealed(0);
     if (queue[index + 1]) listen(queue[index + 1]);
     window.scrollTo(0, 0);
   }
+  const maskMode = mode === "pin" ? "pin" : "han";
+  useEffect(() => {
+    if (!queue.length || !q) return;
+    function onDown(e: KeyboardEvent) {
+      if (e.key === "Control" && !e.altKey && !e.shiftKey && !e.metaKey) {
+        ctrlSolo.current = true;
+        return;
+      }
+      ctrlSolo.current = false;
+      if (e.isComposing || e.keyCode === 229) return;
+      if ((e.altKey && e.key.toLowerCase() === "r") || e.key === "F2") {
+        e.preventDefault();
+        listen(q);
+        field.current?.focus();
+      } else if (e.key === "Escape" && !answer && !state.error) {
+        e.preventDefault();
+        submit("");
+      } else if (
+        e.key === "Enter" &&
+        answer &&
+        !(e.target instanceof HTMLButtonElement)
+      ) {
+        e.preventDefault();
+        next();
+      }
+    }
+    function onUp(e: KeyboardEvent) {
+      if (e.key === "Control" && ctrlSolo.current && !answer) {
+        ctrlSolo.current = false;
+        setRevealed((r) =>
+          nextHintCount(q.accept[0], input, r, maskMode),
+        );
+        field.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", onDown);
+    window.addEventListener("keyup", onUp);
+    return () => {
+      window.removeEventListener("keydown", onDown);
+      window.removeEventListener("keyup", onUp);
+    };
+  });
   const summary = !!queue.length && !q;
   const errors = new Map<string, number>();
   for (const a of wrong) {
@@ -380,6 +429,41 @@ export default function Dictation({ rows, best, finish }: Props) {
                       Gợi ý nghĩa Việt
                     </button>
                   )}
+                  <div className="maskRow" aria-label="Gợi ý độ dài đáp án">
+                    {buildMask(q.accept[0], input, revealed, maskMode).map(
+                      (slot, idx) =>
+                        slot.state === "punct" ? (
+                          <span className="maskPunct" key={idx}>
+                            {slot.text}
+                          </span>
+                        ) : (
+                          <span
+                            className="maskCell"
+                            data-state={slot.state}
+                            key={idx}
+                            lang={mode === "pin" ? undefined : "zh"}
+                          >
+                            {slot.state === "hidden"
+                              ? mode === "pin"
+                                ? "___"
+                                : "□"
+                              : slot.text}
+                          </span>
+                        ),
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRevealed((r) =>
+                        nextHintCount(q.accept[0], input, r, maskMode),
+                      );
+                      field.current?.focus();
+                    }}
+                  >
+                    <Lightbulb size={16} />
+                    Gợi ý tiếp theo
+                  </button>
                   <input
                     key={index}
                     ref={field}
@@ -395,7 +479,10 @@ export default function Dictation({ rows, best, finish }: Props) {
                     maxLength={120}
                     onChange={(e) => type(e.target.value)}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter" && e.nativeEvent.isComposing)
+                      if (
+                        e.key === "Enter" &&
+                        (e.nativeEvent.isComposing || e.keyCode === 229)
+                      )
                         e.preventDefault();
                     }}
                   />
@@ -416,6 +503,20 @@ export default function Dictation({ rows, best, finish }: Props) {
                     >
                       Kiểm tra
                     </button>
+                  </div>
+                  <div className="kbdBar">
+                    <span>
+                      <kbd>Ctrl</kbd>Gợi ý tiếp
+                    </span>
+                    <span>
+                      <kbd>Alt+R</kbd>Nghe lại
+                    </span>
+                    <span>
+                      <kbd>Enter</kbd>Kiểm tra / Tiếp
+                    </span>
+                    <span>
+                      <kbd>Esc</kbd>Bỏ qua
+                    </span>
                   </div>
                 </form>
               ) : (

@@ -33,6 +33,7 @@ try {
     await page.reload({ waitUntil: "networkidle" });
     await click("Kho học");
     await click("Sổ từ");
+    await page.locator(".word:not(.head)").first().waitFor({ timeout: 5000 });
     assert.equal(await page.locator(".word:not(.head)").count(), 1);
     await click("Tổng quan");
     await click("Tiếp tục học");

@@ -180,8 +180,14 @@ export function useProgress(
           set(current);
         } while (pending.length);
         state("ok");
-      } catch {
-        if (active) state("error");
+      } catch (err) {
+        if (active) {
+          state("error");
+          if ((err as { code?: string })?.code === "23514")
+            notify(
+              "Không thể đồng bộ vì dữ liệu vượt giới hạn 2 MB trên máy chủ.",
+            );
+        }
       } finally {
         running = false;
       }

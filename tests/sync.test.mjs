@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { apply, empty, synchronize } from "../app/sync.mjs";
+import {
+  apply,
+  empty,
+  MAX_PROGRESS_BYTES,
+  progressBytes,
+  synchronize,
+} from "../app/sync.mjs";
 test("guest imports preserve cloud schedules and combine histories once", () => {
   const cloud = {
     cards: { 我: { days: 4, due: 5 } },
@@ -63,4 +69,13 @@ test("concurrent revision is rebased before a retry", async () => {
     ).saved,
     ["他", "我"],
   );
+});
+test("progressBytes measures UTF-8 JSON size against the 2MB safety cap", () => {
+  assert(MAX_PROGRESS_BYTES < 2_000_000);
+  const small = { ...empty, saved: ["你好"] };
+  const expected = Buffer.byteLength(JSON.stringify(small), "utf8");
+  assert.equal(progressBytes(small), expected);
+  assert(progressBytes(small) < MAX_PROGRESS_BYTES);
+  const large = { ...empty, saved: ["好".repeat(700_000)] };
+  assert(progressBytes(large) > MAX_PROGRESS_BYTES);
 });

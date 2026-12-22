@@ -15,6 +15,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { topics, importRows } from "./decks.mjs";
+import { apply, MAX_PROGRESS_BYTES, progressBytes } from "./sync.mjs";
+import { useModal } from "./modal-dialog";
 import { indexWords, normalize, keyOf, searchWords } from "./vocab.mjs";
 import type { Progress, Deck, DeckChange, EntryInfo } from "./account";
 import { parseText, readFile, download } from "./deck-files";
@@ -23,7 +25,7 @@ type Props = {
   index: ReturnType<typeof indexWords>;
   p: Progress;
   change: (c: DeckChange) => void;
-  start: (name: string, rows: string[][]) => void;
+  start: (name: string, rows: string[][], mode?: "flashcard" | "active") => void;
   speak: (s: string, pin?: string) => void;
   notify: (s: string) => void;
 };
@@ -169,8 +171,18 @@ function Contents({
     [text, fill] = useState(""),
     [editing, edit] = useState(""),
     [loading, busy] = useState(false);
-  const send = (c: Omit<DeckChange, "id" | "type">) =>
-    change({ ...c, type: "deck", id });
+  const { askConfirm, askPrompt } = useModal();
+  const send = (c: Omit<DeckChange, "id" | "type">) => {
+    const event: DeckChange = { ...c, type: "deck", id };
+    if (!c.remove && progressBytes(apply(p, event)) > MAX_PROGRESS_BYTES) {
+      notify(
+        "Dữ liệu sắp chạm giới hạn 2 MB nên chưa thể thêm. Hãy bớt ghi chú hoặc xóa bớt bộ từ tự nhập.",
+      );
+      return false;
+    }
+    change(event);
+    return true;
+  };
   const patch = (k: string, value: EntryInfo | null) =>
     send({ items: { [k]: value } });
   const items = deck.items,
@@ -218,7 +230,7 @@ function Contents({
       return;
     }
     if (count) {
-      send({ add: true, items: result.additions });
+      if (!send({ add: true, items: result.additions })) return;
       fill("");
       search("");
       choose("active");
@@ -280,8 +292,8 @@ function Contents({
           ) : (
             <>
               <button
-                onClick={() => {
-                  const name = prompt("Đổi tên bộ từ", deck.name)?.trim();
+                onClick={async () => {
+                  const name = await askPrompt("Đổi tên bộ từ", deck.name, 70);
                   if (name) send({ name: name.slice(0, 70) });
                 }}
               >
@@ -289,12 +301,13 @@ function Contents({
                 Đổi tên
               </button>
               <button
-                onClick={() => {
+                onClick={async () => {
                   if (
-                    confirm(
+                    await askConfirm(
                       "Xóa bộ “" +
                         deck.name +
                         "” và các từ tự nhập trong bộ? Lịch ôn HSK vẫn được giữ.",
+                      "Xóa bộ",
                     )
                   ) {
                     send({ remove: true });
@@ -436,11 +449,12 @@ function Contents({
                       return;
                     }
                     if (!editing) add([values]);
-                    else {
+                    else if (
                       patch(editing, {
                         note: values[3],
                         ...(showFields ? { custom: values.slice(0, 3) } : {}),
-                      });
+                      })
+                    ) {
                       set("");
                       edit("");
                     }
@@ -501,6 +515,19 @@ function Contents({
             </>
           )}
         </select>
+        {matches.length >= 2 && (
+          <button
+            onClick={() =>
+              start(
+                deck.name + " · Học 4 bước",
+                matches.slice(0, 10).map(card),
+                "active",
+              )
+            }
+          >
+            Học 4 bước
+          </button>
+        )}
         <button
           className="primary"
           disabled={!matches.length}
@@ -568,8 +595,13 @@ function Contents({
                   </button>
                   <button
                     title="Gỡ khỏi bộ"
-                    onClick={() => {
-                      if (confirm("Gỡ " + w[0] + " khỏi bộ này?")) {
+                    onClick={async () => {
+                      if (
+                        await askConfirm(
+                          "Gỡ " + w[0] + " khỏi bộ này?",
+                          "Gỡ",
+                        )
+                      ) {
                         patch(k, null);
                         if (editing === k) toggle("");
                       }
