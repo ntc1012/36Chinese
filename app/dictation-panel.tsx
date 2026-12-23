@@ -382,6 +382,7 @@ export default function Dictation({ rows, best, finish }: Props) {
               <div className="dictAudio">
                 <button
                   className="dictPlay"
+                  data-playing={active && !state.paused && !state.error ? "true" : undefined}
                   onClick={() => {
                     listen(q);
                     field.current?.focus();

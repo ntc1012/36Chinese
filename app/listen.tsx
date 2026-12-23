@@ -84,7 +84,10 @@ export function PlayerBar({ card }: { card?: string[] }) {
     ) : null;
   const many = s.rows.length > 1;
   return (
-    <div className={card ? "inlinePlayer" : "wordPlayer"}>
+    <div
+      className={card ? "inlinePlayer" : "wordPlayer"}
+      data-playing={!s.paused && !s.error ? "true" : undefined}
+    >
       <div className="listenInfo">
         {!card && (
           <strong>
@@ -110,6 +113,7 @@ export function PlayerBar({ card }: { card?: string[] }) {
           </button>
         )}
         <button
+          className="listenPlay"
           aria-label={s.paused ? "Phát tiếp" : "Tạm dừng"}
           onClick={player.toggle}
         >

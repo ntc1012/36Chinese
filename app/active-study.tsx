@@ -286,6 +286,7 @@ export function ActiveStudy({
         ))}
       </div>
 
+      <div key={step} className="asStepStage">
       {step === 0 && introWord && (
         <div className="asCard">
           <small>
@@ -577,6 +578,7 @@ export function ActiveStudy({
           </button>
         </div>
       )}
+      </div>
     </div>
   );
 }

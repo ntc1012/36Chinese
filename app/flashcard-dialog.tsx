@@ -104,7 +104,7 @@ export function FlashcardDialog({
         <>
           <progress value={index} max={queue.length || 1} />
           {current ? (
-            <div className="card">
+            <div key={index + ":" + keyOf(current)} className="card cardStage">
               <small>
                 {current[5] && "HSK " + current[5] + " · "}Thẻ {index + 1} /{" "}
                 {queue.length}
@@ -186,7 +186,7 @@ export function FlashcardDialog({
                 </select>
               )}
               {show ? (
-                <>
+                <div className="cardReveal">
                   <h2>
                     {current[1]} · {current[2]}
                   </h2>
@@ -210,7 +210,7 @@ export function FlashcardDialog({
                       Đã nhớ
                     </button>
                   </div>
-                </>
+                </div>
               ) : (
                 <button className="primary" onClick={() => flip(true)}>
                   Xem nghĩa <ArrowRight size={17} />

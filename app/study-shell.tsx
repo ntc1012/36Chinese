@@ -503,7 +503,9 @@ function StudyProvider({
                 })}
               </div>
             )}
+            <div key={pathname} className="routeStage">
             {children}
+          </div>
           </main>
           {page !== 11 && <PlayerBar />}
           <FlashcardDialog

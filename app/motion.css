@@ -1,0 +1,339 @@
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --dur-slow: 340ms;
+}
+
+@keyframes routeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cellPop {
+  0% {
+    transform: scale(0.86);
+  }
+  65% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes matchPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes microShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes bookmarkPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes themeSpin {
+  from {
+    opacity: 0.4;
+    transform: rotate(-50deg) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes soundPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--green, #246152) 28%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+/* Route, dialog, toast & player transitions */
+.routeStage {
+  min-width: 0;
+  animation: routeEnter var(--dur-mid) var(--ease-out);
+}
+
+dialog {
+  transition:
+    opacity 180ms ease-out,
+    transform 220ms var(--ease-out),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+}
+
+dialog::backdrop {
+  transition:
+    opacity 180ms ease-out,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+[role="status"] {
+  animation: toastIn var(--dur-mid) var(--ease-out);
+}
+
+.wordPlayer {
+  animation: toastIn var(--dur-mid) var(--ease-out);
+}
+
+/* Tactile micro-interactions & safe hover */
+button {
+  transition:
+    background var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tiles button > svg:last-child,
+.heading button svg,
+.primary svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.tiles button:hover > svg:last-child,
+.heading button:hover svg {
+  transform: translateX(3px);
+}
+
+.saved svg {
+  animation: bookmarkPop 240ms var(--ease-out);
+}
+
+.dictPlay[data-playing="true"],
+.wordPlayer[data-playing="true"] .listenPlay,
+.inlinePlayer[data-playing="true"] .listenPlay {
+  animation: soundPulse 1.25s ease-out infinite;
+}
+
+/* Learning feedback animations */
+.cardStage {
+  animation: cardIn var(--dur-mid) var(--ease-out);
+}
+
+.cardReveal {
+  animation: revealUp 180ms var(--ease-out);
+}
+
+.asStepStage {
+  animation: routeEnter var(--dur-mid) var(--ease-out);
+}
+
+.maskCell {
+  transition:
+    background var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.maskCell[data-state="matched"],
+.maskCell[data-state="revealed"] {
+  animation: cellPop 150ms var(--ease-out);
+}
+
+.asTile[data-wrong="true"],
+.asOpt[data-state="wrong"] {
+  animation: microShake 240ms ease-out;
+}
+
+.asTile[data-matched="true"],
+.asOpt[data-state="right"] {
+  animation: matchPop 180ms var(--ease-out);
+}
+
+.asFeedback,
+.dictFeedback,
+.trFeedback {
+  animation: revealUp 180ms var(--ease-out);
+}
+
+.asSummaryRow {
+  animation: revealUp 200ms var(--ease-out) both;
+}
+
+.asSummaryRow:nth-child(2) {
+  animation-delay: 30ms;
+}
+
+.asSummaryRow:nth-child(3) {
+  animation-delay: 60ms;
+}
+
+.asSummaryRow:nth-child(4) {
+  animation-delay: 90ms;
+}
+
+.asSummaryRow:nth-child(5) {
+  animation-delay: 120ms;
+}
+
+.asSummaryRow:nth-child(6) {
+  animation-delay: 150ms;
+}
+
+.asSummaryRow:nth-child(n + 7) {
+  animation-delay: 180ms;
+}
+
+/* Dashboard & theme transitions */
+body,
+aside,
+.dashBox,
+.hero,
+.table {
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.bars i {
+  transition:
+    height 280ms var(--ease-out),
+    background 180ms ease;
+}
+
+.themeSwitch svg {
+  animation: themeSpin 220ms var(--ease-out);
+}
+
+.bonus[data-complete="true"] {
+  animation: matchPop 280ms var(--ease-out);
+}
+
+/* Reduced motion: remove spatial movement, preserve legible state changes */
+@media (prefers-reduced-motion: reduce) {
+  .routeStage,
+  .cardStage,
+  .cardReveal,
+  .asStepStage,
+  .asFeedback,
+  .dictFeedback,
+  .trFeedback,
+  .asSummaryRow,
+  [role="status"],
+  .wordPlayer,
+  .saved svg,
+  .themeSwitch svg,
+  .maskCell,
+  .asTile,
+  .asOpt,
+  .bonus,
+  .dictPlay,
+  .listenPlay,
+  dialog,
+  dialog::backdrop,
+  button,
+  .bars i,
+  .tiles button > svg:last-child,
+  .heading button svg,
+  .primary svg {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  button:active:not(:disabled),
+  .tiles button:hover > svg:last-child,
+  .heading button:hover svg {
+    transform: none !important;
+  }
+}

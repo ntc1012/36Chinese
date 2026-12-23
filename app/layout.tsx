@@ -7,6 +7,7 @@ import type { Metadata, Viewport } from "next";
 import { ModalProvider } from "./modal-dialog";
 import { StudyShell } from "./study-shell";
 import "./style.css";
+import "./motion.css";
 
 export const metadata: Metadata = {
   title: "36Chinese · Học tiếng Trung",

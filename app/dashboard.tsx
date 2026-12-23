@@ -73,7 +73,7 @@ export function Theme() {
         } catch {}
       }}
     >
-      {dark ? <Sun size={20} /> : <Moon size={20} />}
+      {dark ? <Sun key="sun" size={20} /> : <Moon key="moon" size={20} />}
     </button>
   );
 }
@@ -117,7 +117,7 @@ export function Missions({ s, go }: Props) {
             </button>
           );
         })}
-        <div className="bonus">
+        <div className="bonus" data-complete={t.completed === 3 || undefined}>
           <Star size={15} fill="currentColor" />
           {t.completed === 3
             ? "Đã nhận 50 XP thưởng"
