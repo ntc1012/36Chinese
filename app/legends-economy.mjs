@@ -1,7 +1,7 @@
 // Currency and uncapped stats use integers. JSON checkpoints encode these as decimal strings.
 export const unit = 12000,
   capacity = 100 * unit;
-export const typingGold = [5, 10, 15, 20, 30];
+export const typingGold = [5, 10, 15, 20, 30, 25, 10];
 export const stats = {
   power: { name: "Công kích", base: 40, step: 20 },
   vitality: { name: "Sinh lực", base: 35, step: 9 },

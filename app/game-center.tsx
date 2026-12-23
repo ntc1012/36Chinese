@@ -1,4 +1,12 @@
-import { useState, useRef, useEffect, useReducer } from "react";
+import { useStudy } from "./study-shell";
+import {
+  sources,
+  poolOf,
+  pronunciation,
+  label,
+  quizzes,
+} from "./game-questions.mjs";
+import { useMemo, useState, useRef, useEffect, useReducer } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -75,6 +83,19 @@ function Backdrop({ g, w }: { g: Game; w: Wallet }) {
 }
 export default function GameCenter({ account }: { account: string }) {
   const [g, setGame] = useState<Game>(null);
+  const { catalog, p, due } = useStudy();
+  const [source, select] = useState("1");
+  const [quiz, setQuiz] = useState<keyof typeof quizzes>("meaning");
+  const [clipsOnly, filterClips] = useState(false);
+  const options = useMemo(
+    () => sources(catalog, p.decks, due),
+    [catalog, p.decks, due],
+  );
+  const selected = options.find((o) => o.id === source);
+  const pool = useMemo(() => poolOf(selected?.rows ?? []), [selected?.rows]);
+  const clips = useMemo(() => pool.filter((w) => w.audio), [pool]);
+  const active = clipsOnly ? clips : pool;
+  const [audioSource, setAudioSource] = useState("");
   const [level, choose] = useState(1);
   const [player] = useState(() => createPlayer());
   const [error, warn] = useState("");
@@ -104,13 +125,18 @@ export default function GameCenter({ account }: { account: string }) {
     player.stop();
     if (store.ops.length) flush();
     message("");
-    setGame(mode ? battle(mode, level) : null);
+    if (mode && !active.length) return;
+    const run = mode ? battle(mode, level, active, quiz) : null;
+    setGame(run);
+    if (run?.listening) player.speak(run.word.han, run.word.pin);
     window.scrollTo(0, 0);
   }
   useEffect(() => {
-    const unsubscribe = player.subscribe(() =>
-      warn(player.snapshot().error || ""),
-    );
+    const unsubscribe = player.subscribe(() => {
+      const state = player.snapshot();
+      warn(state.error);
+      if (state.source) setAudioSource(state.source);
+    });
     return () => {
       unsubscribe();
       player.stop();
@@ -162,6 +188,7 @@ export default function GameCenter({ account }: { account: string }) {
   }, [g, store, player]);
   function submit(value: string | null) {
     if (g.reply || g.paused) return;
+    player.stop();
     const event = answer(g, w, value);
     if (event) save({ type: "answer", event });
     render();
@@ -170,10 +197,13 @@ export default function GameCenter({ account }: { account: string }) {
     player.stop();
     if (entry.current) entry.current.value = "";
     next(g);
+    if (!g.finished && g.listening) player.speak(g.word.han, g.word.pin);
     render();
     if (!g.finished) entry.current?.focus();
   }
   const listen = () => player.speak(word.han, word.pin);
+  const tone = typing ? level === 6 : quiz === "tone";
+  const sounds = useMemo(() => (word ? pronunciation(word) : null), [word]);
   const reward = (
     <Shop
       w={w}
@@ -208,10 +238,46 @@ export default function GameCenter({ account }: { account: string }) {
                 <br />
                 <em>LEGENDS</em>
               </h2>
-              <p>Sân đình hoa đào · {lexicon.length} từ nhập môn</p>
+              <p>
+                Sân đình hoa đào · {catalog.all.length.toLocaleString("vi-VN")}{" "}
+                từ HSK
+              </p>
             </div>
           </div>
           <Purse w={w} />
+          <div className="legSource">
+            <label>
+              Nguồn từ chung
+              <select value={source} onChange={(e) => select(e.target.value)}>
+                {!selected && (
+                  <option value={source}>Bộ từ không còn khả dụng</option>
+                )}
+                {options.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.name} · {o.rows.length}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={clipsOnly}
+                onChange={(e) => filterClips(e.target.checked)}
+              />{" "}
+              Chỉ từ có bản thu Audio-CMN ({clips.length}/{pool.length})
+            </label>
+            <small role="status">
+              {active.length
+                ? active.length.toLocaleString("vi-VN") +
+                  " từ · Ưu tiên Audio-CMN, dùng giọng trình duyệt khi cần."
+                : "Không có từ phù hợp. Đổi nguồn hoặc bỏ bộ lọc âm thanh."}
+              {source === "due" && " Chơi để luyện thêm, giữ nguyên lịch ôn."}
+              {active.length > 0 &&
+                active.length < 4 &&
+                " Đáp án nhiễu có thể lấy từ bộ nhập môn."}
+            </small>
+          </div>
           <div className="legChoose">
             <div>
               <h2>
@@ -232,7 +298,7 @@ export default function GameCenter({ account }: { account: string }) {
                   </option>
                 ))}
               </select>
-              <button onClick={() => start("typing")}>
+              <button disabled={!active.length} onClick={() => start("typing")}>
                 Luyện gõ <ArrowRight size={18} />
               </button>
             </div>
@@ -241,13 +307,26 @@ export default function GameCenter({ account }: { account: string }) {
                 <Swords /> Idle Battle
               </h2>
               <p>
-                Tự động đánh quái kiếm vàng. Chọn nghĩa đúng để hồi 10 Linh lực.
+                Tự động đánh quái kiếm vàng. Trả lời đúng để hồi 10 Linh lực.
                 Chuỗi 5 câu đúng nhân đôi sát thương trong 30 giây.
               </p>
               <strong>
                 Ải {stage(w)} · Đã hạ {w.kills} yêu linh
               </strong>
-              <button onClick={() => start("idle")}>
+              <select
+                aria-label="Dạng câu hỏi Idle"
+                value={quiz}
+                onChange={(e) =>
+                  setQuiz(e.target.value as keyof typeof quizzes)
+                }
+              >
+                {Object.entries(quizzes).map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+              <button disabled={!active.length} onClick={() => start("idle")}>
                 Vào trận <ArrowRight size={18} />
               </button>
             </div>
@@ -316,12 +395,17 @@ export default function GameCenter({ account }: { account: string }) {
                 </p>
                 {Array.from(g.missed as Set<(typeof lexicon)[number]>).map(
                   (v) => (
-                    <p key={v.han}>
+                    <p key={v.han + v.pin + v.vi}>
                       {v.han} · {v.pin} · {v.vi}
                     </p>
                   ),
                 )}
-                <button onClick={() => start("typing")}>Chơi lại</button>
+                <button
+                  disabled={!active.length}
+                  onClick={() => start("typing")}
+                >
+                  Chơi lại
+                </button>
               </div>
             ) : (
               <div className="legQuiz">
@@ -332,27 +416,54 @@ export default function GameCenter({ account }: { account: string }) {
                   </strong>
                 )}
                 <div className="legLabel">
-                  {typing ? levels[level][1] : "Chọn nghĩa tiếng Việt"}
-                  {typing && level !== 4 && !reply && (
+                  {typing ? levels[level][1] : quizzes[quiz]}
+                  {typing && !g.listening && !reply && (
                     <b>{Math.ceil(g.remaining / 1000)}s</b>
                   )}
                 </div>
                 <div className="legPrompt">
                   <strong>
-                    {reply || !typing || level < 3
+                    {reply
                       ? word.han
-                      : level === 3
-                        ? word.vi
-                        : "Nghe từ"}
+                      : tone
+                        ? sounds.plain
+                        : g.listening
+                          ? "Nghe từ"
+                          : typing && level === 3
+                            ? word.vi
+                            : word.han}
                   </strong>
-                  {(reply || !typing || level === 0 || level === 4) && (
+                  {(reply || g.listening || !typing || level === 0) && (
                     <button aria-label="Nghe từ" onClick={listen}>
                       <Volume2 size={20} />
                     </button>
                   )}
-                  {typing && level === 0 && !reply && <b>{word.pin}</b>}
                 </div>
-                {error && <p role="alert">{error}</p>}
+                {!reply && (
+                  <>
+                    {((typing && level === 0) ||
+                      (!typing && quiz === "meaning")) && <b>{word.pin}</b>}
+                    {((typing && level !== 3 && level !== 6) ||
+                      (!typing && quiz === "pinyin")) && <p>{word.vi}</p>}
+                    {typing && level === 3 && <p>{word.pin}</p>}
+                    {tone && (
+                      <p>
+                        Mỗi âm tiết một số · 1–4 là bốn thanh, 5 là thanh nhẹ
+                      </p>
+                    )}
+                  </>
+                )}
+                {g.listening && !reply && (
+                  <small>{audioSource} · Nhấn loa để nghe lại</small>
+                )}
+                {error && (
+                  <p role="alert">
+                    {error}{" "}
+                    {g.listening && !reply && (
+                      <button onClick={proceed}>Đổi câu miễn phí</button>
+                    )}
+                  </p>
+                )}
                 {typing ? (
                   <form
                     onSubmit={(e) => {
@@ -374,13 +485,16 @@ export default function GameCenter({ account }: { account: string }) {
                       autoCapitalize="none"
                       spellCheck={false}
                       readOnly={!!reply}
-                      maxLength={50}
+                      maxLength={200}
+                      inputMode={level === 6 ? "numeric" : "text"}
                       placeholder={
-                        level >= 3
-                          ? "Nhập chữ Hán"
-                          : level === 2
-                            ? "píngguǒ hoặc ping2guo3"
-                            : "Gõ Pinyin"
+                        level === 6
+                          ? "Ví dụ 23"
+                          : level === 3 || level === 4
+                            ? "Nhập chữ Hán"
+                            : level === 2 || level === 5
+                              ? "píngguǒ hoặc ping2guo3"
+                              : "Gõ Pinyin"
                       }
                       onCompositionStart={() => (composing.current = true)}
                       onCompositionEnd={() => (composing.current = false)}
@@ -398,20 +512,20 @@ export default function GameCenter({ account }: { account: string }) {
                   <div className="legChoices">
                     {g.choices.map((v) => (
                       <button
-                        key={v.han}
+                        key={label(v, quiz)}
                         disabled={!!reply}
                         data-mark={
                           reply
                             ? v === word
                               ? "right"
-                              : v.han === reply.text
+                              : (tone ? label(v, quiz) : v.han) === reply.text
                                 ? "wrong"
                                 : ""
                             : ""
                         }
-                        onClick={() => submit(v.han)}
+                        onClick={() => submit(tone ? label(v, quiz) : v.han)}
                       >
-                        {v.vi}
+                        {label(v, quiz)}
                       </button>
                     ))}
                   </div>
@@ -426,8 +540,10 @@ export default function GameCenter({ account }: { account: string }) {
                           : "Chưa đúng"}{" "}
                       · {word.han} · {word.pin} · {word.vi}
                     </b>
-                    {typing && level === 2 && (
-                      <small>Dạng số · {numbered(word)}</small>
+                    {(tone || (typing && [2, 5].includes(level))) && (
+                      <small>
+                        Dạng số · {numbered(word)} · Thanh {sounds.tones}
+                      </small>
                     )}
                     {reply.ok && (
                       <p>
@@ -460,6 +576,11 @@ export default function GameCenter({ account }: { account: string }) {
                 )}
               </div>
             ))}
+          {!g.paused && !g.finished && (
+            <small>
+              Đúng {g.correct}/{g.attempts} · {g.pool.length} từ trong trận
+            </small>
+          )}
           {!g.paused && reward}
         </>
       )}

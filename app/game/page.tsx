@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useStudy } from "../study-shell";
+import { CatalogGate, useStudy } from "../study-shell";
 
 const GameCenter = dynamic(() => import("../game-center"), {
   ssr: false,
@@ -9,5 +9,9 @@ const GameCenter = dynamic(() => import("../game-center"), {
 
 export default function GamePage() {
   const { user } = useStudy();
-  return <GameCenter account={user?.id ?? "guest"} />;
+  return (
+    <CatalogGate>
+      <GameCenter key={user?.id ?? "guest"} account={user?.id ?? "guest"} />
+    </CatalogGate>
+  );
 }

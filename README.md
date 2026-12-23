@@ -137,3 +137,11 @@ Trong **Game → Tu luyện nhân vật**, chọn ×1, ×10, ×100 hoặc MAX, s
 - Máy khách tính kết quả cho game chơi đơn. Quyền truy cập từng tài khoản do Supabase quản lý. Hệ thống chưa xác minh thành tích bằng máy chủ độc lập và chưa phù hợp cho giao dịch tiền thật hay xếp hạng cạnh tranh.
 
 Chạy `npm test` để kiểm tra công thức và đồng bộ. Bài kiểm tra `tests/account.mjs` mô phỏng máy chủ cho hai trình duyệt, bao gồm nâng cấp ngoại tuyến và kết nối lại.
+
+## G04 · Kho từ dùng chung trong Game
+
+Tại **/game**, mặc định là HSK 1. Chọn tất cả 11.092 mục HSK, một cấp, một trong 32 chủ đề, bộ cá nhân hoặc danh sách đến hạn. Trận dùng danh sách lúc bắt đầu. Mục đã lưu trữ trong bộ cá nhân được bỏ qua. Chơi với từ đến hạn không thay đổi lịch ôn.
+
+- Typing Battle có thêm nghe rồi gõ Pinyin có thanh và nghe rồi nhập chuỗi thanh. Ví dụ với 朋友, nhập péngyou hoặc peng2you5 khi luyện Pinyin, nhập 25 khi luyện thanh. Thanh nhẹ chấp nhận cả 0 và 5. Các câu nghe không đếm ngược.
+- Idle Battle hỗ trợ chọn nghĩa, Pinyin, nghe chọn chữ Hán và nghe chọn chuỗi thanh. Khi thiếu lựa chọn phân biệt được, game bổ sung đáp án nhiễu từ bộ nhập môn.
+- Bộ lọc Audio-CMN dùng chỉ mục bản thu của kho từ. Người chơi có thể nghe lại. Khi thiếu hoặc không tải được bản thu, ứng dụng thử giọng tiếng Trung của trình duyệt. Nếu phát thất bại, có thể đổi câu nghe mà vẫn giữ tim.

@@ -1,7 +1,7 @@
 import { idle, rewardWord, dayKey, typingGold } from "./legends-economy.mjs";
 export * from "./legends-economy.mjs";
-import { splitPinyin } from "./dictation.mjs";
-import { parseInput } from "./pinyin.mjs";
+import { choices, matches, label } from "./game-questions.mjs";
+export { matches, numbered } from "./game-questions.mjs";
 export const lexicon = `苹果 píngguǒ Quả táo
 香蕉 xiāngjiāo Chuối
 西瓜 xīguā Dưa hấu
@@ -53,12 +53,20 @@ export const levels = [
   ["Thanh điệu", "Gõ Pinyin có dấu hoặc số"],
   ["Chữ Hán", "Nhìn nghĩa, nhập chữ Hán"],
   ["Nghe", "Nghe và nhập chữ Hán"],
+  ["Nghe Pinyin", "Nghe và gõ Pinyin có thanh"],
+  ["Chuỗi thanh", "Nghe và nhập số thanh"],
 ].map(([title, desc], i) => [title, desc, typingGold[i]]);
-export function battle(mode, level = 1) {
+export function battle(mode, level = 1, pool = lexicon, quiz = "meaning") {
+  if (!pool.length) throw new Error("Bộ từ trống");
   const g = {
     mode,
     level,
-    queue: shuffle(lexicon),
+    pool,
+    quiz,
+    attempts: 0,
+    listening:
+      mode === "typing" ? level >= 4 : ["listen", "tone"].includes(quiz),
+    queue: shuffle(pool),
     word: null,
     choices: [],
     reply: null,
@@ -82,45 +90,24 @@ export function next(g) {
     return;
   }
   if (!g.queue.length) {
-    g.queue = shuffle(lexicon);
+    g.queue = shuffle(g.pool);
     if (g.queue[0] === g.word) g.queue.push(g.queue.shift());
   }
   g.word = g.queue.shift();
-  g.choices = shuffle([
-    g.word,
-    ...shuffle(lexicon.filter((w) => w !== g.word)).slice(0, 3),
-  ]);
+  g.choices =
+    g.mode === "idle" ? shuffle(choices(g.word, g.quiz, g.pool, lexicon)) : [];
   g.remaining = g.level >= 3 ? 30000 : 20000;
   g.reply = null;
-}
-export function numbered(word) {
-  return splitPinyin(word.pin)
-    .map((p) => {
-      const { base, tone } = parseInput(p);
-      return base + (tone || 5);
-    })
-    .join("");
-}
-export function matches(word, level, raw) {
-  const value = raw
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/[\s'’]/gu, "");
-  if (level >= 3) return value === word.han;
-  if (!value || value.length > 50) return false;
-  const plain = word.pin
-    .normalize("NFD")
-    .replace(/[\u0300\u0301\u0304\u030c]/g, "")
-    .normalize("NFC");
-  if (level < 2 && value === plain) return true;
-  return value === word.pin || value.replaceAll("0", "5") === numbered(word);
 }
 export function answer(g, w, text, day = dayKey()) {
   if (g.finished || g.paused || g.reply) return;
   const typing = g.mode === "typing";
+  g.attempts++;
   const ok =
     text !== null &&
-    (typing ? matches(g.word, g.level, text) : text === g.word.han);
+    (typing
+      ? matches(g.word, g.level, text)
+      : text === (g.quiz === "tone" ? label(g.word, g.quiz) : g.word.han));
   let result = { gold: BigInt(0), gem: false, gain: 0, boost: false };
   if (ok) {
     g.correct++;
@@ -151,7 +138,7 @@ export function advance(g, w, ms) {
   if (g.paused || g.finished || !Number.isInteger(ms) || ms <= 0 || ms > 1000)
     return;
   if (g.mode === "typing") {
-    if (!g.reply && g.level !== 4) {
+    if (!g.reply && !g.listening) {
       g.remaining = Math.max(0, g.remaining - ms);
       if (!g.remaining) answer(g, w, null);
     }

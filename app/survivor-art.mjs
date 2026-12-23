@@ -299,7 +299,7 @@ export function scene(canvas, g, w) {
       c.fillStyle = "#fff2cf";
       c.textAlign = "center";
       c.font = "bold 20px sans-serif";
-      c.fillText(g.word.han, x, 84);
+      c.fillText(g.word.han, x, 84, 60);
     }
   }
   id = requestAnimationFrame(frame);
