@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Lightbulb, RotateCcw, Volume2 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { buildMask, nextHintCount } from "./hint-mask.mjs";
+import { PinyinBar } from "./pinyin-bar";
+import { convertPinyinLive } from "./pinyin.mjs";
 import {
   checkRecall,
   matchGroups,
@@ -490,7 +492,12 @@ export function ActiveStudy({
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                onChange={(e) => setRecallInput(e.target.value)}
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  const composing =
+                    (e.nativeEvent as InputEvent).isComposing || false;
+                  setRecallInput(composing ? raw : convertPinyinLive(raw));
+                }}
                 onKeyDown={(e) => {
                   if (
                     e.key === "Enter" &&
@@ -499,6 +506,11 @@ export function ActiveStudy({
                     e.preventDefault();
                   }
                 }}
+              />
+              <PinyinBar
+                value={recallInput}
+                onChange={setRecallInput}
+                inputRef={inputRef}
               />
               <div className="asActions">
                 <button type="button" onClick={skipRecall}>

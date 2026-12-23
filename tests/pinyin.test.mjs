@@ -13,6 +13,8 @@ import {
   audioName,
   pairs,
   sandhi,
+  convertPinyinLive,
+  applyToneToLast,
 } from "../app/pinyin.mjs";
 import { empty, apply } from "../app/sync.mjs";
 function audio(file) {
@@ -88,4 +90,17 @@ test("tone records survive flashcard writes and guest import", () => {
     apply(c, { type: "tone", mode: "words", score: 7 }).toneBest.words,
     9,
   );
+});
+test("live Pinyin conversion and tone toolbar helpers", () => {
+  assert.equal(convertPinyinLive("hao3 ting1"), "hǎo tīng");
+  assert.equal(convertPinyinLive("ni3hao3"), "nǐhǎo");
+  assert.equal(convertPinyinLive("nv3"), "nǚ");
+  assert.equal(convertPinyinLive("lv4"), "lǜ");
+  assert.equal(convertPinyinLive("nu:3"), "nǚ");
+  assert.equal(convertPinyinLive("ma5"), "ma");
+  assert.equal(convertPinyinLive("你好"), "你好");
+  assert.equal(applyToneToLast("hao", 3), "hǎo");
+  assert.equal(applyToneToLast("hǎo", 2), "háo");
+  assert.equal(applyToneToLast("n", "ü"), "nü");
+  assert.equal(applyToneToLast("nu", "ü"), "nü");
 });

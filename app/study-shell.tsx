@@ -528,6 +528,7 @@ function StudyProvider({
             speak={speak}
             sound={sound}
             mark={mark}
+            notify={notify}
             toast={toast}
           />
           {toast}

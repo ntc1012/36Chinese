@@ -869,3 +869,145 @@ nav .navHsk {
   opacity: 0.5;
   cursor: default;
 }
+.addDeckWrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 14px auto 0;
+}
+.addDeckBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--soft, #f5f4ee);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.addDeckBtn:hover,
+.addDeckBtn[aria-expanded="true"] {
+  border-color: var(--line, #d7b9a0);
+  background: var(--warm, #fbeee9);
+  color: var(--red);
+}
+.addDeckChevron {
+  color: var(--muted);
+  transition: transform 180ms var(--ease-out, ease);
+}
+.addDeckBtn[aria-expanded="true"] .addDeckChevron {
+  transform: rotate(180deg);
+  color: currentColor;
+}
+.addDeckBadge {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--mint, #eaf2ea);
+  color: var(--green, #246152);
+}
+.addDeckMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  max-width: min(300px, 84vw);
+  max-height: 190px;
+  overflow: auto;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel, #fff);
+  box-shadow: 0 12px 30px #1427231f;
+  display: grid;
+  gap: 2px;
+  z-index: 20;
+  text-align: left;
+  animation: revealUp 160ms var(--ease-out, ease);
+}
+.addDeckMenu button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.addDeckMenu .addDeckIcon {
+  width: 15px;
+  height: 15px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.addDeckMenu .addDeckName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.addDeckMenu .inDeck {
+  color: var(--green, #246152);
+  opacity: 0.78;
+  cursor: default;
+}
+.addDeckMenu hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 4px 6px;
+}
+.addDeckMenu .addDeckNew {
+  color: var(--red);
+  font-weight: 600;
+}
+.pinyinHelper {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+.pinyinBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.pinyinBar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--soft, #f5f4ee);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.pinyinBar button small {
+  display: inline;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pinyinBar button:hover {
+  border-color: var(--line, #d7b9a0);
+  background: var(--warm, #fbeee9);
+  color: var(--red);
+}
+.pinyinBar button:hover small {
+  color: currentColor;
+}
+.pinyinTip {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}

@@ -229,3 +229,25 @@ export const tips = {
   c: "Đặt lưỡi như z nhưng bật hơi rõ.",
   s: "Đưa lưỡi gần mặt sau răng và đẩy hơi đều qua khe nhỏ.",
 };
+export function convertPinyinLive(text) {
+  return String(text || "").replace(
+    /((?:[a-zü]|u:)+)([0-5])/gi,
+    (_, raw, digit) => {
+      const base = raw
+        .toLowerCase()
+        .replace(/u:|v/g, "ü")
+        .replace(/([jqxy])ü/g, "$1u");
+      return markTone(base, Number(digit) || 5);
+    },
+  );
+}
+export function applyToneToLast(text, tone) {
+  const s = String(text || "");
+  if (tone === "ü") {
+    return /[uv]$/i.test(s) ? s.slice(0, -1) + "ü" : s + "ü";
+  }
+  if (![1, 2, 3, 4].includes(tone)) return s;
+  return s.replace(/([a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+)$/i, (syllable) =>
+    markTone(parseInput(syllable).base, tone),
+  );
+}

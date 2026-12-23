@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 import { Options, usePlayer } from "./listen";
 import { bands } from "./vocab.mjs";
-import { parseInput } from "./pinyin.mjs";
+import { convertPinyinLive, parseInput } from "./pinyin.mjs";
+import { PinyinBar } from "./pinyin-bar";
 import { buildMask, nextHintCount } from "./hint-mask.mjs";
 import lessons from "./grammar.json";
 import { modes, wordPool, sentencePool, sample, grade } from "./dictation.mjs";
@@ -478,7 +479,16 @@ export default function Dictation({ rows, best, finish }: Props) {
                     spellCheck={false}
                     value={input}
                     maxLength={120}
-                    onChange={(e) => type(e.target.value)}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      const composing =
+                        (e.nativeEvent as InputEvent).isComposing || false;
+                      type(
+                        mode === "pin" && !composing
+                          ? convertPinyinLive(raw)
+                          : raw,
+                      );
+                    }}
                     onKeyDown={(e) => {
                       if (
                         e.key === "Enter" &&
@@ -487,6 +497,9 @@ export default function Dictation({ rows, best, finish }: Props) {
                         e.preventDefault();
                     }}
                   />
+                  {mode === "pin" && (
+                    <PinyinBar value={input} onChange={type} inputRef={field} />
+                  )}
                   {mode !== "pin" && (
                     <small>Bỏ qua dấu câu và khoảng trắng.</small>
                   )}

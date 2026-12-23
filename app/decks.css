@@ -31,8 +31,7 @@
 }
 .decks input,
 .decks select,
-.decks textarea,
-.addDeck {
+.decks textarea {
   background: var(--panel);
   border: 1px solid var(--border);
   color: var(--ink);
@@ -140,10 +139,6 @@
 }
 .decks button:disabled {
   cursor: default;
-}
-.addDeck {
-  margin: 0 auto 18px;
-  font-size: 14px;
 }
 @media (max-width: 650px) {
   main .subnav {

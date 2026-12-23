@@ -1,5 +1,15 @@
 "use client";
-import { ArrowRight, Check, PenLine, RotateCcw, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  FolderPlus,
+  PenLine,
+  Plus,
+  RotateCcw,
+  X,
+} from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import type { Progress, useProgress } from "./account";
 import { ActiveStudy } from "./active-study";
@@ -28,8 +38,126 @@ type Props = {
   speak: (h: string, pin?: string) => void;
   sound: (h: string, pin?: string) => React.ReactNode;
   mark: (h: string, display?: string) => React.ReactNode;
+  notify: (msg: string) => void;
   toast: React.ReactNode;
 };
+
+function AddToDeck({
+  wordId,
+  decks,
+  change,
+  notify,
+}: {
+  wordId: string;
+  decks: NonNullable<Progress["decks"]>;
+  change: ReturnType<typeof useProgress>["change"];
+  notify: (msg: string) => void;
+}) {
+  const { askPrompt } = useModal();
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const entries = Object.entries(decks);
+  const inDecksCount = entries.filter(([, d]) => !!d.items[wordId]).length;
+
+  useEffect(() => {
+    setOpen(false);
+  }, [wordId]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onPointerDown(e: PointerEvent) {
+      if (!wrapRef.current?.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(false);
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown, true);
+    };
+  }, [open]);
+
+  return (
+    <div className="addDeckWrap" ref={wrapRef}>
+      <button
+        type="button"
+        className="addDeckBtn"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <FolderPlus size={16} />
+        <span>Thêm vào bộ từ</span>
+        {inDecksCount > 0 && (
+          <em className="addDeckBadge">{inDecksCount}</em>
+        )}
+        <ChevronDown size={15} className="addDeckChevron" />
+      </button>
+      {open && (
+        <div className="addDeckMenu" role="menu" aria-label="Chọn bộ từ">
+          {entries.map(([id, d]) => {
+            const hasWord = !!d.items[wordId];
+            return (
+              <button
+                key={id}
+                type="button"
+                role="menuitem"
+                disabled={hasWord}
+                className={hasWord ? "inDeck" : undefined}
+                onClick={() => {
+                  change({
+                    type: "deck",
+                    id,
+                    add: true,
+                    items: { [wordId]: {} },
+                  });
+                  setOpen(false);
+                  notify(`Đã thêm vào “${d.name}”`);
+                }}
+              >
+                <span className="addDeckIcon" aria-hidden="true">
+                  {hasWord ? <Check size={15} /> : null}
+                </span>
+                <span className="addDeckName">{d.name}</span>
+              </button>
+            );
+          })}
+          {entries.length > 0 && <hr />}
+          <button
+            type="button"
+            role="menuitem"
+            className="addDeckNew"
+            onClick={async () => {
+              setOpen(false);
+              const name = await askPrompt("Tên bộ từ mới", "", 70);
+              if (!name) return;
+              change({
+                type: "deck",
+                id: crypto.randomUUID(),
+                create: true,
+                name,
+                add: true,
+                items: { [wordId]: {} },
+              });
+              notify(`Đã tạo bộ “${name}” và thêm từ`);
+            }}
+          >
+            <Plus size={15} />
+            <span>Tạo bộ mới…</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function FlashcardDialog({
   dialogRef,
@@ -51,9 +179,9 @@ export function FlashcardDialog({
   speak,
   sound,
   mark,
+  notify,
   toast,
 }: Props) {
-  const { askPrompt } = useModal();
   const current = queue[index];
   const isActive = mode === "active" && queue.length >= 2;
 
@@ -148,42 +276,12 @@ export function FlashcardDialog({
                 ))}
               </div>
               {!keyOf(current).startsWith("own:") && (
-                <select
-                  className="addDeck"
-                  aria-label="Thêm vào bộ từ"
-                  value=""
-                  onChange={async (e) => {
-                    const value = e.target.value;
-                    const create = value === "new";
-                    const name = create
-                      ? await askPrompt("Tên bộ từ mới", "", 70)
-                      : undefined;
-                    if (create && !name) return;
-                    change({
-                      type: "deck",
-                      id: create ? crypto.randomUUID() : value,
-                      create,
-                      name: name ?? undefined,
-                      add: true,
-                      items: { [keyOf(current)]: {} },
-                    });
-                  }}
-                >
-                  <option value="" disabled>
-                    ＋ Thêm vào bộ từ
-                  </option>
-                  {Object.entries(p.decks ?? {}).map(([id, d]) => (
-                    <option
-                      key={id}
-                      value={id}
-                      disabled={!!d.items[keyOf(current)]}
-                    >
-                      {d.items[keyOf(current)] ? "✓ " : ""}
-                      {d.name}
-                    </option>
-                  ))}
-                  <option value="new">Tạo bộ mới…</option>
-                </select>
+                <AddToDeck
+                  wordId={keyOf(current)}
+                  decks={p.decks ?? {}}
+                  change={change}
+                  notify={notify}
+                />
               )}
               {show ? (
                 <div className="cardReveal">
