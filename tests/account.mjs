@@ -50,6 +50,18 @@ async function device(width) {
         headers: { "access-control-allow-origin": "*" },
       });
     if (u.pathname.endsWith("/user")) return send(user);
+    if (u.pathname.endsWith("/beta_feedback")) {
+      const input = req.postDataJSON();
+      assert.equal(req.method(), "POST");
+      assert.deepEqual(input, {
+        category: "idea",
+        page: "/",
+        subject: "",
+        message: "Góp ý thử nghiệm",
+        version: "B01",
+      });
+      return send({}, 201);
+    }
     assert(u.pathname.endsWith("/learner_progress"));
     if (offline) return send({ message: "offline" }, 403);
     if (req.method() === "GET") return send(row ? [row] : []);
@@ -68,6 +80,14 @@ try {
   await a.click("Lưu 你好");
   await a.click("Đăng nhập bằng Google");
   await a.ready();
+  await a.click("Tiếp theo");
+  await a.click("15 phút");
+  await a.click("Lưu kế hoạch");
+  await a.ready();
+  await a.click("Góp ý");
+  await a.page.locator(".betaDialog textarea").fill("Góp ý thử nghiệm");
+  await a.click("Gửi phản hồi");
+  await a.click("Quay lại học");
   await a.click("Tài khoản · Đã đồng bộ");
   await a.click("Nhập tiến độ khách");
   await a.ready();
@@ -81,6 +101,7 @@ try {
   const b = await device(375);
   await b.click("Đăng nhập bằng Google");
   await b.ready();
+  await b.page.locator(".studyPlan").filter({ hasText: "/15 phút" }).waitFor();
   await b.page.getByLabel("Bỏ lưu 你好").waitFor();
   await b.page.getByText("Tiếp tục học").waitFor();
   offline = true;

@@ -13,6 +13,7 @@ export default function ReadingPage() {
   return (
     <CatalogGate>
       <Reading
+        band={p.plan?.band}
         byId={base.byId}
         decks={p.decks ?? {}}
         progress={p.reading ?? {}}

@@ -8,6 +8,7 @@ export function progressBytes(progress) {
 }
 
 export function apply(progress, change) {
+  if (change.type === "plan") return { ...progress, plan: change.plan };
   if (change.type === "legends")
     return { ...progress, legends: replay(progress.legends, change) };
   const stamp = (d) => d.split("-").reduce((n, v) => n * 100 + Number(v), 0);
@@ -99,6 +100,11 @@ export function apply(progress, change) {
     for (const [date, words] of Object.entries(guest.days))
       days[date] = [...new Set([...(days[date] || []), ...words])];
   }
+  const plan =
+    progress.plan ??
+    (change.type === "import"
+      ? (change.progress.plan ?? progress.plan)
+      : progress.plan);
   const decks = decksAfter(progress.decks, change);
   if (change.type === "deck" && progress.decks?.[change.id]) {
     for (const id of Object.keys(progress.decks[change.id].items)) {
@@ -109,6 +115,7 @@ export function apply(progress, change) {
     }
   }
   return {
+    ...(plan === undefined ? {} : { plan }),
     ...(progress.legends ? { legends: progress.legends } : {}),
     ...practice,
     ...(Object.keys(grammar).length ? { grammar } : {}),

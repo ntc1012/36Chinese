@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { Account, useIdentity, useProgress, type Progress } from "./account";
+import { BetaProvider, BetaTools, ReportWord } from "./beta";
 import { Rank, Theme, useStudyMinutes } from "./dashboard";
 import { words } from "./data";
 import { withPersonal } from "./decks.mjs";
@@ -95,7 +96,11 @@ export type StudyContextValue = {
   player: ReturnType<typeof createPlayer>;
   speak: (h: string, pin?: string) => void;
   go: (n: number, word?: string) => void;
-  start: (name: string, rows: string[][], mode?: "flashcard" | "active") => void;
+  start: (
+    name: string,
+    rows: string[][],
+    mode?: "flashcard" | "active",
+  ) => void;
   save: (h: string) => void;
   notify: (msg: string) => void;
   sound: (h: string, pin?: string) => React.ReactNode;
@@ -256,7 +261,9 @@ function StudyProvider({
       play(rows);
       step(0);
       flip(false);
-      setStudyMode(mode === "active" && rows.length >= 2 ? "active" : "flashcard");
+      setStudyMode(
+        mode === "active" && rows.length >= 2 ? "active" : "flashcard",
+      );
       dialog.current?.showModal();
     },
     [player],
@@ -368,7 +375,9 @@ function StudyProvider({
                 </small>
               )}
             </span>
-            <span>{w[2]}</span>
+            <span>
+              {w[2]} <ReportWord word={w} />
+            </span>
             {sound(w[0], w[1])}
             {mark(keyOf(w), w[0])}
           </div>
@@ -437,87 +446,90 @@ function StudyProvider({
   return (
     <StudyContext.Provider value={value}>
       <ListenContext.Provider value={player}>
-        <aside>
-          <button className="logo" onClick={() => go(0)}>
-            <b lang="zh">中</b>36Chinese
-          </button>
-          <nav>
-            {GROUP_LABELS.map((n, i) => {
-              const Icon = GROUP_ICONS[i];
-              return (
-                <button
-                  key={n}
-                  aria-current={group === i ? "page" : undefined}
-                  onClick={() => go(NAV_GROUPS[i][0])}
-                >
-                  <Icon size={21} />
-                  {n}
-                  {i === 3 && due.length > 0 && <small>{due.length}</small>}
-                </button>
-              );
-            })}
-          </nav>
-          <div className="sideRank">
-            <Rank s={s} />
-          </div>
-          <Theme />
-        </aside>
-        <main>
-          <header>
-            <h1>{page ? ROUTES[page].label : "Hôm nay"}</h1>
-            <span className="streak">
-              <Flame size={20} fill="#ffab54" color="#ea742b" />
-              {s.streak} ngày
-            </span>
-            <Account user={user} sync={sync} notify={notify} />
-          </header>
-          {NAV_GROUPS[group]?.length > 1 && (
-            <div
-              className={
-                group === 1 ? "subnav studyNav" : "subnav practiceNav"
-              }
-            >
-              {NAV_GROUPS[group].map((n) => {
-                const Icon = NAV_ICONS[n];
+        <BetaProvider account={user?.id} page={page}>
+          <aside>
+            <button className="logo" onClick={() => go(0)}>
+              <b lang="zh">中</b>36Chinese
+            </button>
+            <nav>
+              {GROUP_LABELS.map((n, i) => {
+                const Icon = GROUP_ICONS[i];
                 return (
                   <button
                     key={n}
-                    aria-pressed={page === n}
-                    onClick={() => go(n)}
+                    aria-current={group === i ? "page" : undefined}
+                    onClick={() => go(NAV_GROUPS[i][0])}
                   >
-                    <Icon size={17} />
-                    {ROUTES[n].label}
+                    <Icon size={21} />
+                    {n}
+                    {i === 3 && due.length > 0 && <small>{due.length}</small>}
                   </button>
                 );
               })}
+            </nav>
+            <div className="sideRank">
+              <Rank s={s} />
             </div>
-          )}
-          {children}
-        </main>
-        {page !== 11 && <PlayerBar />}
-        <FlashcardDialog
-          dialogRef={dialog}
-          label={label}
-          queue={queue}
-          pool={catalog.all}
-          index={index}
-          show={show}
-          flip={flip}
-          grade={grade}
-          mode={studyMode}
-          setMode={setStudyMode}
-          commitBatch={commitBatch}
-          onClose={player.stop}
-          user={user}
-          p={p}
-          change={sync.change}
-          go={go}
-          speak={speak}
-          sound={sound}
-          mark={mark}
-          toast={toast}
-        />
-        {toast}
+            <Theme />
+          </aside>
+          <main>
+            <header>
+              <h1>{page ? ROUTES[page].label : "Hôm nay"}</h1>
+              <span className="streak">
+                <Flame size={20} fill="#ffab54" color="#ea742b" />
+                {s.streak} ngày
+              </span>
+              <Account user={user} sync={sync} notify={notify} />
+            </header>
+            <BetaTools />
+            {NAV_GROUPS[group]?.length > 1 && (
+              <div
+                className={
+                  group === 1 ? "subnav studyNav" : "subnav practiceNav"
+                }
+              >
+                {NAV_GROUPS[group].map((n) => {
+                  const Icon = NAV_ICONS[n];
+                  return (
+                    <button
+                      key={n}
+                      aria-pressed={page === n}
+                      onClick={() => go(n)}
+                    >
+                      <Icon size={17} />
+                      {ROUTES[n].label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {children}
+          </main>
+          {page !== 11 && <PlayerBar />}
+          <FlashcardDialog
+            dialogRef={dialog}
+            label={label}
+            queue={queue}
+            pool={catalog.all}
+            index={index}
+            show={show}
+            flip={flip}
+            grade={grade}
+            mode={studyMode}
+            setMode={setStudyMode}
+            commitBatch={commitBatch}
+            onClose={player.stop}
+            user={user}
+            p={p}
+            change={sync.change}
+            go={go}
+            speak={speak}
+            sound={sound}
+            mark={mark}
+            toast={toast}
+          />
+          {toast}
+        </BetaProvider>
       </ListenContext.Provider>
     </StudyContext.Provider>
   );

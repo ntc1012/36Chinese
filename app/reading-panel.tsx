@@ -16,6 +16,7 @@ import "./reading.css";
 
 type Article = (typeof readings)[number];
 type Props = {
+  band?: string;
   byId: Map<string, string[]>;
   decks: Record<string, Deck>;
   progress: Record<string, string>;
@@ -23,13 +24,16 @@ type Props = {
   pass: (id: string) => void;
 };
 export default function Reading({
+  band,
   byId,
   decks,
   progress,
   change,
   pass,
 }: Props) {
-  const [article, open] = useState<Article>(readings[0]);
+  const [article, open] = useState<Article>(
+    () => readings.find((a) => a.level === band) ?? readings[0],
+  );
   const [pin, pinyin] = useState(true),
     [translation, translate] = useState(false);
   const [focus, lookup] = useState<[number, number]>(null);

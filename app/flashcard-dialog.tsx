@@ -4,6 +4,7 @@ import type { User } from "@supabase/supabase-js";
 import type { Progress, useProgress } from "./account";
 import { ActiveStudy } from "./active-study";
 import { PlayerBar } from "./listen";
+import { ReportWord } from "./beta";
 import { useModal } from "./modal-dialog";
 import { keyOf } from "./vocab.mjs";
 
@@ -114,6 +115,7 @@ export function FlashcardDialog({
               <div className="controls">
                 {sound(current[0], current[1])}
                 {mark(keyOf(current), current[0])}
+                <ReportWord word={current} />
                 <button
                   onClick={() => {
                     dialogRef.current?.close();

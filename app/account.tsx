@@ -27,7 +27,13 @@ export type DeckChange = {
   add?: boolean;
   remove?: boolean;
 };
+export type StudyPlan = {
+  band: string;
+  goal: "hsk" | "speak" | "read" | "write";
+  minutes: number;
+};
 export type Progress = {
+  plan?: StudyPlan | null;
   decks?: Record<string, Deck>;
   activity?: Record<
     string,
@@ -49,6 +55,7 @@ export type Progress = {
   days: Record<string, string[]>;
 };
 type Change =
+  | { type: "plan"; plan: StudyPlan | null }
   | { type: "translation" | "shadow" | "reading"; id: string; date: string }
   | { type: "dictation"; mode: string; score: number; date: string }
   | { type: "grammar"; id: string; score: number; date: string }
@@ -67,12 +74,14 @@ type Change =
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const guestKey = "36zh.v1";
-let instance: ReturnType<typeof createClient> | undefined;
+const connect = (url: string, key: string) =>
+  createClient(url, key, {
+    auth: { flowType: "pkce", detectSessionInUrl: false },
+  });
+let instance: ReturnType<typeof connect> | undefined;
 export function supabase() {
   if (!url || !key) return;
-  return (instance ??= createClient(url, key, {
-    auth: { flowType: "pkce", detectSessionInUrl: false },
-  }));
+  return (instance ??= connect(url, key));
 }
 let exchange: Promise<boolean> | undefined;
 async function callback() {
@@ -218,6 +227,7 @@ export function useProgress(
         const local = guest();
         offer(
           !!(
+            local.plan ||
             local.decks ||
             local.writing ||
             local.reading ||
@@ -385,7 +395,8 @@ export function Account({
             <p>
               Gộp bộ từ cá nhân, sổ từ, lịch học và kết quả đọc hiểu, dịch, ngữ
               pháp, luyện viết, nghe, nói vào tài khoản. Giữ lịch ôn trên tài
-              khoản nếu trùng từ. Bản khách vẫn còn trên máy.
+              khoản nếu trùng từ. Chỉ nhập mục tiêu khách khi tài khoản chưa có
+              kế hoạch. Bản khách vẫn còn trên máy.
             </p>
             <button
               className="primary"

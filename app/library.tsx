@@ -21,7 +21,7 @@ const size = 24;
 const levelName = (id: string) =>
   id === "all" ? "Tất cả" : id === "intro" ? "Nhập môn" : "HSK " + id;
 export function Library({ index, p, start, renderRows }: Props) {
-  const [band, select] = useState("all"),
+  const [band, select] = useState(p.plan?.band || "all"),
     [status, filter] = useState("all"),
     [query, search] = useState(""),
     [offset, move] = useState(0);

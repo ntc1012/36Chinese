@@ -145,3 +145,14 @@ Tại **/game**, mặc định là HSK 1. Chọn tất cả 11.092 mục HSK, m�
 - Typing Battle có thêm nghe rồi gõ Pinyin có thanh và nghe rồi nhập chuỗi thanh. Ví dụ với 朋友, nhập péngyou hoặc peng2you5 khi luyện Pinyin, nhập 25 khi luyện thanh. Thanh nhẹ chấp nhận cả 0 và 5. Các câu nghe không đếm ngược.
 - Idle Battle hỗ trợ chọn nghĩa, Pinyin, nghe chọn chữ Hán và nghe chọn chuỗi thanh. Khi thiếu lựa chọn phân biệt được, game bổ sung đáp án nhiễu từ bộ nhập môn.
 - Bộ lọc Audio-CMN dùng chỉ mục bản thu của kho từ. Người chơi có thể nghe lại. Khi thiếu hoặc không tải được bản thu, ứng dụng thử giọng tiếng Trung của trình duyệt. Nếu phát thất bại, có thể đổi câu nghe mà vẫn giữ tim.
+
+## B01 · Thử nghiệm người dùng
+
+Từ trang Hôm nay, chọn trình độ, trọng tâm và 5, 10, 15 hoặc 30 phút hoạt động mỗi ngày. Có thể để sau hoặc thay đổi khi cần. Kế hoạch dùng chung cơ chế lưu tiến độ. Khi nhập dữ liệu khách, ưu tiên kế hoạch có sẵn của tài khoản.
+
+Thanh Beta mở thông tin phiên bản, quyền riêng tư, báo lỗi và góp ý. Nút cờ bên cạnh từ điền sẵn chữ, Pinyin và nghĩa để người học kiểm tra trước khi gửi. Khách có thể tự gửi qua email. Tài khoản đăng nhập gửi trực tiếp.
+
+- Khi triển khai dự án mới, áp dụng các migration trong supabase/migrations theo thứ tự thời gian.
+- Người quản lý dự án xem phản hồi tại Supabase → Table Editor → beta_feedback, sắp xếp created_at giảm dần. Đây là nội dung do người dùng nhập. Tránh công khai bản ghi hoặc mã tài khoản.
+- Chỉ cấp quyền thêm các trường nội dung cho authenticated. Máy chủ xác định tài khoản và thời điểm, giới hạn một phản hồi mỗi tài khoản trong từng khoảng 30 giây cố định. Ứng dụng không được đọc, sửa hoặc xóa bản ghi.
+- Trước khi mở rộng Beta, kiểm tra chuyển thiết bị với tài khoản thử, khả năng nghe trên thiết bị thật và theo dõi dung lượng Supabase. B01 chưa có trang quản trị riêng hoặc dịch vụ phân tích hành vi.
