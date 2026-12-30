@@ -20,6 +20,7 @@ try {
     await click("Học 10 từ mới");
     await click("Xem nghĩa");
     await click("Đã nhớ");
+    page.once("dialog", (dialog) => dialog.accept());
     await click("Đóng");
     await page.getByText("1 / 500 đã học").waitFor();
     await click("Trang sau");

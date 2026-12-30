@@ -33,6 +33,7 @@ type Question = {
 };
 type Answer = ReturnType<typeof grade> & { question: Question };
 type Props = {
+  lesson?: string[][];
   rows: string[][];
   best: Record<string, number>;
   finish: (mode: string, score: number) => void;
@@ -85,10 +86,10 @@ function AnswerDetails({ answer: a }: { answer: Answer }) {
   );
 }
 
-export default function Dictation({ rows, best, finish }: Props) {
+export default function Dictation({ lesson, rows, best, finish }: Props) {
   const { player, state } = usePlayer();
   const [mode, select] = useState("pin"),
-    [level, band] = useState("1"),
+    [level, band] = useState(lesson ? "lesson" : "1"),
     [size, length] = useState(10);
   const [queue, setQueue] = useState<Question[]>([]),
     [answers, save] = useState<Answer[]>([]),
@@ -104,14 +105,16 @@ export default function Dictation({ rows, best, finish }: Props) {
     () =>
       words
         ? wordPool(
-            rows.filter((w) => !level || w[5] === level),
+            level === "lesson"
+              ? lesson
+              : rows.filter((w) => !level || w[5] === level),
             mode,
           )
         : sentencePool(
             lessons.filter((l) => !level || l.level === level),
             mode,
           ),
-    [rows, mode, level, words],
+    [rows, mode, level, words, lesson],
   );
   const q = queue[index],
     answer = answers[index];
@@ -188,9 +191,7 @@ export default function Dictation({ rows, best, finish }: Props) {
     function onUp(e: KeyboardEvent) {
       if (e.key === "Control" && ctrlSolo.current && !answer) {
         ctrlSolo.current = false;
-        setRevealed((r) =>
-          nextHintCount(q.accept[0], input, r, maskMode),
-        );
+        setRevealed((r) => nextHintCount(q.accept[0], input, r, maskMode));
         field.current?.focus();
       }
     }
@@ -208,7 +209,7 @@ export default function Dictation({ rows, best, finish }: Props) {
     for (const kind of types) errors.set(kind, (errors.get(kind) || 0) + 1);
   }
   return (
-    <div className="dict">
+    <div className="dict" data-leave-warning={q ? "dictation" : undefined}>
       {!queue.length ? (
         <>
           <div className="dictIntro">
@@ -225,7 +226,11 @@ export default function Dictation({ rows, best, finish }: Props) {
                 <button
                   key={key}
                   aria-pressed={mode === key}
-                  onClick={() => select(key)}
+                  onClick={() => {
+                    if (level === "lesson" && key !== "pin" && key !== "han")
+                      band("1");
+                    select(key);
+                  }}
                 >
                   <Icon size={22} />
                   <strong>{name}</strong>
@@ -244,6 +249,9 @@ export default function Dictation({ rows, best, finish }: Props) {
               <label>
                 Trình độ
                 <select value={level} onChange={(e) => band(e.target.value)}>
+                  {lesson && words && (
+                    <option value="lesson">Bài vừa học</option>
+                  )}
                   <option value="">Tất cả</option>
                   {bands.map((b) => (
                     <option key={b} value={b}>
@@ -274,11 +282,17 @@ export default function Dictation({ rows, best, finish }: Props) {
               <Options />
             </div>
             <p>
-              {words
+              {level === "lesson"
                 ? pool.length +
-                  " mục HSK có bản thu phù hợp. Khi tải lỗi, trình duyệt sẽ thử đọc thay."
-                : pool.length +
-                  " câu từ kho ngữ pháp. Cần giọng đọc tiếng Trung trên thiết bị."}
+                  "/" +
+                  lesson.length +
+                  " từ trong bài có bản thu phù hợp." +
+                  (pool.length ? "" : " Chọn dạng chữ Hán hoặc đổi trình độ.")
+                : words
+                  ? pool.length +
+                    " mục HSK có bản thu phù hợp. Khi tải lỗi, trình duyệt sẽ thử đọc thay."
+                  : pool.length +
+                    " câu từ kho ngữ pháp. Cần giọng đọc tiếng Trung trên thiết bị."}
             </p>
             {mode === "pin" && (
               <small>
@@ -301,7 +315,15 @@ export default function Dictation({ rows, best, finish }: Props) {
       ) : (
         <>
           <div className="dictLine">
-            <button onClick={reset}>
+            <button
+              onClick={() => {
+                if (
+                  !q ||
+                  window.confirm("Dừng bài nghe đang làm và trở về chọn bài?")
+                )
+                  reset();
+              }}
+            >
               <ArrowLeft size={16} />
               Chọn dạng bài
             </button>
@@ -383,7 +405,9 @@ export default function Dictation({ rows, best, finish }: Props) {
               <div className="dictAudio">
                 <button
                   className="dictPlay"
-                  data-playing={active && !state.paused && !state.error ? "true" : undefined}
+                  data-playing={
+                    active && !state.paused && !state.error ? "true" : undefined
+                  }
                   onClick={() => {
                     listen(q);
                     field.current?.focus();
@@ -411,7 +435,19 @@ export default function Dictation({ rows, best, finish }: Props) {
                     zh-CN rồi nhấn Nghe lại.
                   </p>
                   {!answer && (
-                    <button onClick={reset}>Đổi bài không tính điểm</button>
+                    <button
+                      onClick={() => {
+                        if (
+                          !q ||
+                          window.confirm(
+                            "Dừng bài nghe đang làm và trở về chọn bài?",
+                          )
+                        )
+                          reset();
+                      }}
+                    >
+                      Đổi bài không tính điểm
+                    </button>
                   )}
                 </div>
               )}

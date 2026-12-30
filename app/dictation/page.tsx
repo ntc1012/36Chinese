@@ -9,10 +9,11 @@ const Dictation = dynamic(() => import("../dictation-panel"), {
 });
 
 export default function DictationPage() {
-  const { catalog, s, touchNow, sync } = useStudy();
+  const { catalog, seed, practiceRows, s, touchNow, sync } = useStudy();
   return (
     <CatalogGate>
       <Dictation
+        lesson={seed === "lesson" ? practiceRows : undefined}
         rows={catalog.all}
         best={s.dictationBest}
         finish={(mode, score) => {

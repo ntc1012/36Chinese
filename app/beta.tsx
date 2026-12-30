@@ -4,7 +4,7 @@ import { supabase } from "./account";
 import { ROUTES } from "./routes.mjs";
 import "./beta.css";
 
-const version = "B01";
+const version = "B01.5";
 const email = "ntc10122003@gmail.com";
 const categories = {
   idea: "Góp ý tính năng",
@@ -48,7 +48,7 @@ export function BetaTools() {
     <div className="betaTools">
       <button
         onClick={() => open("info")}
-        aria-label="Beta B01 · Quyền riêng tư và cập nhật"
+        aria-label="Beta B01.5 · Quyền riêng tư và cập nhật"
       >
         Beta · {version}
       </button>
@@ -209,8 +209,12 @@ function BetaDialog({
         <>
           <h3>Cập nhật {version}</h3>
           <p>
-            Thiết lập trình độ, theo dõi mục tiêu mỗi ngày và gửi góp ý ngay từ
-            bài học.
+            Tìm kiếm toàn ứng dụng, tiếp tục bài dở và chuyển từ bài học sang
+            game hoặc nghe chép.
+          </p>
+          <p>
+            B01 · Thiết lập trình độ, theo dõi mục tiêu mỗi ngày và gửi góp ý
+            ngay từ bài học.
           </p>
           <p>
             G04 · Hai chế độ game đã hỗ trợ kho HSK, bộ từ cá nhân và luyện

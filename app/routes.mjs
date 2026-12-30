@@ -38,11 +38,14 @@ export function routeHref(n, seed = "") {
   if (n === 2 && seed === "listen") return base + "?tab=listen";
   if (n === 6 && seed) return base + "?word=" + encodeURIComponent(seed);
   if (n === 9 && seed) return base + "?char=" + encodeURIComponent(seed);
+  if ([11, 15].includes(n) && seed === "lesson") return base + "?from=lesson";
   return base;
 }
 
 export function readSeed(page, params) {
   if (!params) return "";
+  if ([11, 15].includes(page) && params.get("from") === "lesson")
+    return "lesson";
   if (page === 2) return params.get("tab") || "";
   if (page === 6) return params.get("word") || "";
   if (page === 9) return params.get("char") || "";

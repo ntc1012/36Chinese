@@ -29,6 +29,7 @@ try {
       .click({ timeout: 3000 });
     await click("Xem nghĩa");
     await click("Đã nhớ");
+    page.once("dialog", (dialog) => dialog.accept());
     await click("Đóng");
     await page.reload({ waitUntil: "networkidle" });
     await click("Kho học");
@@ -36,8 +37,9 @@ try {
     await page.locator(".word:not(.head)").first().waitFor({ timeout: 5000 });
     assert.equal(await page.locator(".word:not(.head)").count(), 1);
     await click("Tổng quan");
-    await click("Tiếp tục học");
+    await page.locator(".resumeLesson button").first().click();
     assert.equal(await page.locator(".card > [lang]").textContent(), "我");
+    page.once("dialog", (dialog) => dialog.accept());
     await click("Đóng");
     await click("Luyện tập");
     await click("Thanh điệu");

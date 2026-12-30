@@ -30,6 +30,7 @@ import {
 import type { User } from "@supabase/supabase-js";
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import { BetaProvider, BetaTools, ReportWord } from "./beta";
+import { Navigation, type Bookmark as SavedLesson } from "./navigation";
 import { Rank, Theme, useStudyMinutes } from "./dashboard";
 import { words } from "./data";
 import { withPersonal } from "./decks.mjs";
@@ -87,6 +88,8 @@ export type StudyContextValue = {
   touchNow: () => void;
   page: number;
   seed: string;
+  practice: (page: number, rows: string[][]) => void;
+  practiceRows: string[][];
   base: ReturnType<typeof indexWords>;
   catalog: ReturnType<typeof indexWords>;
   catalogReady: boolean;
@@ -181,6 +184,39 @@ function StudyProvider({
   );
   const dialog = useRef<HTMLDialogElement>(null);
 
+  const account = user?.id ?? "guest";
+  const saveKey = "36.resume." + account;
+  const practiceKey = "36.practice." + account;
+  const [bookmark, setBookmark] = useState<SavedLesson | null>(null);
+  const [initial, restore] = useState<SavedLesson | null>(null);
+  const [ids, updateIds] = useState<string[]>([]);
+  const [finished, finish] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(saveKey) || "null");
+      if (
+        Array.isArray(saved?.ids) &&
+        saved.ids.length > 1 &&
+        saved.index >= 0 &&
+        saved.index < saved.ids.length
+      )
+        setBookmark(saved);
+      const last = JSON.parse(sessionStorage.getItem(practiceKey) || "[]");
+      if (Array.isArray(last)) updateIds(last);
+    } catch {}
+  }, [saveKey, practiceKey]);
+  const checkpoint = useCallback(
+    (value: SavedLesson | null) => {
+      setBookmark(value);
+      try {
+        if (value) localStorage.setItem(saveKey, JSON.stringify(value));
+        else localStorage.removeItem(saveKey);
+      } catch {
+        notify("Không thể lưu vị trí học trên thiết bị.");
+      }
+    },
+    [saveKey],
+  );
   const sync = useProgress(user, notify);
   const p = sync.progress;
   useStudyMinutes(sync.change);
@@ -234,15 +270,60 @@ function StudyProvider({
 
   const touchNow = useCallback(() => time(Date.now()), []);
 
+  const path = routeHref(page, seed);
+  const destination = useRef("");
+  const previous = useRef(path);
+  useEffect(() => {
+    if (previous.current === path) return;
+    if (destination.current === path) {
+      window.history.replaceState(
+        { ...window.history.state, studyBack: true },
+        "",
+      );
+    }
+    destination.current = "";
+    previous.current = path;
+    player.stop();
+    if (dialog.current?.open) dialog.current.close();
+  }, [path, player]);
   const go = useCallback(
     (n: number, word = "") => {
+      if (path === routeHref(n, word)) return;
+      if (
+        document.querySelector("[data-leave-warning]") &&
+        !window.confirm(
+          "Rời màn hình sẽ kết thúc lượt hiện tại. Bạn muốn tiếp tục?",
+        )
+      )
+        return;
       player.stop();
-      router.push(routeHref(n, word));
+      destination.current = routeHref(n, word);
+      router.push(destination.current);
       window.scrollTo(0, 0);
     },
-    [player, router],
+    [player, router, path],
   );
 
+  function back() {
+    if (!window.history.state?.studyBack) return go(0);
+    if (
+      document.querySelector("[data-leave-warning]") &&
+      !window.confirm("Kết thúc lượt hiện tại và quay lại?")
+    )
+      return;
+    router.back();
+  }
+  const practice = useCallback(
+    (n: number, rows: string[][]) => {
+      const list = rows.map(keyOf);
+      updateIds(list);
+      try {
+        sessionStorage.setItem(practiceKey, JSON.stringify(list));
+      } catch {}
+      go(n, "lesson");
+    },
+    [go, practiceKey],
+  );
   const save = useCallback(
     (h: string) => {
       sync.change({ type: "bookmark", word: h, save: !p.saved.includes(h) });
@@ -255,18 +336,33 @@ function StudyProvider({
       name: string,
       rows: string[][],
       mode: "flashcard" | "active" = "flashcard",
+      saved?: SavedLesson,
     ) => {
       player.stop();
+      if (!rows.length) return;
+      if (
+        rows.length > 1 &&
+        !saved &&
+        bookmark &&
+        !window.confirm(
+          "Bài mới sẽ thay vị trí đã lưu của “" +
+            bookmark.label +
+            "”. Bắt đầu bài mới?",
+        )
+      )
+        return;
+      restore(saved ?? null);
+      finish(false);
       title(name);
       play(rows);
-      step(0);
+      step(saved?.index ?? 0);
       flip(false);
       setStudyMode(
         mode === "active" && rows.length >= 2 ? "active" : "flashcard",
       );
       dialog.current?.showModal();
     },
-    [player],
+    [player, bookmark],
   );
 
   const commitBatch = useCallback(
@@ -287,6 +383,19 @@ function StudyProvider({
     [p.cards, sync],
   );
 
+  useEffect(() => {
+    function before(e: BeforeUnloadEvent) {
+      if (
+        (!finished && queue.length > 1 && index < queue.length) ||
+        document.querySelector("[data-leave-warning]")
+      ) {
+        e.preventDefault();
+        e.returnValue = true;
+      }
+    }
+    window.addEventListener("beforeunload", before);
+    return () => window.removeEventListener("beforeunload", before);
+  }, [queue, index, finished]);
   const current = queue[index];
   function grade(known: boolean) {
     player.stop();
@@ -324,6 +433,26 @@ function StudyProvider({
     [p.cards, now, hidden, catalog.byId],
   );
 
+  const resolve = useCallback(
+    (list: string[]) =>
+      list
+        .filter((id) => !hidden.has(id))
+        .map((id) => catalog.byId.get(id))
+        .filter(Boolean),
+    [catalog, hidden],
+  );
+  const practiceRows = useMemo(
+    () => (seed === "lesson" ? resolve(ids) : []),
+    [resolve, ids, seed],
+  );
+  function resume() {
+    if (!catalogReady || (user && sync.status !== "ok"))
+      return notify("Đợi kho từ và tiến độ tải xong rồi thử lại.");
+    const rows = resolve(bookmark.ids);
+    if (rows.length !== bookmark.ids.length)
+      return notify("Bộ từ đã thay đổi. Hãy bỏ phiên đã lưu và mở lại bài.");
+    start(bookmark.label, rows, bookmark.mode, bookmark);
+  }
   const sound = useCallback(
     (h: string, pin = "") => (
       <button
@@ -401,6 +530,8 @@ function StudyProvider({
       touchNow,
       page,
       seed,
+      practice,
+      practiceRows,
       base,
       catalog,
       catalogReady,
@@ -426,6 +557,8 @@ function StudyProvider({
       touchNow,
       page,
       seed,
+      practice,
+      practiceRows,
       base,
       catalog,
       catalogReady,
@@ -451,7 +584,7 @@ function StudyProvider({
             <button className="logo" onClick={() => go(0)}>
               <b lang="zh">中</b>36Chinese
             </button>
-            <nav>
+            <nav aria-label="Điều hướng chính">
               {GROUP_LABELS.map((n, i) => {
                 const Icon = GROUP_ICONS[i];
                 return (
@@ -482,6 +615,17 @@ function StudyProvider({
               <Account user={user} sync={sync} notify={notify} />
             </header>
             <BetaTools />
+            <Navigation
+              group={group}
+              name={GROUP_LABELS[group]}
+              back={back}
+              bookmark={bookmark}
+              resume={resume}
+              discard={() => {
+                if (window.confirm("Bỏ vị trí đã lưu? Lịch ôn vẫn được giữ."))
+                  checkpoint(null);
+              }}
+            />
             {NAV_GROUPS[group]?.length > 1 && (
               <div
                 className={
@@ -503,9 +647,9 @@ function StudyProvider({
                 })}
               </div>
             )}
-            <div key={pathname} className="routeStage">
-            {children}
-          </div>
+            <div key={path} className="routeStage">
+              {children}
+            </div>
           </main>
           {page !== 11 && <PlayerBar />}
           <FlashcardDialog
@@ -518,9 +662,22 @@ function StudyProvider({
             flip={flip}
             grade={grade}
             mode={studyMode}
-            setMode={setStudyMode}
+            setMode={(mode) => {
+              restore(null);
+              step(0);
+              flip(false);
+              setStudyMode(mode);
+            }}
             commitBatch={commitBatch}
-            onClose={player.stop}
+            initial={initial}
+            checkpoint={checkpoint}
+            finished={finished}
+            finish={finish}
+            onClose={() => {
+              player.stop();
+              play([]);
+              restore(null);
+            }}
             user={user}
             p={p}
             change={sync.change}

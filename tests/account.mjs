@@ -58,7 +58,7 @@ async function device(width) {
         page: "/",
         subject: "",
         message: "Góp ý thử nghiệm",
-        version: "B01",
+        version: "B01.5",
       });
       return send({}, 201);
     }
@@ -95,6 +95,7 @@ try {
   await a.click("Bắt đầu học");
   await a.click("Xem nghĩa");
   await a.click("Đã nhớ");
+  a.page.once("dialog", (dialog) => dialog.accept());
   await a.click("Đóng");
   await a.ready();
   assert.equal(row.progress.cards["你好"].days, 1);

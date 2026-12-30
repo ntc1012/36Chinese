@@ -83,13 +83,18 @@ function Backdrop({ g, w }: { g: Game; w: Wallet }) {
 }
 export default function GameCenter({ account }: { account: string }) {
   const [g, setGame] = useState<Game>(null);
-  const { catalog, p, due } = useStudy();
-  const [source, select] = useState("1");
+  const { catalog, p, due, practiceRows, seed } = useStudy();
+  const [source, select] = useState(seed === "lesson" ? "lesson" : "1");
   const [quiz, setQuiz] = useState<keyof typeof quizzes>("meaning");
   const [clipsOnly, filterClips] = useState(false);
   const options = useMemo(
-    () => sources(catalog, p.decks, due),
-    [catalog, p.decks, due],
+    () => [
+      ...(seed === "lesson"
+        ? [{ id: "lesson", name: "Bài vừa học", rows: practiceRows }]
+        : []),
+      ...sources(catalog, p.decks, due),
+    ],
+    [catalog, p.decks, due, practiceRows, seed],
   );
   const selected = options.find((o) => o.id === source);
   const pool = useMemo(() => poolOf(selected?.rows ?? []), [selected?.rows]);
@@ -167,6 +172,10 @@ export default function GameCenter({ account }: { account: string }) {
         dt = Math.floor(now - last);
       last += dt;
       if (g.paused || g.finished) return;
+      if (document.querySelector("dialog[open]")) {
+        pause();
+        return;
+      }
       if (document.hidden || !document.hasFocus()) {
         pause();
         return;
@@ -215,7 +224,10 @@ export default function GameCenter({ account }: { account: string }) {
   );
   if (!ready) return <p>Đang tải tiến độ game…</p>;
   return (
-    <section className="legends">
+    <section
+      className="legends"
+      data-leave-warning={g && !g.finished ? "game" : undefined}
+    >
       <small className="legStatus">
         {account === "guest"
           ? "Chế độ khách · Chỉ lưu trên thiết bị này"
@@ -340,7 +352,17 @@ export default function GameCenter({ account }: { account: string }) {
       ) : (
         <>
           <div className="legBar">
-            <button onClick={() => start()}>
+            <button
+              onClick={() => {
+                if (
+                  g.finished ||
+                  window.confirm(
+                    "Rời trận hiện tại? Phần thưởng đã nhận vẫn được giữ.",
+                  )
+                )
+                  start();
+              }}
+            >
               <ArrowLeft size={16} />
               Game
             </button>

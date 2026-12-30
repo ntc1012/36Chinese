@@ -12,10 +12,13 @@ import {
   quizChoices,
   summarizeMastery,
 } from "./study-session.mjs";
+import { NextSteps, type Stage } from "./navigation";
 import { keyOf } from "./vocab.mjs";
 import "./study-session.css";
 
 type Props = {
+  initial?: Stage;
+  saveStage: (stage: Stage) => void;
   rows: string[][];
   pool: string[][];
   speak: (h: string, pin?: string) => void;
@@ -29,6 +32,8 @@ type Props = {
 const STEP_LABELS = ["1. Làm quen", "2. Ghép thẻ", "3. Quiz", "4. Gợi nhớ"];
 
 export function ActiveStudy({
+  initial,
+  saveStage,
   rows,
   pool,
   speak,
@@ -38,8 +43,10 @@ export function ActiveStudy({
   onClose,
   user,
 }: Props) {
-  const [step, setStep] = useState(0);
-  const [mistakes, setMistakes] = useState<Record<string, number>>({});
+  const [step, setStep] = useState(initial?.step ?? 0);
+  const [mistakes, setMistakes] = useState<Record<string, number>>(
+    initial?.mistakes ?? {},
+  );
   const committedRef = useRef(false);
 
   const byId = useMemo(() => {
@@ -53,24 +60,26 @@ export function ActiveStudy({
   };
 
   // Step 1: Intro
-  const [introIdx, setIntroIdx] = useState(0);
+  const [introIdx, setIntroIdx] = useState(initial?.introIdx ?? 0);
   const introWord = rows[introIdx];
 
   // Step 2: Matching
   const groups = useMemo(() => matchGroups(rows, 4), [rows]);
-  const [groupIdx, setGroupIdx] = useState(0);
+  const [groupIdx, setGroupIdx] = useState(initial?.groupIdx ?? 0);
   const [pickedLeft, setPickedLeft] = useState<string | null>(null);
   const [pickedRight, setPickedRight] = useState<string | null>(null);
-  const [matched, setMatched] = useState<string[]>([]);
+  const [matched, setMatched] = useState<string[]>(initial?.matched ?? []);
   const [wrongPair, setWrongPair] = useState<[string, string] | null>(null);
   const currentGroup = groups[groupIdx];
 
   // Step 3: Quiz
   const quizOrder = useMemo(
-    () => rows.slice().sort(() => Math.random() - 0.5),
+    () =>
+      initial?.order.map((id) => byId.get(id)) ??
+      rows.slice().sort(() => Math.random() - 0.5),
     [rows],
   );
-  const [quizIdx, setQuizIdx] = useState(0);
+  const [quizIdx, setQuizIdx] = useState(initial?.quizIdx ?? 0);
   const [quizPicked, setQuizPicked] = useState<string | null>(null);
   const quizWord = quizOrder[quizIdx];
   const quizOptions = useMemo(
@@ -79,8 +88,8 @@ export function ActiveStudy({
   );
 
   // Step 4: Active Recall
-  const [recallQueue, setRecallQueue] = useState<string[]>(() =>
-    rows.map((w) => keyOf(w)),
+  const [recallQueue, setRecallQueue] = useState<string[]>(
+    () => initial?.recallQueue ?? rows.map((w) => keyOf(w)),
   );
   const [recallInput, setRecallInput] = useState("");
   const [revealed, setRevealed] = useState(0);
@@ -100,6 +109,31 @@ export function ActiveStudy({
     };
   }, []);
 
+  useEffect(() => {
+    // Avoid saving a completed matching group during the transition timer.
+    if (step === 1 && matched.length === currentGroup?.left.length) return;
+    saveStage({
+      step,
+      introIdx,
+      groupIdx,
+      matched,
+      quizIdx,
+      order: quizOrder.map(keyOf),
+      recallQueue,
+      mistakes,
+    });
+  }, [
+    step,
+    introIdx,
+    groupIdx,
+    matched,
+    quizIdx,
+    quizOrder,
+    recallQueue,
+    mistakes,
+    saveStage,
+    currentGroup,
+  ]);
   // Commit mastery once on completion
   const summary = useMemo(
     () => summarizeMastery(rows, mistakes),
@@ -585,6 +619,7 @@ export function ActiveStudy({
               </div>
             ))}
           </div>
+          <NextSteps rows={rows} close={onClose} />
           <button className="primary" onClick={onClose}>
             Hoàn tất
           </button>

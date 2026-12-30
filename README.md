@@ -156,3 +156,10 @@ Thanh Beta mở thông tin phiên bản, quyền riêng tư, báo lỗi và góp
 - Người quản lý dự án xem phản hồi tại Supabase → Table Editor → beta_feedback, sắp xếp created_at giảm dần. Đây là nội dung do người dùng nhập. Tránh công khai bản ghi hoặc mã tài khoản.
 - Chỉ cấp quyền thêm các trường nội dung cho authenticated. Máy chủ xác định tài khoản và thời điểm, giới hạn một phản hồi mỗi tài khoản trong từng khoảng 30 giây cố định. Ứng dụng không được đọc, sửa hoặc xóa bản ghi.
 - Trước khi mở rộng Beta, kiểm tra chuyển thiết bị với tài khoản thử, khả năng nghe trên thiết bị thật và theo dõi dung lượng Supabase. B01 chưa có trang quản trị riêng hoặc dịch vụ phân tích hành vi.
+
+## B01.5 · Điều hướng và tiếp tục học
+
+- Dùng kính lúp hoặc Ctrl/Cmd + K để tìm tính năng, bài nhập môn, bộ cá nhân, chữ Hán, Pinyin và nghĩa. Dùng ↑ ↓ và Enter để chọn. Nút quay lại dùng lịch sử điều hướng trong app, khi mở trang trực tiếp sẽ về Tổng quan.
+- Tổng quan giữ vị trí của một phiên Flashcard hoặc Học 4 bước từ hai thẻ trở lên cho mỗi tài khoản trên trình duyệt hiện tại. Phiên lưu theo mã từ. Câu chưa chuyển tiếp có thể được hỏi lại, văn bản đang gõ không được lưu. Xóa hoặc lưu trữ từ trong phiên có thể khiến phiên đó không mở lại được.
+- Sau bài học, chọn ôn tập hoặc chuyển bộ vừa học sang Game và Nghe chép. Danh sách gần nhất lưu theo tab và tài khoản. Đường dẫn không chứa từ riêng tư. Nghe chép lọc theo bản thu và dạng bài khả dụng.
+- Kiểm tra luồng trên màn hình 375 px bằng BASE_URL và node tests/navigation.mjs trên bản build đang chạy.

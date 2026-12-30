@@ -1,0 +1,146 @@
+.wayBar,
+.wayBar [role="navigation"],
+.resumeLesson,
+.wayFind > div,
+.wayNext {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wayBar {
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.wayBar [role="navigation"] {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.wayBar button {
+  padding: 7px 5px;
+  gap: 7px;
+}
+.wayBar b {
+  color: var(--green);
+  padding: 5px;
+}
+.wayBar > button:last-child {
+  margin-left: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  color: var(--ink);
+}
+.wayBar kbd {
+  border: 1px solid var(--border);
+  padding: 2px 5px;
+  border-radius: 5px;
+  color: var(--muted);
+}
+.wayFind {
+  background: var(--panel);
+  width: min(580px, 94vw);
+  text-align: left;
+  padding: 16px;
+  overscroll-behavior: contain;
+}
+.wayFind > div {
+  border-bottom: 1px solid var(--border);
+  padding: 4px 0 12px;
+}
+.wayFind input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  padding: 8px;
+}
+.wayFind section {
+  margin-top: 8px;
+  max-height: 55dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.wayFind section button,
+.resumeLesson {
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+}
+.wayFind [aria-selected="true"],
+.resumeLesson,
+.wayNext button {
+  background: var(--mint);
+  color: var(--green);
+}
+.resumeLesson {
+  border-radius: 14px;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+}
+.resumeLesson button:first-child {
+  flex: 1;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.wayFind span {
+  overflow-wrap: anywhere;
+}
+.wayNext {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 12px 0;
+}
+.wayNext button {
+  font-size: 13px;
+  gap: 5px;
+}
+@media (max-width: 920px) {
+  aside nav[aria-label] {
+    padding: 6px 3px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 18px #1726190a;
+  }
+  aside nav[aria-label] button {
+    position: relative;
+    min-height: 52px;
+    min-width: 0;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+  }
+  aside nav[aria-label] small {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 3px;
+    margin: 0;
+    padding: 0 4px;
+    font-size: 10px;
+    max-width: 32px;
+    overflow: hidden;
+  }
+  .wayBar kbd {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .wayBar > button:last-child span {
+    display: none;
+  }
+  .wayBar {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .wayBar button,
+  .wayBar b {
+    padding: 6px 2px;
+  }
+  .wayBar > button:last-child {
+    padding: 9px;
+  }
+  .wayBar > button:first-child {
+    min-width: 32px;
+  }
+  .wayBar [role="navigation"] {
+    gap: 0;
+  }
+}

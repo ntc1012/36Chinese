@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import type { Progress, useProgress } from "./account";
+import { NextSteps, type Bookmark } from "./navigation";
 import { ActiveStudy } from "./active-study";
 import { PlayerBar } from "./listen";
 import { ReportWord } from "./beta";
@@ -19,6 +20,10 @@ import { useModal } from "./modal-dialog";
 import { keyOf } from "./vocab.mjs";
 
 type Props = {
+  initial: Bookmark | null;
+  checkpoint: (value: Bookmark | null) => void;
+  finished: boolean;
+  finish: (v: boolean) => void;
   dialogRef: React.RefObject<HTMLDialogElement | null>;
   label: string;
   queue: string[][];
@@ -96,9 +101,7 @@ function AddToDeck({
       >
         <FolderPlus size={16} />
         <span>Thêm vào bộ từ</span>
-        {inDecksCount > 0 && (
-          <em className="addDeckBadge">{inDecksCount}</em>
-        )}
+        {inDecksCount > 0 && <em className="addDeckBadge">{inDecksCount}</em>}
         <ChevronDown size={15} className="addDeckChevron" />
       </button>
       {open && (
@@ -160,6 +163,10 @@ function AddToDeck({
 }
 
 export function FlashcardDialog({
+  initial,
+  checkpoint,
+  finished,
+  finish,
   dialogRef,
   label,
   queue,
@@ -183,6 +190,46 @@ export function FlashcardDialog({
   toast,
 }: Props) {
   const current = queue[index];
+  const ids = useMemo(() => queue.map(keyOf), [queue]);
+  const saveStage = useCallback(
+    (stage: Bookmark["stage"]) => {
+      if (stage.step === 4) {
+        finish(true);
+        checkpoint(null);
+        return;
+      }
+      checkpoint({ label, ids, index: 0, mode: "active", stage });
+    },
+    [checkpoint, finish, label, ids],
+  );
+  useEffect(() => {
+    if (mode !== "flashcard" || queue.length < 2) return;
+    if (index >= queue.length) {
+      checkpoint(null);
+      finish(true);
+    } else checkpoint({ label, ids, index, mode });
+  }, [ids, index, label, mode, checkpoint, finish, queue.length]);
+  function close() {
+    if (
+      !finished &&
+      queue.length > 1 &&
+      !window.confirm(
+        "Tạm dừng bài học? Bạn có thể tiếp tục trên trang Tổng quan của thiết bị này.",
+      )
+    )
+      return;
+    dialogRef.current?.close();
+  }
+  function switchMode(next: "active" | "flashcard") {
+    if (next === mode) return;
+    if (
+      !finished &&
+      !window.confirm("Đổi chế độ sẽ thay vị trí học đang lưu. Tiếp tục?")
+    )
+      return;
+    finish(false);
+    setMode(next);
+  }
   const isActive = mode === "active" && queue.length >= 2;
 
   return (
@@ -191,10 +238,14 @@ export function FlashcardDialog({
       className={isActive ? "activeDialog" : undefined}
       aria-label={label}
       onClose={onClose}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
     >
       <div className="row">
         <strong>{label}</strong>
-        <button aria-label="Đóng" onClick={() => dialogRef.current?.close()}>
+        <button aria-label="Đóng" onClick={close}>
           <X />
         </button>
       </div>
@@ -203,14 +254,14 @@ export function FlashcardDialog({
           <button
             type="button"
             aria-pressed={!isActive}
-            onClick={() => setMode("flashcard")}
+            onClick={() => switchMode("flashcard")}
           >
             Flashcard
           </button>
           <button
             type="button"
             aria-pressed={isActive}
-            onClick={() => setMode("active")}
+            onClick={() => switchMode("active")}
           >
             Học 4 bước
           </button>
@@ -219,6 +270,8 @@ export function FlashcardDialog({
       {isActive ? (
         <ActiveStudy
           key={label + ":" + queue.map(keyOf).join(",")}
+          initial={initial?.stage}
+          saveStage={saveStage}
           rows={queue}
           pool={pool}
           speak={speak}
@@ -318,6 +371,10 @@ export function FlashcardDialog({
           ) : (
             <div className="card">
               <h2>Đã học {queue.length} từ!</h2>
+              <NextSteps
+                rows={queue}
+                close={() => dialogRef.current?.close()}
+              />
               <p>
                 {user
                   ? "Xem trạng thái đồng bộ trong Tài khoản."
