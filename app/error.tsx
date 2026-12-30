@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 
 export default function ErrorPage({
   error,
@@ -7,6 +8,9 @@ export default function ErrorPage({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    window.dispatchEvent(new Event("36-render-error"));
+  }, [error]);
   return (
     <section className="empty">
       <h2>Đã xảy ra lỗi khi hiển thị trang</h2>

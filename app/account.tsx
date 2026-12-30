@@ -288,6 +288,7 @@ export function Account({
 }) {
   const panel = useRef<HTMLDialogElement>(null);
   const [loading, busy] = useState(false);
+  const [admin, allow] = useState(false);
   const [error, fail] = useState(false);
   if (!url || !key) return null;
   async function login() {
@@ -362,7 +363,16 @@ export function Account({
       <button
         className={"login " + sync.status}
         aria-label={"Tài khoản · " + text}
-        onClick={() => panel.current?.showModal()}
+        onClick={() => {
+          panel.current?.showModal();
+          allow(false);
+          void supabase()
+            ?.rpc("admin_portal", { action: "access" })
+            .then(
+              ({ data }) => allow(data === true),
+              () => allow(false),
+            );
+        }}
       >
         <Icon size={18} />
         <span>{text}</span>
@@ -379,6 +389,14 @@ export function Account({
           </button>
         </div>
         <p>{user.email}</p>
+        {admin && (
+          <button
+            className="primary"
+            onClick={() => window.location.assign("/admin")}
+          >
+            Quản trị Beta
+          </button>
+        )}
         <button onClick={sync.refresh} disabled={sync.status === "busy"}>
           <Icon size={18} />
           {text} · Làm mới

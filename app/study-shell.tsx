@@ -31,6 +31,7 @@ import type { User } from "@supabase/supabase-js";
 import { Account, useIdentity, useProgress, type Progress } from "./account";
 import { BetaProvider, BetaTools, ReportWord } from "./beta";
 import { Navigation, type Bookmark as SavedLesson } from "./navigation";
+import { useDiagnostics } from "./diagnostics";
 import { Rank, Theme, useStudyMinutes } from "./dashboard";
 import { words } from "./data";
 import { withPersonal } from "./decks.mjs";
@@ -141,8 +142,17 @@ export function CatalogGate({ children }: { children: React.ReactNode }) {
 export function StudyShell({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={<div className="loading">Đang mở 36Chinese…</div>}>
-      <StudyShellInner>{children}</StudyShellInner>
+      <RouteShell>{children}</RouteShell>
     </Suspense>
+  );
+}
+
+function RouteShell({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+  return path === "/admin" ? (
+    children
+  ) : (
+    <StudyShellInner>{children}</StudyShellInner>
   );
 }
 
@@ -263,6 +273,7 @@ function StudyProvider({
 
   const player = useMemo(() => createPlayer(), []);
   const speak = player.speak;
+  useDiagnostics(user?.id, page, issue, sync.status, player);
   useEffect(() => {
     player.restore();
     return player.stop;

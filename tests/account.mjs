@@ -50,6 +50,8 @@ async function device(width) {
         headers: { "access-control-allow-origin": "*" },
       });
     if (u.pathname.endsWith("/user")) return send(user);
+    if (u.pathname.endsWith("/rpc/admin_portal")) return send(false);
+    if (u.pathname.endsWith("/app_signals")) return send({}, 201);
     if (u.pathname.endsWith("/beta_feedback")) {
       const input = req.postDataJSON();
       assert.equal(req.method(), "POST");
@@ -58,7 +60,7 @@ async function device(width) {
         page: "/",
         subject: "",
         message: "Góp ý thử nghiệm",
-        version: "B01.5",
+        version: "B02",
       });
       return send({}, 201);
     }

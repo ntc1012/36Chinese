@@ -163,3 +163,23 @@ Thanh Beta mở thông tin phiên bản, quyền riêng tư, báo lỗi và góp
 - Tổng quan giữ vị trí của một phiên Flashcard hoặc Học 4 bước từ hai thẻ trở lên cho mỗi tài khoản trên trình duyệt hiện tại. Phiên lưu theo mã từ. Câu chưa chuyển tiếp có thể được hỏi lại, văn bản đang gõ không được lưu. Xóa hoặc lưu trữ từ trong phiên có thể khiến phiên đó không mở lại được.
 - Sau bài học, chọn ôn tập hoặc chuyển bộ vừa học sang Game và Nghe chép. Danh sách gần nhất lưu theo tab và tài khoản. Đường dẫn không chứa từ riêng tư. Nghe chép lọc theo bản thu và dạng bài khả dụng.
 - Kiểm tra luồng trên màn hình 375 px bằng BASE_URL và node tests/navigation.mjs trên bản build đang chạy.
+
+## B02 · Quản trị Beta
+
+Đăng nhập Google, mở **Tài khoản → Quản trị Beta** hoặc vào **/admin**. Trang quản trị có ba mục.
+
+- **Phản hồi** — tìm theo mã, từ, nội dung, ghi chú, phiên bản hoặc đường dẫn. Lọc theo trạng thái, loại và mức ưu tiên. Mỗi trang tối đa 15 phiếu. Khi xử lý, đổi trạng thái và lưu ghi chú nội bộ. Nếu phiên bản phiếu đã thay đổi, sao chép ghi chú trước khi tải lại. Thay đổi trạng thái không sửa nội dung gốc, không gửi thư và không tự sửa kho từ.
+- **Người dùng** — tổng số tài khoản, số bản tiến độ, kế hoạch và hoạt động trong 7 hoặc 30 ngày. Tài khoản hoạt động có ngày trong days hoặc activity của tiến độ đã đồng bộ. Đây là chỉ báo hoạt động học, không phải số lượt xem hay người đang trực tuyến. Ngày hoạt động theo thiết bị, đăng ký theo giờ Việt Nam. Không thu thập tiến độ khách.
+- **Tình trạng** — thời gian trả lời truy vấn quản trị, kiểm tra Supabase Auth và khả năng truy cập các tệp HSK, Pinyin, nét viết. Trang tự cập nhật mỗi phút khi hiển thị. Đây là kiểm tra từ trình duyệt, không phải dịch vụ cảnh báo chạy 24/7.
+
+### Phân quyền và dữ liệu
+
+Áp dụng migration admin_portal sau beta_feedback. Dự án mới khởi đầu không có quản trị viên. Người vận hành có quyền SQL trong Supabase thêm hoặc xóa mã UUID tài khoản Google đã xác minh tại admin_internal.members. Không công khai schema admin_internal qua Data API. Không cấp quyền xem trực tiếp bảng này cho người dùng ứng dụng. Mỗi thao tác quản trị kiểm tra lại mã người dùng và phiên Supabase còn tồn tại. Không cấp quyền từ email hay trường người dùng tự sửa. Ứng dụng không cần service role key.
+
+Phiếu được quản lý qua admin_portal. Danh sách không trả mã tài khoản người gửi, email hoặc dữ liệu học cá nhân. Người dùng có thể tự nhập thông tin riêng tư vào phản hồi, vì vậy tránh chia sẻ ảnh chụp hoặc nội dung phiếu ra bên ngoài.
+
+Báo cáo lỗi tự động ghi nhận một số lỗi trình duyệt, hiển thị, tải kho, đồng bộ và trình phát âm thanh chung. Mỗi nhóm lỗi giới hạn một bản ghi mỗi tài khoản trong từng khung 10 phút. Chỉ lưu mã tài khoản, nhóm lỗi, chỉ số màn hình, phiên bản và thời điểm. Không ghi văn bản ngoại lệ hoặc URL. Có thể tắt trong **Beta → Quyền riêng tư** trên từng thiết bị. Bảng tổng hợp hiển thị 24 giờ gần nhất. Khi quản trị viên tải tổng quan, máy chủ dọn tín hiệu cũ hơn 30 ngày. Nếu máy chủ không truy cập được, bản ghi có thể không đến nơi.
+
+### Kiểm tra
+
+Đặt BASE_URL trỏ tới bản build chạy cục bộ. Chạy node tests/admin.mjs và node tests/account.mjs để thử giao diện với xác thực và phản hồi Supabase mô phỏng. Phân quyền cơ sở dữ liệu cần được xác minh riêng với vai trò authenticated và anon.

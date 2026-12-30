@@ -4,9 +4,9 @@ import { supabase } from "./account";
 import { ROUTES } from "./routes.mjs";
 import "./beta.css";
 
-const version = "B01.5";
+import { version, diagnosticKey } from "./diagnostics";
 const email = "ntc10122003@gmail.com";
-const categories = {
+export const categories = {
   idea: "Góp ý tính năng",
   bug: "Lỗi ứng dụng",
   word: "Chữ Hán hoặc Pinyin",
@@ -48,7 +48,7 @@ export function BetaTools() {
     <div className="betaTools">
       <button
         onClick={() => open("info")}
-        aria-label="Beta B01.5 · Quyền riêng tư và cập nhật"
+        aria-label={"Beta " + version + " · Quyền riêng tư và cập nhật"}
       >
         Beta · {version}
       </button>
@@ -83,9 +83,43 @@ export function ReportWord({ word }: { word: string[] }) {
 }
 
 function Privacy() {
+  const [disabled, toggle] = useState(() => {
+    try {
+      return localStorage.getItem(diagnosticKey) === "1";
+    } catch {
+      return true;
+    }
+  });
+  const [failed, fail] = useState(false);
   return (
     <>
       <h3>Quyền riêng tư</h3>
+      <p>
+        Để theo dõi lỗi khi bạn đăng nhập, ứng dụng gửi loại lỗi, màn hình,
+        phiên bản, thời gian và mã tài khoản đến Supabase. Báo cáo tổng hợp
+        không hiển thị danh tính. Dữ liệu lỗi quá 30 ngày được dọn khi quản trị
+        viên tải thống kê.
+      </p>
+      <label style={{ display: "flex", fontSize: 14 }}>
+        <input
+          type="checkbox"
+          style={{ width: 18 }}
+          checked={disabled}
+          onChange={(e) => {
+            try {
+              localStorage.setItem(diagnosticKey, e.target.checked ? "1" : "0");
+              toggle(e.target.checked);
+              fail(false);
+            } catch {
+              fail(true);
+            }
+          }}
+        />
+        Tắt gửi lỗi tự động trên thiết bị này
+      </label>
+      {failed && (
+        <p role="alert">Không thể lưu lựa chọn trên trình duyệt này.</p>
+      )}
       <p>
         Ở chế độ khách, kế hoạch và tiến độ được lưu trong trình duyệt. Xóa dữ
         liệu trang sẽ xóa bản lưu trên thiết bị. Khi đăng nhập Google, Supabase
@@ -209,8 +243,12 @@ function BetaDialog({
         <>
           <h3>Cập nhật {version}</h3>
           <p>
-            Tìm kiếm toàn ứng dụng, tiếp tục bài dở và chuyển từ bài học sang
-            game hoặc nghe chép.
+            Bảng quản trị phản hồi, thống kê và theo dõi lỗi. Bạn có thể tắt gửi
+            lỗi tự động trong mục Quyền riêng tư.
+          </p>
+          <p>
+            B01.5 · Tìm kiếm toàn ứng dụng, tiếp tục bài dở và chuyển từ bài học
+            sang game hoặc nghe chép.
           </p>
           <p>
             B01 · Thiết lập trình độ, theo dõi mục tiêu mỗi ngày và gửi góp ý
