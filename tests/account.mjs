@@ -5,6 +5,8 @@ const base = process.env.BASE_URL || "http://localhost:3691";
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 let row = null,
   offline = false;
+const token = "00000000-1111-4000-8000-000000000012";
+let member = {};
 async function device(width) {
   const page = await browser.newPage({ viewport: { width, height: 820 } });
   page.setDefaultTimeout(5500);
@@ -49,6 +51,20 @@ async function device(width) {
         status: 204,
         headers: { "access-control-allow-origin": "*" },
       });
+    if (u.pathname.endsWith("/rpc/beta_cohort")) {
+      const { action, args } = req.postDataJSON();
+      if (action === "join") {
+        assert.equal(args.code, token);
+        member = { label: "Thử nghiệm" };
+      }
+      if (action === "complete") member.completed = true;
+      if (action === "rate") {
+        assert(member.completed);
+        member.rating = args.rating;
+      }
+      if (action === "leave") member = {};
+      return send(member);
+    }
     if (u.pathname.endsWith("/user")) return send(user);
     if (u.pathname.endsWith("/rpc/admin_portal")) return send(false);
     if (u.pathname.endsWith("/app_signals")) return send({}, 201);
@@ -60,7 +76,7 @@ async function device(width) {
         page: "/",
         subject: "",
         message: "Góp ý thử nghiệm",
-        version: "B02",
+        version: "B03",
       });
       return send({}, 201);
     }
@@ -82,6 +98,7 @@ try {
   await a.click("Lưu 你好");
   await a.click("Đăng nhập bằng Google");
   await a.ready();
+  await a.click("Chọn trình độ và mục tiêu học");
   await a.click("Tiếp theo");
   await a.click("15 phút");
   await a.click("Lưu kế hoạch");
@@ -151,6 +168,29 @@ try {
   await b.page.getByLabel("Đăng nhập bằng Google").waitFor();
   await b.page.getByText("Bắt đầu học").waitFor();
   await b.page.getByLabel("Lưu 你好", { exact: true }).waitFor();
+  await b.page.goto(base + "/#beta=" + token);
+  await b.click("Học với tư cách khách");
+  await b.page.getByText("Bắt đầu học").waitFor();
+  await b.page.goto(base + "/#beta=" + token);
+  await b.click("Đăng nhập Google");
+  await b.ready();
+  assert(!member.label);
+  await b.click("Tham gia Closed Beta");
+  await b.page.locator("details.trialBox").waitFor();
+  await b.click("Tiếp tục học");
+  for (let i = 0; i < 5; i++) {
+    await b.click("Xem nghĩa");
+    await b.click("Đã nhớ");
+  }
+  await b.click("4 trên 5");
+  await b.page.getByText(/Đã nhận đánh giá/).waitFor();
+  await b.click("Hoàn tất");
+  await b.page.locator("details.trialBox summary").click();
+  b.page.once("dialog", (d) => d.accept());
+  await b.click("Rời nhóm");
+  await b.page.locator("details.trialBox").waitFor({ state: "detached" });
+  assert.deepEqual(member, {});
+  console.log("B03 invite, opt-in, rating and leave OK");
   console.log(
     "OAuth, guest import, review, device sync, game migration, purchases, offline retry and sign-out OK",
   );

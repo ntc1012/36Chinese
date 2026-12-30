@@ -183,3 +183,13 @@ Báo cáo lỗi tự động ghi nhận một số lỗi trình duyệt, hiển 
 ### Kiểm tra
 
 Đặt BASE_URL trỏ tới bản build chạy cục bộ. Chạy node tests/admin.mjs và node tests/account.mjs để thử giao diện với xác thực và phản hồi Supabase mô phỏng. Phân quyền cơ sở dữ liệu cần được xác minh riêng với vai trò authenticated và anon.
+
+## B03 · Closed Beta tự nguyện
+
+Chế độ khách và tài khoản thông thường vẫn hoạt động. Từ **Quản trị Beta → Closed Beta**, quản trị viên tạo nhóm từ 1 đến 100 chỗ và sao chép liên kết để chia sẻ riêng. Liên kết có hiệu lực 14 ngày. Bất kỳ người nào có liên kết và tài khoản Google đều có thể tham gia nếu còn chỗ. Đóng liên kết để ngừng nhận người mới, không xóa thành viên hiện tại.
+
+- Mã lời mời nằm trong phần fragment của URL và được giữ trong phiên tab để đi qua bước Google. Người dùng cần chọn tham gia sau khi đăng nhập. Mỗi tài khoản tham gia tối đa một nhóm.
+- Sau một lượt Flashcard hoặc Học 4 bước gồm ít nhất hai từ, thành viên có thể chấm độ dễ sử dụng từ 1 đến 5 hoặc gửi góp ý. Có thể chỉnh điểm và rời nhóm ở Tổng quan. Rời nhóm giải phóng chỗ, xóa mốc tham gia, mốc hoàn thành và điểm, giữ nguyên tiến độ học và phiếu đã gửi.
+- Số người hoàn thành, đánh giá và gửi phản hồi được tính trên thành viên hiện tại. Số người gửi phản hồi tính theo tài khoản có phiếu kể từ lúc tham gia. Chỉ số hoàn thành do trình duyệt báo khi kết thúc bài, có thể thiếu khi mất mạng.
+- Luồng thử gợi ý gồm mở liên kết, học thử ở chế độ khách, đăng nhập Google, tham gia nhóm, hoàn tất một bài, chấm điểm và báo lỗi nếu gặp vướng mắc. Tránh đưa mã mời hoặc dữ liệu cá nhân vào báo lỗi.
+- Bản cài mới cần migration optional_beta_cohorts sau admin_portal. Không lưu mã mời thật trong mã nguồn. Kiểm thử giao diện trong tests/account.mjs, tests/admin.mjs và tests/navigation.mjs.

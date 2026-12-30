@@ -18,6 +18,9 @@ type Request = { category: Category; subject: string };
 type Open = (value: Request | "info") => void;
 const OpenContext = createContext<Open>(() => {});
 
+export function useFeedback() {
+  return useContext(OpenContext);
+}
 export function BetaProvider({
   account,
   page,
@@ -94,6 +97,13 @@ function Privacy() {
   return (
     <>
       <h3>Quyền riêng tư</h3>
+      <p>
+        Chỉ khi bạn chọn tham gia Closed Beta, ứng dụng mới liên kết tài khoản
+        với nhóm và ghi nhận thời điểm tham gia, lần hoàn thành bài đầu tiên và
+        điểm đánh giá tự nguyện. Quản trị viên xem thống kê nhóm, bao gồm số
+        thành viên gửi phản hồi. Rời nhóm ở trang Tổng quan sẽ xóa tư cách thành
+        viên và điểm đánh giá, giữ lại tiến độ và các phản hồi đã gửi.
+      </p>
       <p>
         Để theo dõi lỗi khi bạn đăng nhập, ứng dụng gửi loại lỗi, màn hình,
         phiên bản, thời gian và mã tài khoản đến Supabase. Báo cáo tổng hợp
@@ -243,8 +253,12 @@ function BetaDialog({
         <>
           <h3>Cập nhật {version}</h3>
           <p>
-            Bảng quản trị phản hồi, thống kê và theo dõi lỗi. Bạn có thể tắt gửi
-            lỗi tự động trong mục Quyền riêng tư.
+            Chế độ khách vẫn mở. Thành viên Closed Beta có thể đánh giá sau bài
+            học và rời nhóm từ trang Tổng quan.
+          </p>
+          <p>
+            B02 · Bảng quản trị phản hồi, thống kê và theo dõi lỗi. Bạn có thể
+            tắt gửi lỗi tự động trong mục Quyền riêng tư.
           </p>
           <p>
             B01.5 · Tìm kiếm toàn ứng dụng, tiếp tục bài dở và chuyển từ bài học

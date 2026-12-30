@@ -21,7 +21,7 @@ const summary = {
     active: i % 4,
   })),
   incidents: [
-    { kind: "sync", version: "B02", hits: 2, screen: 3, latest: now },
+    { kind: "sync", version: "B03", hits: 2, screen: 3, latest: now },
   ],
 };
 const ticket = {
@@ -33,7 +33,7 @@ const ticket = {
   message: "Không hiển thị hướng dẫn viết chữ Hán",
   priority: "normal",
   status: "new",
-  version: "B02",
+  version: "B03",
   subject: "Kiểm tra",
   note: "",
 };
@@ -73,6 +73,27 @@ try {
         refresh_token: "test",
         expires_in: 3600,
       });
+    if (path.endsWith("/rpc/beta_cohort")) {
+      const { action, args } = request.postDataJSON();
+      if (action === "me") return send({});
+      assert(permitted);
+      if (action === "groups") return send([]);
+      if (action === "create") assert.equal(args.capacity, 20);
+      return send([
+        {
+          code: "test-id",
+          label: "Thử nghiệm",
+          closed: action === "close",
+          capacity: 20,
+          members: 0,
+          completed: 0,
+          ratings: 0,
+          score: null,
+          responded: 0,
+          expires_at: now,
+        },
+      ]);
+    }
     if (path.endsWith("/user")) return send(user);
     if (path.endsWith("/learner_progress")) return send([]);
     if (path.endsWith("/health") || path.endsWith("/app_signals"))
@@ -130,6 +151,14 @@ try {
   await click("Tình trạng");
   await page.getByText(/Đồng bộ tiến độ/).waitFor();
   await checkWidth();
+  await click("Closed Beta");
+  await page.getByLabel("Tên nhóm").fill("Thử nghiệm");
+  await click("Tạo liên kết");
+  await page.getByRole("button", { name: "Sao chép lời mời" }).waitFor();
+  await checkWidth();
+  page.once("dialog", (d) => d.accept());
+  await click("Đóng liên kết");
+  await page.getByText("Đã đóng", { exact: true }).waitFor();
   await page.setViewportSize({ width: 1360, height: 840 });
   await click("Phản hồi");
   await page.locator(".opsTicket").waitFor();

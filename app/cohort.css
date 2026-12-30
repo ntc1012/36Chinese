@@ -1,0 +1,172 @@
+.trialBox {
+  margin: 14px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 16px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.trialBox summary,
+.trialBox strong {
+  color: var(--green);
+  font-weight: 600;
+}
+.trialBox summary {
+  cursor: pointer;
+}
+.trialBox strong,
+.trialActions,
+.trialRate > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.trialActions,
+.trialRate {
+  margin-top: 12px;
+}
+.trialBox [role="alert"] {
+  color: var(--red);
+}
+.trialRate > div {
+  margin: 8px 0;
+}
+.trialRate button {
+  padding: 9px 4px;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+  background: var(--mint);
+  color: var(--green);
+  max-width: 68px;
+}
+.trialRate button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--panel);
+}
+.trialBox button:disabled {
+  opacity: 0.65;
+}
+.trialBox p,
+.trialBox small {
+  font-size: 13px;
+}
+.groupCreate {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.groupCreate label {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 110px;
+  min-width: 0;
+}
+.groupCreate label:first-child {
+  flex: 4 1 220px;
+}
+.groupCreate input,
+.groupUrl {
+  padding: 11px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.opsPanel > .opsStrip {
+  margin-top: 12px;
+}
+.opsTabs {
+  row-gap: 2px;
+}
+@media (max-width: 600px) {
+  .opsTabs button {
+    width: 49%;
+  }
+  .trialBox {
+    padding: 12px;
+  }
+  .trialRate > div {
+    gap: 4px;
+  }
+  .trialRate button {
+    font-size: 13px;
+  }
+  .groupCreate button {
+    padding-inline: 10px;
+  }
+}
+
+.firstHint {
+  max-width: 360px;
+  color: var(--ink);
+  font-size: 14px;
+  margin: 14px 0 0;
+}
+.firstPlan {
+  margin: 8px 0 18px;
+}
+.firstPlan > button {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+.firstPlan > button[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.focusSwitch {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.focusSwitch button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--panel);
+}
+.syncReminder {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 9px 14px;
+  margin: 10px 0;
+  color: var(--red);
+  background: var(--warm, #fff1e8);
+  font-size: 14px;
+  border-radius: 12px;
+}
+.syncReminder button {
+  font-weight: 600;
+  text-decoration: underline;
+}
+.resumeLesson button:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+@media (max-width: 650px) {
+  .hero:has(.firstHint) .land {
+    height: 46%;
+    mask-image: linear-gradient(140deg, transparent 35%, black 80%);
+  }
+  .hero .firstHint {
+    font-size: 13px;
+    max-width: 94%;
+  }
+  .firstPlan > button {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+  .trialBox button,
+  .focusSwitch button {
+    min-height: 44px;
+  }
+}

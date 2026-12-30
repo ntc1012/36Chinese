@@ -11,6 +11,7 @@ import {
   Layers,
 } from "lucide-react";
 import { useStudy } from "./study-shell";
+import { LessonSurvey } from "./cohort";
 import { lessons } from "./data";
 import { normalize, searchWords } from "./vocab.mjs";
 import { ROUTES, NAV_GROUPS } from "./routes.mjs";
@@ -49,7 +50,9 @@ export function Navigation({
   resume: () => void;
   discard: () => void;
 }) {
-  const { page, go } = useStudy();
+  const { page, go, catalogReady, issue, sync } = useStudy();
+  const loading =
+    (!catalogReady && !issue) || (!sync.initialized && sync.status === "busy");
   const [open, toggle] = useState(false);
   useEffect(() => {
     function hotkey(e: KeyboardEvent) {
@@ -105,10 +108,16 @@ export function Navigation({
       {open && <Finder close={() => toggle(false)} />}
       {!page && bookmark && (
         <div className="resumeLesson">
-          <button onClick={resume}>
+          <button onClick={resume} disabled={loading}>
             <Play size={18} />
             <span>
-              Tiếp tục bài đang học
+              {issue
+                ? "Thử tải lại kho từ"
+                : loading
+                  ? "Đang chuẩn bị bài học…"
+                  : !sync.initialized
+                    ? "Thử lại đồng bộ"
+                    : "Tiếp tục bài đang học"}
               <small>
                 {bookmark.label} ·{" "}
                 {bookmark.mode === "active"
@@ -313,34 +322,37 @@ export function NextSteps({
 }) {
   const { go, practice } = useStudy();
   return (
-    <div className="wayNext">
-      <button
-        onClick={() => {
-          close();
-          practice(11, rows);
-        }}
-      >
-        <Headphones size={16} />
-        Nghe chép
-      </button>
-      <button
-        onClick={() => {
-          close();
-          practice(15, rows);
-        }}
-      >
-        <Gamepad2 size={16} />
-        Game với bộ này
-      </button>
-      <button
-        onClick={() => {
-          close();
-          go(5);
-        }}
-      >
-        <Layers size={16} />
-        Ôn tập
-      </button>
-    </div>
+    <>
+      <LessonSurvey size={rows.length} />
+      <div className="wayNext">
+        <button
+          onClick={() => {
+            close();
+            practice(11, rows);
+          }}
+        >
+          <Headphones size={16} />
+          Nghe chép
+        </button>
+        <button
+          onClick={() => {
+            close();
+            practice(15, rows);
+          }}
+        >
+          <Gamepad2 size={16} />
+          Game với bộ này
+        </button>
+        <button
+          onClick={() => {
+            close();
+            go(5);
+          }}
+        >
+          <Layers size={16} />
+          Ôn tập
+        </button>
+      </div>
+    </>
   );
 }

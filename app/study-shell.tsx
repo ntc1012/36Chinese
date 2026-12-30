@@ -32,6 +32,7 @@ import { Account, useIdentity, useProgress, type Progress } from "./account";
 import { BetaProvider, BetaTools, ReportWord } from "./beta";
 import { Navigation, type Bookmark as SavedLesson } from "./navigation";
 import { useDiagnostics } from "./diagnostics";
+import { BetaGroup } from "./cohort";
 import { Rank, Theme, useStudyMinutes } from "./dashboard";
 import { words } from "./data";
 import { withPersonal } from "./decks.mjs";
@@ -241,6 +242,10 @@ function StudyProvider({
   useEffect(() => {
     const controller = new AbortController();
     setIssue(false);
+    const deadline = setTimeout(() => {
+      controller.abort();
+      setIssue(true);
+    }, 15000);
     fetch("/hsk.json", { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw Error("HSK");
@@ -249,8 +254,12 @@ function StudyProvider({
       .then((rows) => setCatalog(indexWords(rows, words)))
       .catch(() => {
         if (!controller.signal.aborted) setIssue(true);
-      });
-    return () => controller.abort();
+      })
+      .finally(() => clearTimeout(deadline));
+    return () => {
+      clearTimeout(deadline);
+      controller.abort();
+    };
   }, [retry]);
 
   useEffect(() => {
@@ -457,8 +466,14 @@ function StudyProvider({
     [resolve, ids, seed],
   );
   function resume() {
-    if (!catalogReady || (user && sync.status !== "ok"))
-      return notify("Đợi kho từ và tiến độ tải xong rồi thử lại.");
+    if (!catalogReady) {
+      if (issue) retryCatalog();
+      return;
+    }
+    if (!sync.initialized) {
+      sync.refresh();
+      return;
+    }
     const rows = resolve(bookmark.ids);
     if (rows.length !== bookmark.ids.length)
       return notify("Bộ từ đã thay đổi. Hãy bỏ phiên đã lưu và mở lại bài.");
@@ -591,115 +606,125 @@ function StudyProvider({
     <StudyContext.Provider value={value}>
       <ListenContext.Provider value={player}>
         <BetaProvider account={user?.id} page={page}>
-          <aside>
-            <button className="logo" onClick={() => go(0)}>
-              <b lang="zh">中</b>36Chinese
-            </button>
-            <nav aria-label="Điều hướng chính">
-              {GROUP_LABELS.map((n, i) => {
-                const Icon = GROUP_ICONS[i];
-                return (
-                  <button
-                    key={n}
-                    aria-current={group === i ? "page" : undefined}
-                    onClick={() => go(NAV_GROUPS[i][0])}
-                  >
-                    <Icon size={21} />
-                    {n}
-                    {i === 3 && due.length > 0 && <small>{due.length}</small>}
-                  </button>
-                );
-              })}
-            </nav>
-            <div className="sideRank">
-              <Rank s={s} />
-            </div>
-            <Theme />
-          </aside>
-          <main>
-            <header>
-              <h1>{page ? ROUTES[page].label : "Hôm nay"}</h1>
-              <span className="streak">
-                <Flame size={20} fill="#ffab54" color="#ea742b" />
-                {s.streak} ngày
-              </span>
-              <Account user={user} sync={sync} notify={notify} />
-            </header>
-            <BetaTools />
-            <Navigation
-              group={group}
-              name={GROUP_LABELS[group]}
-              back={back}
-              bookmark={bookmark}
-              resume={resume}
-              discard={() => {
-                if (window.confirm("Bỏ vị trí đã lưu? Lịch ôn vẫn được giữ."))
-                  checkpoint(null);
-              }}
-            />
-            {NAV_GROUPS[group]?.length > 1 && (
-              <div
-                className={
-                  group === 1 ? "subnav studyNav" : "subnav practiceNav"
-                }
-              >
-                {NAV_GROUPS[group].map((n) => {
-                  const Icon = NAV_ICONS[n];
+          <BetaGroup>
+            <aside>
+              <button className="logo" onClick={() => go(0)}>
+                <b lang="zh">中</b>36Chinese
+              </button>
+              <nav aria-label="Điều hướng chính">
+                {GROUP_LABELS.map((n, i) => {
+                  const Icon = GROUP_ICONS[i];
                   return (
                     <button
                       key={n}
-                      aria-pressed={page === n}
-                      onClick={() => go(n)}
+                      aria-current={group === i ? "page" : undefined}
+                      onClick={() => go(NAV_GROUPS[i][0])}
                     >
-                      <Icon size={17} />
-                      {ROUTES[n].label}
+                      <Icon size={21} />
+                      {n}
+                      {i === 3 && due.length > 0 && <small>{due.length}</small>}
                     </button>
                   );
                 })}
+              </nav>
+              <div className="sideRank">
+                <Rank s={s} />
               </div>
-            )}
-            <div key={path} className="routeStage">
-              {children}
-            </div>
-          </main>
-          {page !== 11 && <PlayerBar />}
-          <FlashcardDialog
-            dialogRef={dialog}
-            label={label}
-            queue={queue}
-            pool={catalog.all}
-            index={index}
-            show={show}
-            flip={flip}
-            grade={grade}
-            mode={studyMode}
-            setMode={(mode) => {
-              restore(null);
-              step(0);
-              flip(false);
-              setStudyMode(mode);
-            }}
-            commitBatch={commitBatch}
-            initial={initial}
-            checkpoint={checkpoint}
-            finished={finished}
-            finish={finish}
-            onClose={() => {
-              player.stop();
-              play([]);
-              restore(null);
-            }}
-            user={user}
-            p={p}
-            change={sync.change}
-            go={go}
-            speak={speak}
-            sound={sound}
-            mark={mark}
-            notify={notify}
-            toast={toast}
-          />
-          {toast}
+              <Theme />
+            </aside>
+            <main>
+              <header>
+                <h1>{page ? ROUTES[page].label : "Hôm nay"}</h1>
+                <span className="streak">
+                  <Flame size={20} fill="#ffab54" color="#ea742b" />
+                  {s.streak} ngày
+                </span>
+                <Account user={user} sync={sync} notify={notify} />
+              </header>
+              <BetaTools />
+              {user && sync.status === "error" && (
+                <div className="syncReminder" role="alert">
+                  {sync.initialized
+                    ? "Tiến độ chưa đồng bộ. Ứng dụng sẽ thử lại khi có mạng."
+                    : "Chưa tải được tiến độ tài khoản."}
+                  <button onClick={sync.refresh}>Thử đồng bộ lại</button>
+                </div>
+              )}
+              <Navigation
+                group={group}
+                name={GROUP_LABELS[group]}
+                back={back}
+                bookmark={bookmark}
+                resume={resume}
+                discard={() => {
+                  if (window.confirm("Bỏ vị trí đã lưu? Lịch ôn vẫn được giữ."))
+                    checkpoint(null);
+                }}
+              />
+              {NAV_GROUPS[group]?.length > 1 && (
+                <div
+                  className={
+                    group === 1 ? "subnav studyNav" : "subnav practiceNav"
+                  }
+                >
+                  {NAV_GROUPS[group].map((n) => {
+                    const Icon = NAV_ICONS[n];
+                    return (
+                      <button
+                        key={n}
+                        aria-pressed={page === n}
+                        onClick={() => go(n)}
+                      >
+                        <Icon size={17} />
+                        {ROUTES[n].label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              <div key={path} className="routeStage">
+                {children}
+              </div>
+            </main>
+            {page !== 11 && <PlayerBar />}
+            <FlashcardDialog
+              dialogRef={dialog}
+              label={label}
+              queue={queue}
+              pool={catalog.all}
+              index={index}
+              show={show}
+              flip={flip}
+              grade={grade}
+              mode={studyMode}
+              setMode={(mode) => {
+                restore(null);
+                step(0);
+                flip(false);
+                setStudyMode(mode);
+              }}
+              commitBatch={commitBatch}
+              initial={initial}
+              checkpoint={checkpoint}
+              finished={finished}
+              finish={finish}
+              onClose={() => {
+                player.stop();
+                play([]);
+                restore(null);
+              }}
+              user={user}
+              p={p}
+              change={sync.change}
+              go={go}
+              speak={speak}
+              sound={sound}
+              mark={mark}
+              notify={notify}
+              toast={toast}
+            />
+            {toast}
+          </BetaGroup>
         </BetaProvider>
       </ListenContext.Provider>
     </StudyContext.Provider>

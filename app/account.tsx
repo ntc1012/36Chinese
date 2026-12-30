@@ -143,6 +143,7 @@ export function useProgress(
 ) {
   const [progress, set] = useState<Progress>(empty);
   const [status, state] = useState<"busy" | "ok" | "error">("busy");
+  const [initialized, init] = useState(false);
   const [canImport, offer] = useState(false);
   const control = useRef<{
     change: (c: Change) => void;
@@ -188,6 +189,7 @@ export function useProgress(
           current = pending.map((e) => e.change).reduce(apply, result);
           set(current);
         } while (pending.length);
+        init(true);
         state("ok");
       } catch (err) {
         if (active) {
@@ -245,6 +247,10 @@ export function useProgress(
       notify("Không thể đọc dữ liệu cũ trên thiết bị này.");
     }
     set(current);
+    if (!id) {
+      init(true);
+      state("ok");
+    }
     void refresh();
     const resume = () => {
       if (!document.hidden) void refresh();
@@ -262,6 +268,7 @@ export function useProgress(
   }, [id, notify]);
   return {
     progress,
+    initialized,
     change: (c: Change) => control.current?.change(c),
     status,
     canImport,
@@ -275,6 +282,19 @@ export function useProgress(
       }
     },
   };
+}
+
+export async function googleLogin() {
+  const client = supabase();
+  if (!client) throw new Error();
+  const { error } = await client.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin + "/",
+      queryParams: { prompt: "select_account" },
+    },
+  });
+  if (error) throw error;
 }
 
 export function Account({
@@ -294,14 +314,7 @@ export function Account({
   async function login() {
     busy(true);
     try {
-      const { error } = await supabase()!.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: window.location.origin + "/",
-          queryParams: { prompt: "select_account" },
-        },
-      });
-      if (error) throw error;
+      await googleLogin();
     } catch {
       busy(false);
       notify("Không thể mở Google. Hãy thử lại.");

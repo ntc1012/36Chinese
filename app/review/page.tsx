@@ -4,9 +4,17 @@ import { ListenList } from "../listen";
 import { useStudy } from "../study-shell";
 
 export default function ReviewPage() {
-  const { catalogReady, issue, due, go, start, renderRows } = useStudy();
+  const { catalogReady, retryCatalog, issue, due, go, start, renderRows } =
+    useStudy();
 
-  if (!catalogReady && !issue) {
+  if (issue)
+    return (
+      <div className="empty">
+        Chưa tải được danh sách ôn tập.{" "}
+        <button onClick={retryCatalog}>Thử lại</button>
+      </div>
+    );
+  if (!catalogReady) {
     return <div className="empty">Đang tải kho từ…</div>;
   }
 
@@ -14,10 +22,17 @@ export default function ReviewPage() {
     <>
       <div className="tools">
         {due.length > 0 && (
-          <button className="primary" onClick={() => start("Ôn tập", due)}>
-            <Layers size={18} />
-            Học {due.length} từ
-          </button>
+          <>
+            {due.length > 10 && (
+              <button onClick={() => start("Ôn nhanh", due.slice(0, 10))}>
+                Ôn nhanh 10 từ
+              </button>
+            )}
+            <button className="primary" onClick={() => start("Ôn tập", due)}>
+              <Layers size={18} />
+              Học {due.length} từ
+            </button>
+          </>
         )}
       </div>
       <ListenList rows={due} title="Ôn tập" />

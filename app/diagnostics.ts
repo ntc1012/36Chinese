@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { supabase } from "./account";
 import type { createPlayer } from "./listening.mjs";
 
-export const version = "B02";
+export const version = "B03";
 export const diagnosticKey = "36.diagnostics.disabled";
 export const signals = {
   render: "Hiển thị trang",

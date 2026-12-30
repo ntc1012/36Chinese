@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import {
   ArrowLeft,
   Activity,
+  FlaskConical,
   Inbox as Tray,
   RefreshCw,
   Users,
@@ -29,6 +30,7 @@ import {
   type Ticket,
   type Inbox,
 } from "./portal";
+import { Groups } from "./groups";
 import { Statistics, Health } from "./reports";
 import "./admin.css";
 
@@ -36,6 +38,7 @@ const tabs = [
   ["Phản hồi", Tray],
   ["Người dùng", Users],
   ["Tình trạng", Activity],
+  ["Closed Beta", FlaskConical],
 ] as const;
 const filters = {
   category: "",
@@ -384,6 +387,7 @@ function Dashboard() {
               </section>
             </>
           )}
+          {tab === 3 && <Groups revision={revision} />}
           {tab === 1 && <Statistics summary={summary} />}
           {tab === 2 && (
             <Health
